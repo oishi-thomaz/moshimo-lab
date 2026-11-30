@@ -166,7 +166,7 @@ function sJuunen(t, d) { // 10年続けたら、約110万円（単純計算）
 function sDoukyo(t, d) { // 一方、飲まない同居人。毎晩のデリバリーのデザートで、同じくらい使っていた
   reset(); lift(150); home(); DOUKYO.visible = true; DOUKYO.position.set(BX + 2.0, 0.06, -2.15); poseSit(DOUKYO); DOUKYO.position.y = 0.1; DOUKYO.userData.arms.forEach(a => a.rotation.set(-1.1, 0, 0));
   DESSERT.visible = true; DESSERT.position.set(BX + 1.35, 0.43, -2.15); DESSERT.scale.setScalar(1.3); const late = t > d * 0.5;
-  if (late) { PIG_D.visible = true; PIG_D.position.set(BX + 2.3, 0, -1.2); PIG_D.rotation.y = -Math.PI / 2 + 0.6; PIG_D.scale.setScalar(1.5); sweatD.userData.set(1, t); say(onaji, t, d * 0.55, BX + 1.6, 2.15, -1.6, 1.0); }
+  if (late) { PIG_D.visible = true; PIG_D.position.set(BX + 0.9, 0, -1.7); PIG_D.rotation.y = -Math.PI / 2 + 0.6; PIG_D.scale.setScalar(1.25); sweatD.userData.set(1, t); say(onaji, t, d * 0.55, BX + 1.6, 2.15, -1.6, 1.0); }
   look(BX + 1.5, 1.8, 2.0, BX + 1.5, 1.05, -1.8, 50);
   return S;
 }
