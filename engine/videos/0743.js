@@ -27,7 +27,7 @@ const BED = makeBed({ blanket: '#5a6a9a' }); BED.position.set(-0.9, 0, -1.2); S.
 const CLOCK = makeAlarm(); CLOCK.scale.setScalar(1.25); CLOCK.position.set(0.4, 0.5, -2.1); S.add(CLOCK);
 const STOOL = box(0.7, 0.5, 0.5, mat('#7a5c40')); STOOL.position.set(0.4, 0.25, -2.1); S.add(STOOL);
 const DOOR = new THREE.Group(); DOOR.position.set(1.6, 0, -2.42); S.add(DOOR);
-const doorM = new THREE.MeshBasicMaterial({ color: '#2a2c38' }); { const f = box(1.3, 2.3, 0.06, mat('#8a7a68')); f.position.y = 1.15; DOOR.add(f); const g = box(1.1, 2.1, 0.07, doorM); g.position.y = 1.1; DOOR.add(g); }
+const doorM = new THREE.MeshBasicMaterial({ color: '#2a2c38' }); { const f = box(1.3, 2.3, 0.06, mat('#8a7a68')); f.position.y = 1.15; DOOR.add(f); const g = box(1.1, 2.1, 0.07, doorM); g.position.set(0, 1.1, 0.04); DOOR.add(g); }
 const BLIGHT = new THREE.PointLight(0xffe6b0, 0, 6, 1.4); BLIGHT.position.set(1.6, 1.6, -1.6); S.add(BLIGHT);
 const DSTEAM = makeSteam(16, { w: 1.0, d: 0.3, h: 1.6 }); DSTEAM.position.set(1.6, 1.4, -2.2); S.add(DSTEAM);
 const bath90 = label('90分前', { w: 512, size: 130, color: '#fff', bg: 'rgba(214,30,40,.98)', sx: 0.75 }); S.add(bath90);
