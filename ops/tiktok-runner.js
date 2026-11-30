@@ -64,7 +64,20 @@ window.__state = () => {
 
 // 入力欄の形（もしもラボ・いつわ劇場）
 window.__timeA = async (hh, mm) => { const ti = [...document.querySelectorAll('input')].find(i => /^\d\d:\d\d$/.test(i.value)); ti.click(); await W(700); const sp = [...document.querySelectorAll('span.tiktok-timepicker-option-text')]; const L = sp.filter(e => /left/.test(e.className)), R = sp.filter(e => /right/.test(e.className)); const h = L.find(e => e.textContent.trim() === hh); h.parentElement.click(); h.click(); await W(500); const m = R.find(e => e.textContent.trim() === mm); m.parentElement.click(); m.click(); await W(500); document.body.click(); await W(300); return ti.value; };
-window.__dateA = async (d) => { const di = [...document.querySelectorAll('input')].find(i => /^\d{4}-\d\d-\d\d$/.test(i.value)); if (di.value === d) return di.value; di.click(); await W(700); const day = String(+d.slice(8)); const c = [...document.querySelectorAll('span,div')].filter(e => e.children.length === 0 && e.textContent.trim() === day && e.offsetParent); const el = c.find(e => /day/i.test(e.className)) || c[0]; el.click(); await W(600); return di.value; };
+window.__dateA = async (d) => {
+  const di = [...document.querySelectorAll('input')].find(i => /^\d{4}-\d\d-\d\d$/.test(i.value)); if (di.value === d) return di.value;
+  if (!document.querySelector('.calendar-wrapper')) { di.click(); await W(700); }
+  const [y, m, dd] = d.split('-').map(Number);
+  for (let k = 0; k < 13; k++) {
+    const cm = parseInt(document.querySelector('.calendar-wrapper .month-title').textContent), cy = parseInt(document.querySelector('.calendar-wrapper .year-title').textContent);
+    if (cm === m && cy === y) break;
+    const ar = document.querySelectorAll('.calendar-wrapper .month-header-wrapper .arrow');
+    (cy * 12 + cm < y * 12 + m ? ar[ar.length - 1] : ar[0]).click(); await W(500);
+  }
+  const cells = [...document.querySelectorAll('.calendar-wrapper .days-wrapper *')].filter(e => e.children.length === 0 && e.textContent.trim() === String(dd) && e.offsetParent && !/disabled|other|prev|next/i.test(e.className + ' ' + e.parentElement.className));
+  if (!cells.length) return 'NODAY';
+  cells[0].click(); await W(600); return di.value;
+};
 // 選ぶ形（タイトル当てクイズ）
 window.__open = async (re, sel) => { for (let k = 0; k < 4; k++) { if (document.querySelectorAll(sel).length) return true; const cb = [...document.querySelectorAll('[role=combobox]')].find(e => re.test(e.textContent.trim())); cb.click(); await W(900); } return document.querySelectorAll(sel).length > 0; };
 window.__close = async () => { document.body.click(); await W(500); };
@@ -121,12 +134,13 @@ window.__caption = async (text) => {
 };
 // 入ったキャプションが計画どおりか（空白と改行の違いは無視）
 window.__capOk = (text) => { const n = s => (s || '').replace(/\s+/g, ''); return n(window.__state().cap) === n(text); };
-// 一覧にもう同じ回があるか（キャプションの頭で見る。二重予約を防ぐ）。投稿の一覧のページで呼ぶ
-window.__dup = async (head) => {
+// 一覧にもう同じ回があるか（キャプションの2行目の頭で見る。クイズは1行目がどれも同じなので）。投稿の一覧のページで呼ぶ
+window.__dup = async (caption) => {
+  const head = (caption.split('\n')[1] || caption.split('\n')[0]);
   if (!/tiktokstudio\/content/.test(location.pathname)) return 'NOT_LIST';
   for (let i = 0; i < 10 && !/\d+月\d+日/.test(document.body.innerText); i++) await W(800);
   const n = s => s.replace(/[\s?？!！]/g, '');
-  return n(document.body.innerText).includes(n(head).slice(0, 18));
+  return n(document.body.innerText).includes(n(head).slice(0, 16));
 };
 // 1本ぶん、予約の手前まで（カバーまで）。cover は URL か null
 window.__prep = async (it) => {
@@ -145,4 +159,17 @@ window.__finish = async (it, withCover) => {
   return await window.__post(it.id, it.date, it.hh, it.mm, it.head);
 };
 
+// 1つのアカウントのぶんを順に入れる（カバーなし＝もしもラボ用）。カバーありのアカウントは __prep → zoom で確かめる → __finish(it, true) を1本ずつ
+window.__runAll = async (items) => {
+  const out = [];
+  for (const it of items) {
+    for (let i = 0; i < 20 && !/tiktokstudio\/content/.test(location.pathname); i++) await W(500);
+    await W(1500);
+    if (await window.__dup(it.caption) === true) { out.push(it.id + ' もうある'); continue; }
+    const p = await window.__prep(it);
+    if (!/READY$/.test(p)) { out.push(it.id + ' ' + p); continue; }
+    out.push(it.id + ' ' + await window.__finish(it, false));
+  }
+  return out.join(' | ');
+};
 'ok';
