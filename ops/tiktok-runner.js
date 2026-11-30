@@ -1,0 +1,148 @@
+// TikTok Studio の予約を Chrome で入れるための関数（2026/11/30〜 TikTok 予約のタスクが使う。元は moshimo-analytics の tools/tiktok-upload.js）
+// 読み込み方（javascript_tool で）：new Function(await (await fetch('https://raw.githubusercontent.com/oishi-thomaz/moshimo-lab/main/ops/tiktok-runner.js?t='+Date.now())).text())(); 'ok'
+// 使い方：このファイルの中身をそのまま javascript_tool に貼って実行する（ok と返る）。
+// タブを開き直したり、ページが読み込み直されたら、もう一度貼る。
+// 予約の画面は2種類ある（もしもラボ・いつわ劇場は入力欄、タイトル当てクイズは選ぶ形）。__sched が自動で見分ける。
+var W = ms => new Promise(x => setTimeout(x, ms));
+
+// アカウントの確認：今ログインしている @ を返す
+window.__who = async () => { const a = await (await fetch('https://www.tiktok.com/passport/web/account/info/?aid=1988')).json(); return a.data && a.data.username; };
+
+// アップロードの画面を開く（左の + ボタン。下書きの続きを聞かれたら破棄）
+window.__goUpload = async () => {
+  if (!document.querySelector('input[type=file]')) { const el = document.elementFromPoint(40, 114); (el.closest('a,button,[role=button]') || el).click(); }
+  for (let i = 0; i < 20 && !document.querySelector('input[type=file]'); i++) await W(500);
+  const d = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === '破棄する');
+  if (d) { d.click(); await W(1500); const c = [...document.querySelectorAll('button')].filter(b => b.textContent.trim() === '破棄する' && b.offsetParent); if (c.length) { c[c.length - 1].click(); await W(1500); } }
+  return !!document.querySelector('input[type=file]');
+};
+
+// 動画を入れる（Cloudinary の URL）。返り値は大きさ（0 や数KBなら止める）
+window.__load = async (url, name) => {
+  let inp = null; for (let i = 0; i < 20 && !inp; i++) { inp = document.querySelector('input[type=file]'); if (!inp) await W(500); }
+  const blob = await (await fetch(url)).blob();
+  const dt = new DataTransfer(); dt.items.add(new File([blob], name, { type: 'video/mp4' }));
+  inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true }));
+  for (let i = 0; i < 40 && !document.querySelector('.public-DraftEditor-content'); i++) await W(500);
+  await W(1500); return blob.size;
+};
+
+// カバーを入れる（カバーを編集 を開いて画像を入れる。保存はまだしない）。
+// このあと必ず zoom（[330,230,870,640] あたり）で、真ん中のプレビューが文字入りの表紙になっているか見る。
+// 動画のコマのままなら __coverAgain を呼んでもう一度見る。表紙になったら __save。
+window.__cover = async (url, name) => {
+  const e = [...document.querySelectorAll('*')].find(e => e.children.length === 0 && e.textContent.trim() === 'カバーを編集');
+  if (!e) return 'カバーを編集 が見つからない'; e.click(); await W(3000);
+  return await window.__coverAgain(url, name);
+};
+window.__coverAgain = async (url, name) => {
+  const blob = await (await fetch(url)).blob(); let n = 0;
+  for (let k = 0; k < 3 && n < 2; k++) {
+    const inp = document.querySelector('input[type=file][accept*=image]');
+    if (!inp) { await W(2000); continue; }
+    n++; const dt = new DataTransfer(); dt.items.add(new File([blob], name, { type: 'image/jpeg' }));
+    inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true })); await W(4500);
+  }
+  return 'cover ' + blob.size + ' x' + n;
+};
+window.__save = async () => {
+  const sv = [...document.querySelectorAll('button')].filter(b => b.textContent.trim() === '保存' && b.offsetParent).pop();
+  if (!sv) return '保存 が見つからない'; sv.click();
+  for (let i = 0; i < 20 && [...document.querySelectorAll('button')].some(b => b.textContent.trim() === '保存' && b.offsetParent); i++) await W(500);
+  await W(1500); return 'saved';
+};
+
+// 今の画面の状態（日付・時刻・予約のラジオ・アップロード完了・ファイル名・説明欄）
+window.__state = () => {
+  const r = document.querySelector('input[type=radio][value=schedule]');
+  const ins = [...document.querySelectorAll('input')].map(i => i.value);
+  const cbs = [...document.querySelectorAll('[role=combobox]')].map(e => e.textContent.trim());
+  const d = ins.find(v => /^\d{4}-\d\d-\d\d$/.test(v)) || cbs.find(v => /^\d{4}年\d+月\d+日$/.test(v));
+  const t = ins.find(v => /^\d\d:\d\d$/.test(v)) || cbs.find(v => /^\d\d:\d\d$/.test(v));
+  return { d, t, sched: !!(r && r.checked), up: /アップロード完了/.test(document.body.innerText), file: (document.body.innerText.match(/\S+\.mp4/) || [''])[0], cap: (document.querySelector('.public-DraftEditor-content') || {}).innerText };
+};
+
+// 入力欄の形（もしもラボ・いつわ劇場）
+window.__timeA = async (hh, mm) => { const ti = [...document.querySelectorAll('input')].find(i => /^\d\d:\d\d$/.test(i.value)); ti.click(); await W(700); const sp = [...document.querySelectorAll('span.tiktok-timepicker-option-text')]; const L = sp.filter(e => /left/.test(e.className)), R = sp.filter(e => /right/.test(e.className)); const h = L.find(e => e.textContent.trim() === hh); h.parentElement.click(); h.click(); await W(500); const m = R.find(e => e.textContent.trim() === mm); m.parentElement.click(); m.click(); await W(500); document.body.click(); await W(300); return ti.value; };
+window.__dateA = async (d) => { const di = [...document.querySelectorAll('input')].find(i => /^\d{4}-\d\d-\d\d$/.test(i.value)); if (di.value === d) return di.value; di.click(); await W(700); const day = String(+d.slice(8)); const c = [...document.querySelectorAll('span,div')].filter(e => e.children.length === 0 && e.textContent.trim() === day && e.offsetParent); const el = c.find(e => /day/i.test(e.className)) || c[0]; el.click(); await W(600); return di.value; };
+// 選ぶ形（タイトル当てクイズ）
+window.__open = async (re, sel) => { for (let k = 0; k < 4; k++) { if (document.querySelectorAll(sel).length) return true; const cb = [...document.querySelectorAll('[role=combobox]')].find(e => re.test(e.textContent.trim())); cb.click(); await W(900); } return document.querySelectorAll(sel).length > 0; };
+window.__close = async () => { document.body.click(); await W(500); };
+window.__dateB = async (d) => { const [y, m, dd] = d.split('-').map(Number); const lab = `${y}年${m}月${dd}日`; await window.__close(); const cur = [...document.querySelectorAll('[role=combobox]')].find(e => /年.*月.*日/.test(e.textContent)); if (cur.textContent.trim() === lab) return lab; await window.__open(/年.*月.*日/, '[class*=DatePicker__day]'); const b = [...document.querySelectorAll('[class*=DatePicker__day]')].filter(b => (b.getAttribute('aria-label') || '').startsWith(lab) && b.offsetParent).pop(); if (!b) return 'NODAY'; b.click(); await W(700); await window.__close(); return lab; };
+window.__timeB = async (hh, mm) => { await window.__close(); await window.__open(/^\d\d:\d\d$/, '[class*=TimePicker__column]'); let cols = [...document.querySelectorAll('[class*=TimePicker__column]')]; [...cols[0].querySelectorAll('button')].find(b => b.textContent.trim() === hh).click(); await W(600); cols = [...document.querySelectorAll('[class*=TimePicker__column]')]; [...cols[1].querySelectorAll('button')].find(b => b.textContent.trim() === mm).click(); await W(600); await window.__close(); return hh + ':' + mm; };
+
+// 予約の日時を入れる（d は 2026-11-24、hh・mm は 2桁の文字）
+window.__sched = async (d, hh, mm) => {
+  document.querySelector('input[type=radio][value=schedule]').click(); await W(1200);
+  const typeA = [...document.querySelectorAll('input')].some(i => /^\d{4}-\d\d-\d\d$/.test(i.value));
+  if (typeA) { await window.__dateA(d); await window.__timeA(hh, mm); if (window.__state().t !== hh + ':' + mm) await window.__timeA(hh, mm); }
+  else { await window.__dateB(d); await window.__timeB(hh, mm); if (window.__state().t !== hh + ':' + mm) await window.__timeB(hh, mm); }
+  return window.__state();
+};
+
+// 確かめてから予約する。id は番号、head はキャプションの頭の数文字（打ったものと違えば止める）
+window.__post = async (id, d, hh, mm, head) => {
+  const s0 = window.__state();
+  if (!(s0.cap || '').startsWith(head)) return 'キャプションが違う：' + (s0.cap || '').slice(0, 30);
+  if (s0.file !== id + '.mp4') return '動画が違う：' + s0.file;
+  const s = await window.__sched(d, hh, mm);
+  const [y, m, dd] = d.split('-').map(Number);
+  const okD = s.d === d || s.d === `${y}年${m}月${dd}日`;
+  if (!okD || s.t !== hh + ':' + mm || !s.sched) return '日時が入らない：' + JSON.stringify(s);
+  for (let i = 0; i < 90 && !window.__state().up; i++) await W(1000);
+  const b = document.querySelector('button[data-e2e=post_video_button]'); const t = b.textContent.trim(); b.click();
+  for (let i = 0; i < 30 && /upload/.test(location.pathname); i++) await W(500);
+  return s.d + ' ' + s.t + ' / ' + t + ' → ' + location.pathname;
+};
+
+// 今すぐ投稿する（すぐ出す回。予約は15分以上先しか入らないため）
+window.__postNow = async (id, head) => {
+  const s0 = window.__state();
+  if (!(s0.cap || '').startsWith(head)) return 'キャプションが違う：' + (s0.cap || '').slice(0, 30);
+  if (s0.file !== id + '.mp4') return '動画が違う：' + s0.file;
+  for (let i = 0; i < 90 && !window.__state().up; i++) await W(1000);
+  const b = document.querySelector('button[data-e2e=post_video_button]'); const t = b.textContent.trim(); b.click();
+  for (let i = 0; i < 30 && /upload/.test(location.pathname); i++) await W(500);
+  return t + ' → ' + location.pathname;
+};
+
+// 投稿一覧の日時（予約済み・公開済み）を上から読む
+window.__list = () => (document.body.innerText.match(/\d+月\d+日 (午前|午後)\d+:\d\d/g) || []);
+
+
+// キャプションを入れる（貼り付けの形で。改行もそのまま入る）。返り値は入った文字の頭
+window.__caption = async (text) => {
+  const ed = document.querySelector('.public-DraftEditor-content'); if (!ed) return 'NO_EDITOR';
+  ed.focus(); await W(300);
+  document.execCommand('selectAll'); await W(200);
+  const dt = new DataTransfer(); dt.setData('text/plain', text);
+  ed.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })); await W(1200);
+  return (ed.innerText || '').slice(0, 40);
+};
+// 入ったキャプションが計画どおりか（空白と改行の違いは無視）
+window.__capOk = (text) => { const n = s => (s || '').replace(/\s+/g, ''); return n(window.__state().cap) === n(text); };
+// 一覧にもう同じ回があるか（キャプションの頭で見る。二重予約を防ぐ）。投稿の一覧のページで呼ぶ
+window.__dup = async (head) => {
+  if (!/tiktokstudio\/content/.test(location.pathname)) return 'NOT_LIST';
+  for (let i = 0; i < 10 && !/\d+月\d+日/.test(document.body.innerText); i++) await W(800);
+  const n = s => s.replace(/[\s?？!！]/g, '');
+  return n(document.body.innerText).includes(n(head).slice(0, 18));
+};
+// 1本ぶん、予約の手前まで（カバーまで）。cover は URL か null
+window.__prep = async (it) => {
+  const r = [];
+  r.push('up:' + await window.__goUpload());
+  const sz = await window.__load(it.video, it.id + '.mp4'); r.push('size:' + sz); if (sz < 100000) return r.join(' ') + ' NG_SIZE';
+  r.push('cap:' + await window.__caption(it.caption));
+  if (!window.__capOk(it.caption)) return r.join(' ') + ' NG_CAPTION';
+  if (it.cover) r.push(await window.__cover(it.cover, it.id + '_cover.jpg'));
+  return r.join(' ') + ' READY';
+};
+// カバーを確かめたあと：保存して予約する
+window.__finish = async (it, withCover) => {
+  if (withCover) { const s = await window.__save(); if (s !== 'saved') return 'NG_SAVE ' + s; }
+  if (!window.__capOk(it.caption)) return 'NG_CAPTION';
+  return await window.__post(it.id, it.date, it.hh, it.mm, it.head);
+};
+
+'ok';
