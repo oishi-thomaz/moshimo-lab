@@ -1,0 +1,206 @@
+{
+ "k1": {
+  "dur": 4.492,
+  "voice": "Sulafat",
+  "text": "むすこの、みまもり、ジーピーエスが、しらない家を、さしている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 1.396,
+  "voice": "Leda",
+  "text": "ママ、おやつ、ある？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 2.559,
+  "voice": "Sulafat",
+  "text": "むすこは、うちにいる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 6.634,
+  "voice": "Sulafat",
+  "text": "みやしたアヤ、さんじゅうななさい。おっとは、なごやに、たんしんふにんちゅう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 5.922,
+  "voice": "Sulafat",
+  "text": "しょうさんの、むすこの、ランドセルには、みまもり、ジーピーエスの、タグが、はいっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 6.453,
+  "voice": "Sulafat",
+  "text": "がっこうを、でた。いえに、ついた。まいにち、スマホに、つうちが、くる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 3.498,
+  "voice": "Sulafat",
+  "text": "きょうの、つうちだけ、しらない、じゅうしょだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 3.044,
+  "voice": "Sulafat",
+  "text": "ソウタ、かえりに、どこか、よった？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 2.299,
+  "voice": "Leda",
+  "text": "ううん。まっすぐ、かえってきたよ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 4.91,
+  "voice": "Sulafat",
+  "text": "ランドセルを、あけた。タグは、ちゃんと、ここにある。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 4.113,
+  "voice": "Sulafat",
+  "text": "なのに、ちずの、てんは、さんちょうめから、うごかない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 2.475,
+  "voice": "Sulafat",
+  "text": "アプリの、せっていを、ひらいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 3.544,
+  "voice": "Sulafat",
+  "text": "とうろく、している、きき。にだい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 7.554,
+  "voice": "Sulafat",
+  "text": "いちだいは、ランドセルの、タグ。もう、いちだいの、なまえも、ソウタ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 3.158,
+  "voice": "Sulafat",
+  "text": "わたしは、にだいめなんて、とうろく、していない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 7.08,
+  "voice": "Sulafat",
+  "text": "とうろくには、わたしの、パスワードが、いる。しっているのは、わたしと、おっとだけ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 4.284,
+  "voice": "Sulafat",
+  "text": "みまもり、ジーピーエスに、もうひとりの、ソウタが、いる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 4.019,
+  "voice": "Sulafat",
+  "text": "もうひとりの、ソウタの、いどうの、きろくを、ひらいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 5.143,
+  "voice": "Sulafat",
+  "text": "まいばん、ごぜん、にじ。さんちょうめを、でて、うちに、むかっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 5.698,
+  "voice": "Sulafat",
+  "text": "うちの、げんかんの、まえで、じゅっぷん、とまって、また、さんちょうめに、もどる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 4.159,
+  "voice": "Sulafat",
+  "text": "それが、よんじゅういちにち、つづいていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 5.095,
+  "voice": "Sulafat",
+  "text": "ソウタ。さんちょうめ、じゅうよんばんって、だれの、おうち？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 1.205,
+  "voice": "Leda",
+  "text": "…ハルトくんち。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 3.162,
+  "voice": "Leda",
+  "text": "でも、ハルトくんは、きょねん、ひっこしたよ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 3.898,
+  "voice": "Sulafat",
+  "text": "そう、いって、ソウタは、げんかんの、ほうを、みた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 4.521,
+  "voice": "Sulafat",
+  "text": "そのよる。ごぜん、いちじ、ごじゅうはっぷん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 4.164,
+  "voice": "Sulafat",
+  "text": "もうひとりの、ソウタが、うごきだした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 5.422,
+  "voice": "Sulafat",
+  "text": "さんちょうめの、かどを、まがって、まっすぐ、うちへ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 2.93,
+  "voice": "Sulafat",
+  "text": "てんが、うちの、げんかんで、とまった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d5": {
+  "dur": 4.19,
+  "voice": "Sulafat",
+  "text": "インターホンの、がめんに、きいろい、ぼうしの、おとこのこ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d6": {
+  "dur": 1.741,
+  "voice": "Puck",
+  "text": "ソウタくん、いますか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d7": {
+  "dur": 4.309,
+  "voice": "Sulafat",
+  "text": "ボタンに、てを、のばした、とき、うしろで、こえが、した。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d8": {
+  "dur": 1.938,
+  "voice": "Leda",
+  "text": "ママ。あけちゃ、だめ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.847,
+  "voice": "Schedar",
+  "text": "じかい。ごぜん、にじ。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
