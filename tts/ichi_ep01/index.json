@@ -1,8 +1,8 @@
 {
  "k1": {
-  "dur": 4.492,
+  "dur": 4.162,
   "voice": "Sulafat",
-  "text": "むすこの、みまもり、ジーピーエスが、しらない家を、さしている。",
+  "text": "むすこの、みまもり、ジーピーエスが、しらない、いえを、さしている。",
   "model": "gemini-3.8-flash-tts"
  },
  "k2": {
@@ -24,9 +24,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a2": {
-  "dur": 5.922,
+  "dur": 6.138,
   "voice": "Sulafat",
-  "text": "しょうさんの、むすこの、ランドセルには、みまもり、ジーピーエスの、タグが、はいっている。",
+  "text": "しょうがく、さんねんの、むすこの、ランドセルには、みまもり、ジーピーエスの、タグが、はいっている。",
   "model": "gemini-3.8-flash-tts"
  },
  "a3": {
@@ -48,9 +48,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a6": {
-  "dur": 2.299,
+  "dur": 2.477,
   "voice": "Leda",
-  "text": "ううん。まっすぐ、かえってきたよ。",
+  "text": "ううん、よってないよ。まっすぐ、かえってきた。",
   "model": "gemini-3.8-flash-tts"
  },
  "a7": {
@@ -168,7 +168,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "d4": {
-  "dur": 2.93,
+  "dur": 2.948,
   "voice": "Sulafat",
   "text": "てんが、うちの、げんかんで、とまった。",
   "model": "gemini-3.8-flash-tts"
@@ -192,7 +192,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "d8": {
-  "dur": 1.938,
+  "dur": 2.015,
   "voice": "Leda",
   "text": "ママ。あけちゃ、だめ。",
   "model": "gemini-3.8-flash-tts"
