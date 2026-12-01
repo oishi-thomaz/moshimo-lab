@@ -4,6 +4,8 @@
 set -euo pipefail
 EP="${1:?ep}"; TTS="${2:?tts dir}"; OUT="${3:?out prefix}"
 cd "$(dirname "$0")/../.."
+# 表紙の 第N話 は Noto Sans CJK JP の Black（900）で描く。ない環境で書き出すと別の字体になる（2026/12/01 第2話で起きた）
+fc-list | grep -q "NotoSansCJK-Black" || { echo "Noto Sans CJK の Black がない。sudo apt-get install -y fonts-noto-cjk fonts-noto-cjk-extra してからやり直す"; exit 1; }
 mkdir -p "$(dirname "$OUT")"
 # 前の話の声をそのまま使う行があればコピーする
 node drama/tools/reuse.mjs --script "drama/episodes/${EP}.script.js" --tts "$TTS"

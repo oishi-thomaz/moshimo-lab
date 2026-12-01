@@ -27,7 +27,8 @@ from PIL import Image, ImageDraw, ImageFont
 src, dst, part = sys.argv[1], sys.argv[2], sys.argv[3]
 im = Image.open(src).convert('RGB'); d = ImageDraw.Draw(im)
 fs = [f for k in ('NotoSansCJK-Black', 'NotoSansCJK-Bold', 'SansCJK', 'CJK') for f in sorted(glob.glob('/usr/share/fonts/**/*' + k + '*', recursive=True))]
-font = ImageFont.truetype(fs[0], 118, index=0) if fs else ImageFont.load_default()
+if not fs: sys.exit('日本語の太字フォントがない（NotoSansCJK-Black）。apt-get install fonts-noto-cjk fonts-noto-cjk-extra してからやり直す')
+font = ImageFont.truetype(fs[0], 118, index=0)
 t = '前編' if part == '1' else '後編'
 l, tp, r, b = d.textbbox((0, 0), t, font=font)
 w, h = r - l, b - tp
