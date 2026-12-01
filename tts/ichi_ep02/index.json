@@ -78,7 +78,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b5": {
-  "dur": 3.756,
+  "dur": 3.34,
   "voice": "Iapetus",
   "text": "アヤが、じぶんで、きめて、だれにも、いってないだろ。",
   "model": "gemini-3.8-flash-tts"
@@ -102,7 +102,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b9": {
-  "dur": 3.718,
+  "dur": 3.706,
   "voice": "Leda",
   "text": "おとしだまで、タグを、かって、ハルトくんに、わたした。",
   "model": "gemini-3.8-flash-tts"
@@ -150,13 +150,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c7": {
-  "dur": 5.845,
+  "dur": 5.616,
   "voice": "Leda",
-  "text": "でも、いつも、チャイム、おせなくて、かえっちゃうんだって。",
+  "text": "でも、いつも、チャイムを、おせなくて、かえっちゃうんだって。",
   "model": "gemini-3.8-flash-tts"
  },
  "c8": {
-  "dur": 6.206,
+  "dur": 5.391,
   "voice": "Sulafat",
   "text": "ゆうべ、あのこは、よんじゅういちにちめに、はじめて、チャイムを、おした。",
   "model": "gemini-3.8-flash-tts"
@@ -186,9 +186,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "d5": {
-  "dur": 5.924,
+  "dur": 6.375,
   "voice": "Sulafat",
-  "text": "あかい、てんは、かどを、まがって、まっすぐ、うちへ、むかってくる。",
+  "text": "あかい、てんは、かどを、まがって、まっすぐ、うちに、むかってくる。",
   "model": "gemini-3.8-flash-tts"
  },
  "x1": {
