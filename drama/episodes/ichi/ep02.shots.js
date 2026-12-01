@@ -78,6 +78,7 @@ const summerSky = g => { vgrad(g, -300, -300, W + 600, H + 600, [[0, '#8cc2ea'],
 const todaHouse = (g, lt, D0, { night = 1, z0 = 1, z1 = 1.08, gap = 0, y = 1000, eyes = 1 } = {}) => {
   if (night) nightSky(g); else summerSky(g);
   g.save(); cam(g, { x: 540, y, z: slow(lt, D0, z0, z1) });
+  if (!night) vgrad(g, -600, 1225, W + 1200, 1400, [[0, '#7a7466'], [1, '#5a5448']]);
   home(g, { base: 1230, name: '戸田', shut: 1, weeds: 1, lit1: 0, lit2: 0 });
   if (gap) shutterGap(g, { eyes: eyes * gap, capA: gap, t: lt });
   g.restore();
@@ -117,7 +118,7 @@ const SHOTS = [
   { at: 'a1', finish: { vignette: 0.6 }, draw(g, lt, D0, S) { ayaS(g, lt, D0, S, [], { ...NIGHT, eyes: 'normal', brow: -0.3, phoneLight: true }); const a = inv(0.2, 0.5, lt); g.save(); g.globalAlpha = a; fillRR(g, 230, 190, 620, 130, 20, 'rgba(10,12,18,.88)'); text(g, '宮下アヤ（37）', 540, 240, { size: 48, color: '#fff' }); text(g, '息子の見守りGPSに 2台目', 540, 292, { size: 30, color: '#c9c2b0' }); g.restore(); } },
   { at: 'a2', finish: { vignette: 0.6 }, draw(g, lt, D0) { phone(g, lt, D0, (p, w, h) => historyList(p, w, h, { t: lt, rows: 5, count: inv(0.1, D0 * 0.7, lt) }), { x: 600, y: 520, z0: 1.2, z1: 1.32 }); subBand(g); } },
   { at: 'a3', finish: { vignette: 0.6 }, draw(g, lt, D0) { g.save(); cam(g, { x: 540, y: 520, z: slow(lt, D0, 1.2, 1.3) }); intercomI(g, { t: lt, ring: 0, clock: '02:12', video: doorKid(1, 1.1, inv(D0 * 0.35, D0 * 0.85, lt)) }); g.restore(); subBand(g, 0.7); } },
-  { at: 'a4', finish: { vignette: 0.6 }, draw(g, lt, D0) { doorBag(g, lt, { z: slow(lt, D0, 1.0, 1.1), cy: 960, name: 0.9 }); } },
+  { at: 'a4', finish: { vignette: 0.6 }, draw(g, lt, D0) { doorBag(g, lt, { z: slow(lt, D0, 1.0, 1.1), cy: 1180, name: 0.9 }); } },
   { at: 'a5', finish: { vignette: 0.65 }, draw(g, lt, D0) { doorBag(g, lt, { z: slow(lt, D0, 2.2, 2.6), cx: 600, cy: 1200, name: 1, swing: 0.3 }); subBand(g, 0.6); } },
   { at: 'a6', finish: { vignette: 0.6 }, draw(g, lt, D0) { todaHouse(g, lt, D0, { night: 1 }); tag(g, 'みどり町3丁目14番', 540, 200, { size: 40, bg: '#0b0d12', color: '#f4f6f8', alpha: inv(0.1, 0.4, lt) }); tag(g, '1年前に 大阪へ', 540, 280, { size: 34, bg: I.dot, color: '#fff', alpha: inv(0.6, 0.9, lt) }); } },
   { at: 'a7', finish: { vignette: 0.65 }, draw(g, lt, D0, S) { ayaS(g, lt, D0, S, ['a7'], { ...NIGHT, eyes: 'normal', brow: -0.4, look: 0.6 }); } },
@@ -140,7 +141,7 @@ const SHOTS = [
 
   // ── 3. 雨戸の中
   { at: 'c1', draw(g, lt, D0) { todaHouse(g, lt, D0, { night: 0, gap: inv(D0 * 0.5, D0 * 0.8, lt), z0: 1.0, z1: 1.12 }); tag(g, '夏休み', 540, 200, { size: 40, bg: '#f6efe2', color: '#2a2a33', alpha: inv(0.1, 0.4, lt) }); } },
-  { at: 'c2', draw(g, lt, D0) { summerSky(g); g.save(); cam(g, { x: 350, y: 1045, z: slow(lt, D0, 2.4, 2.6) }); home(g, { base: 1230, name: '戸田', shut: 1, weeds: 1 }); shutterGap(g, { t: lt }); g.restore(); subBand(g, 0.8); } },
+  { at: 'c2', draw(g, lt, D0) { summerSky(g); g.save(); cam(g, { x: 350, y: 1045, z: slow(lt, D0, 2.4, 2.6) }); vgrad(g, -600, 1225, W + 1200, 1400, [[0, '#7a7466'], [1, '#5a5448']]); home(g, { base: 1230, name: '戸田', shut: 1, weeds: 1 }); shutterGap(g, { t: lt }); g.restore(); subBand(g, 0.8); } },
   { at: 'c3', finish: { vignette: 0.65 }, draw(g, lt, D0) { haruInside(g, lt, D0, { eyes: 'normal', look: 0.4 }); } },
   { at: 'c4', finish: { vignette: 0.65 }, draw(g, lt, D0) { todaHouse(g, lt, D0, { night: 1, z0: 1.0, z1: 1.1 }); } },
   { at: 'c5', draw(g, lt, D0, S) { sotaS(g, lt, D0, S, ['c5'], { eyes: 'normal', mouth: 'line', look: 0.4, brow: -0.2 }); } },
