@@ -20,7 +20,7 @@ const TEEN = makeWoman({ shirt: '#2b3346', hair: '#2a1e18', pants: '#2b3346', sk
 const RIBBON = box(0.16, 0.08, 0.03, mat('#c8242c')); RIBBON.position.set(0, 1.38, 0.15); TEEN.add(RIBBON);
 const JIJI = makeOji(rng(11), { shirt: '#7a6a55', bald: true, hair: '#9a9a9a' }); S.add(JIJI); const sweatJ = makeSweat(); JIJI.userData.head.add(sweatJ);
 const PH = box(0.09, 0.17, 0.02, mat('#15161c')); S.add(PH); // 手のスマホ
-const sparkA = makeSparkles(90, 0.05, 0xffffff); S.add(sparkA.points);
+const sparkA = makeSparkles(90, 0.05, 0xffffff); S.add(sparkA.points); { const i0 = sparkA.init; let done = false; sparkA.init = (...a) => { if (!done) { done = true; i0(...a); } }; } // 最初の1回だけ（毎コマ決め直すとチラつく）
 
 // 大きなスマホ（架空のSNSの画面）
 const BIG = makePhone({ w: 1.0, h: 1.96, cw: 540, ch: 1060 }); S.add(BIG.g);

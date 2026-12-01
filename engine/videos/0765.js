@@ -18,7 +18,8 @@ const SENPAI = makeSuit({ jacket: '#3a4256', tie: '#c8242c', hair: '#2a211c' });
 const KOHAI = [makeSuit({ woman: true, jacket: '#5a6a8a', hair: '#3a2620' }), makeSuit({ jacket: '#4a5a4a', tie: '#3a6ab2', hair: '#1d1a19' })]; KOHAI.forEach(p => S.add(p));
 const CHUKEN = makeSuit({ jacket: '#56504a', tie: '#8a6a3a', hair: '#4a3a30', old: true }); S.add(CHUKEN); const sweatC = makeSweat(); CHUKEN.userData.head.add(sweatC);
 const MUG = new THREE.Group(); { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 12), mat('#e86a5a')); MUG.add(c); const h = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.012, 6, 10), mat('#e86a5a')); h.position.x = 0.07; MUG.add(h); } MUG.position.set(0, -0.66, 0.1); SENPAI.userData.arms[1].add(MUG);
-const sparkA = makeSparkles(90, 0.05, 0xffffff); S.add(sparkA.points);
+const sparkA = makeSparkles(90, 0.05, 0xffffff); S.add(sparkA.points); { const i0 = sparkA.init; let done = false; sparkA.init = (...a) => { if (!done) { done = true; i0(...a); } }; } // 最初の1回だけ（毎コマ決め直すとチラつく）
+const sparkB = makeSparkles(90, 0.05, 0xffffff); S.add(sparkB.points); sparkB.init([[0.1, 2.3, -0.8]], 0.6, 0.6);
 
 // ---------- A：給湯室（原点） ----------
 room({ x: 0, w: 7, d: 5, h: 3.0, wall: '#eef0f2', floor: '#a8adb6' });
@@ -63,7 +64,7 @@ const LABELS = [kuribocchi, pa, katamaru, yotei, maitoshi, samui, gobyou, oshi, 
 const PEOPLE = [SENPAI, ...KOHAI, CHUKEN];
 function reset() {
   PEOPLE.forEach(p => { poseClear(p); p.rotation.set(0, 0, 0); p.position.set(0, -50, 0); p.visible = false; });
-  LABELS.forEach(l => l.visible = false); sparkA.set(0); el.flash.style.opacity = 0; sweatS.userData.set(0); sweatC.userData.set(0);
+  LABELS.forEach(l => l.visible = false); sparkA.set(0); sparkB.set(0); el.flash.style.opacity = 0; sweatS.userData.set(0); sweatC.userData.set(0);
   MUG.visible = true; FISH.visible = false; LIGHTS.forEach(l => l.visible = false); S.background.set('#e4e7ec');
   CAL.position.set(1.6, 2.0, -2.43); CAL.visible = false; CAL.scale.set(0.55 * CAL.userData.fit, 0.55 * CAL.userData.fit * CAL.userData.ar, 1);
 }
@@ -142,7 +143,7 @@ function sTsuri(t, d) { // 中堅は、自分の休日の釣りの話を、初�
 }
 function sKaiwa(t, d) { // 給湯室の会話が、恋人の有無から、週末の予定に変わる
   reset(); lift(120); kyuto(); KOHAI[1].visible = true; KOHAI[1].position.set(1.3, 0, -1.2); KOHAI[1].rotation.y = -0.7;
-  if (t < d * 0.45) say(kuribocchi, t, 0.1, 0.1, 2.3, -0.8, 1.0); else { sparkA.init([[0.1, 2.3, -0.8]], 0.6, 0.6); sparkA.set(clamp((t - d * 0.45) / 0.6)); say(shumatsu, t, d * 0.5, 0.1, 2.3, -0.8, 0.95); }
+  if (t < d * 0.45) say(kuribocchi, t, 0.1, 0.1, 2.3, -0.8, 1.0); else { sparkB.set(clamp((t - d * 0.45) / 0.6)); say(shumatsu, t, d * 0.5, 0.1, 2.3, -0.8, 0.95); }
   look(0.5, 1.75, 2.8, 0.3, 1.45, -1.0, 50);
   return S;
 }

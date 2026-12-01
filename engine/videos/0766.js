@@ -19,7 +19,7 @@ const ME = makeMan({ shirt: '#8ab0d8', pants: '#8ab0d8', hair: '#2a211c' }); S.a
 const DOUKYO = makeWoman({ shirt: '#c8a0d8', pants: '#c8a0d8', hair: '#3a2620' }); S.add(DOUKYO); const sweatD = makeSweat(); DOUKYO.userData.head.add(sweatD);
 const COVER = box(1.4, 0.14, 1.25, mat('#5d7fb3')); S.add(COVER);
 const COVER2 = box(1.4, 0.14, 1.25, mat('#b88ab8')); S.add(COVER2);
-const sparkA = makeSparkles(70, 0.05, 0xfff2c0); S.add(sparkA.points);
+const sparkA = makeSparkles(70, 0.05, 0xfff2c0); S.add(sparkA.points); { const i0 = sparkA.init; let done = false; sparkA.init = (...a) => { if (!done) { done = true; i0(...a); } }; } // 最初の1回だけ（毎コマ決め直すとチラつく）
 
 // ---------- A：会社員の寝室（原点） ----------
 room({ x: 0, w: 7, d: 5, h: 3.0, wall: '#ece4d6', floor: '#a8865e' });

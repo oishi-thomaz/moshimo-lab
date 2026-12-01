@@ -24,7 +24,7 @@ const KID = makeMan({ shirt: '#f2c14e', pants: '#3b3f4a', hair: '#2a2220', scale
 const STUDENT = makeMan({ shirt: '#7a8aa8', pants: '#3b3f4a', hair: '#3a2a22' }); S.add(STUDENT);
 const HUG = box(0.46, 0.2, 0.34, mat('#f4f0e8')); S.add(HUG); // 抱き枕がわりの枕
 const COVER = box(1.4, 0.14, 1.25, mat('#5d7fb3')); S.add(COVER); // 体の上の掛け布団
-const sparkA = makeSparkles(70, 0.05, 0xfff2c0); S.add(sparkA.points);
+const sparkA = makeSparkles(70, 0.05, 0xfff2c0); S.add(sparkA.points); { const i0 = sparkA.init; let done = false; sparkA.init = (...a) => { if (!done) { done = true; i0(...a); } }; } // 最初の1回だけ（毎コマ決め直すとチラつく）
 
 // ---------- A：寝室（原点） ----------
 room({ x: 0, w: 7, d: 5, h: 3.0, wall: '#ece4d6', floor: '#a8865e' });

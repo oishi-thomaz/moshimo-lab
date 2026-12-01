@@ -36,7 +36,7 @@ const PACK = box(0.09, 0.14, 0.05, mat('#f4f4f2')); S.add(PACK); // 無地の箱
 const CUP = new THREE.Group(); { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.14, 12), mat('#f4f4f2')); c.position.y = 0.07; CUP.add(c); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.02, 12), mat('#7a5a3a')); l.position.y = 0.15; CUP.add(l); } S.add(CUP);
 const SNACK = box(0.16, 0.1, 0.05, mat('#e8a03a')); S.add(SNACK);
 const TICKETS = new THREE.Group(); for (let i = 0; i < 5; i++) { const c = box(0.1, 0.16, 0.01, mat(i % 2 ? '#f4e8a0' : '#f8f0c0')); c.position.x = i * 0.105; TICKETS.add(c); const h = box(0.1, 0.03, 0.012, mat('#c8242c')); h.position.set(i * 0.105, 0.05, 0); TICKETS.add(h); } S.add(TICKETS);
-const sparkA = makeSparkles(90, 0.05, 0xfff2c0); S.add(sparkA.points);
+const sparkA = makeSparkles(90, 0.05, 0xfff2c0); S.add(sparkA.points); { const i0 = sparkA.init; let done = false; sparkA.init = (...a) => { if (!done) { done = true; i0(...a); } }; } // 最初の1回だけ（毎コマ決め直すとチラつく）
 
 // ---------- A：喫煙所（原点） ----------
 flat(8, 6, '#9aa0a8', 0, -1);
