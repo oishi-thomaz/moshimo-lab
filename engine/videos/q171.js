@@ -268,7 +268,7 @@ runStory({
     id: 'q171', v2: true, answer: 'スパイダーマン：ホームカミング',
     title: 'この映画のタイトルは？',
     titleHtml: 'この映画の<br>タイトルは？',
-    mood: 'upbeat', seed: 17110,
+    mood: 'hopeful', seed: 17110,
     hits: [5.6, 13.2, 21.0, 29.0, 45.4, 56.4], risers: [37.4, 52.0],
     impacts: [0.3, 0.8, 5.6, 9.4, 13.4, 17.4, 21.4, 25.6, 29.2, 37.6, 42.4, 45.6, 56.4],
     sfx: [[0.2, 'whoosh'], [0.8, 'bubble'], [5.6, 'whoosh'], [9.0, 'whoosh'], [13.4, 'bubble'], [17.0, 'whoosh'], [21.4, 'bubble'], [25.0, 'whoosh'], [29.2, 'drone', 0.4], [33.0, 'whoosh'], [37.6, 'bubble'], [42.0, 'whoosh'], [45.4, 'whoosh'], [49.0, 'whoosh'], [49.4, 'meter', 0.5]],
