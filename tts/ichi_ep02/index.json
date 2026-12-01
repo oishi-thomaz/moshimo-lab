@@ -1,0 +1,200 @@
+{
+ "k1": {
+  "dur": 5.839,
+  "voice": "Sulafat",
+  "text": "よなかの、にじ。みまもり、ジーピーエスの、てんが、うちの、げんかんの、まえで、とまっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 7.441,
+  "voice": "Sulafat",
+  "text": "みやしたアヤ、さんじゅうななさい。むすこの、みまもり、ジーピーエスに、にだいめが、いた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 5.22,
+  "voice": "Sulafat",
+  "text": "その、にだいめが、まいばん、にじ、うちの、げんかんの、まえに、きていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 3.833,
+  "voice": "Sulafat",
+  "text": "わたしは、ドアを、あけた。おとこのこは、はしって、にげた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 2.896,
+  "voice": "Sulafat",
+  "text": "ドアノブに、きゅうしょくぶくろが、かかっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 4.107,
+  "voice": "Sulafat",
+  "text": "なまえが、かいてある。とだ、ハルト。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 3.397,
+  "voice": "Sulafat",
+  "text": "きょねん、おおさかに、ひっこした、はずの、こだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 3.138,
+  "voice": "Sulafat",
+  "text": "ソウタ。どうして、あけちゃ、だめって、いったの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 4.406,
+  "voice": "Leda",
+  "text": "ママが、でたら、ハルトくん、パパに、みつかっちゃう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 2.441,
+  "voice": "Sulafat",
+  "text": "つぎの、あさ、がっこうに、でんわ、した。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 4.367,
+  "voice": "Kore",
+  "text": "とださんの、おうちは、いちねんまえに、おおさかへ、てんしゅつ、されています。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 7.588,
+  "voice": "Sulafat",
+  "text": "にだいめの、とうろくには、わたしの、パスワードが、いる。しっているのは、わたしと、おっとだけ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 3.016,
+  "voice": "Iapetus",
+  "text": "パスワード？　おれは、しらないよ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 3.756,
+  "voice": "Iapetus",
+  "text": "アヤが、じぶんで、きめて、だれにも、いってないだろ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 5.303,
+  "voice": "Sulafat",
+  "text": "ソウタ。にだいめの、タグ、だれが、とうろく、したの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 0.752,
+  "voice": "Leda",
+  "text": "…ぼく。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 5.01,
+  "voice": "Leda",
+  "text": "ママが、スマホに、いれるの、よこで、みてた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 3.718,
+  "voice": "Leda",
+  "text": "おとしだまで、タグを、かって、ハルトくんに、わたした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 3.329,
+  "voice": "Sulafat",
+  "text": "ひっこした、はずの、こが、あまどを、しめた、いえに、いる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 6.978,
+  "voice": "Leda",
+  "text": "なつやすみに、さんちょうめを、とおったら、あまどの、すきまに、ハルトくんが、いた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 3.102,
+  "voice": "Leda",
+  "text": "そとに、でちゃ、だめって、パパに、いわれてるの。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 5.208,
+  "voice": "Sulafat",
+  "text": "とだ、ハルトは、この、いちねん、いちども、がっこうに、いっていない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 5.015,
+  "voice": "Sulafat",
+  "text": "あの、いえで、あまどを、しめて、ずっと、なかに、いる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 5.362,
+  "voice": "Leda",
+  "text": "こまったら、うちに、きてって、いったの。ママの、スマホで、みえるから。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 6.446,
+  "voice": "Leda",
+  "text": "ハルトくんの、パパ、よるは、いないの。いちじはんから、ごじまで。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 5.845,
+  "voice": "Leda",
+  "text": "でも、いつも、チャイム、おせなくて、かえっちゃうんだって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 6.206,
+  "voice": "Sulafat",
+  "text": "ゆうべ、あのこは、よんじゅういちにちめに、はじめて、チャイムを、おした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 3.866,
+  "voice": "Sulafat",
+  "text": "つぎの、よる。ごぜん、いちじ、ごじゅうはっぷん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 3.293,
+  "voice": "Sulafat",
+  "text": "にだいめの、てんが、また、うごきだした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 5.305,
+  "voice": "Leda",
+  "text": "ちがうよ。ハルトくん、こんやは、タグを、いえに、おいてくるって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 4.144,
+  "voice": "Sulafat",
+  "text": "じゃあ、あの、タグを、もっているのは、だれ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d5": {
+  "dur": 5.924,
+  "voice": "Sulafat",
+  "text": "あかい、てんは、かどを、まがって、まっすぐ、うちへ、むかってくる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.42,
+  "voice": "Schedar",
+  "text": "じかい。てんしゅつ。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
