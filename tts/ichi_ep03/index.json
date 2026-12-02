@@ -1,0 +1,206 @@
+{
+ "k1": {
+  "dur": 6.783,
+  "voice": "Sulafat",
+  "text": "よなかの、にじ。みまもり、ジーピーエスの、てんが、うちの、げんかんの、まえで、とまった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 3.189,
+  "voice": "Sulafat",
+  "text": "インターホンに、うつっていたのは、こどもじゃない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 3.232,
+  "voice": "Rasalgethi",
+  "text": "やぶんに、すみません。むすこを、むかえに、きました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 6.067,
+  "voice": "Sulafat",
+  "text": "にだいめを、もって、まいばん、うちに、きていたのは、むすこの、ともだち。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 4.579,
+  "voice": "Sulafat",
+  "text": "いちねんまえに、ひっこした、はずの、とだ、ハルトくん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 4.553,
+  "voice": "Sulafat",
+  "text": "でも、こんや、あのこは、タグを、いえに、おいてくると、いっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 5.407,
+  "voice": "Rasalgethi",
+  "text": "とだと、もうします。うちの、ハルトが、おじゃま、していませんか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 5.303,
+  "voice": "Sulafat",
+  "text": "タグを、もって、あるいてきたのは、ハルトくんの、ちちおやだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 4.967,
+  "voice": "Sulafat",
+  "text": "ハルトくんは、じっぷんまえに、うらの、まどから、はいってきていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 0.407,
+  "voice": "Puck",
+  "text": "…パパだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 3.18,
+  "voice": "Sulafat",
+  "text": "いいえ。うちには、きていません。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 4.071,
+  "voice": "Rasalgethi",
+  "text": "そうですか。では、ソウタくんに、よろしく。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a11": {
+  "dur": 4.601,
+  "voice": "Sulafat",
+  "text": "わたしは、むすこの、なまえを、いちども、いっていない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 4.609,
+  "voice": "Sulafat",
+  "text": "あさ。ハルトくんは、ソウタの、ふとんで、ねむっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 2.166,
+  "voice": "Sulafat",
+  "text": "もういちど、がっこうに、でんわした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 5.094,
+  "voice": "Kore",
+  "text": "おおさかの、てんしゅつさきに、おくった、しょるいが、あてさき、ふめいで、もどってきています。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 3.561,
+  "voice": "Kore",
+  "text": "その、ばんちは、そんざい、しないそうです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 5.508,
+  "voice": "Sulafat",
+  "text": "おおさかに、ひっこした、とださんの、かぞくは、どこにも、いない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 5.521,
+  "voice": "Puck",
+  "text": "ママが、でていってから、パパが、がっこうに、いくなって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 7.358,
+  "voice": "Sulafat",
+  "text": "あの、ちちおやは、てんしゅつの、とどけだけを、だして、むすこを、あまどの、なかに、かくしていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 6.329,
+  "voice": "Sulafat",
+  "text": "ひっこした、ことにして、むすこを、かくした、ちちおやが、ゆうべ、うちの、げんかんに、きた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 5.568,
+  "voice": "Sulafat",
+  "text": "あのひとは、どうして、うちの、ばしょと、ソウタの、なまえを、しっていたのか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 3.293,
+  "voice": "Sulafat",
+  "text": "アプリの、ログインの、きろくを、ひらいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 6.749,
+  "voice": "Sulafat",
+  "text": "ゆうべ、いちじ、ごじゅうにふん。しらない、スマホが、わたしの、アカウントに、はいっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 5.002,
+  "voice": "Sulafat",
+  "text": "ソウタ。ママの、パスワード、どこかに、かいた？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 5.907,
+  "voice": "Leda",
+  "text": "タグの、はこに、かみを、いれた。ハルトくんが、わすれないように。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 3.417,
+  "voice": "Puck",
+  "text": "その、はこ、パパが、もってる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 5.311,
+  "voice": "Sulafat",
+  "text": "あのひとは、わたしの、パスワードで、この、ちずを、みている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 4.069,
+  "voice": "Sulafat",
+  "text": "よんじゅういちにちぶんの、きろくも。うちの、ばしょも。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 1.967,
+  "voice": "Sulafat",
+  "text": "パスワードを、かえようとした、そのとき。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 2.219,
+  "voice": "Sulafat",
+  "text": "つうちが、きた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 5.013,
+  "voice": "Sulafat",
+  "text": "きょうゆうちゅうの、メンバーが、ソウタの、てんを、いま、みている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 3.608,
+  "voice": "Sulafat",
+  "text": "きょうゆう、した、おぼえは、いちども、ない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.909,
+  "voice": "Schedar",
+  "text": "じかい。きょうゆう。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
