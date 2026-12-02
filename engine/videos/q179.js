@@ -15,7 +15,7 @@ import { quizStage, tag, countdown, applyQuizCards } from './quiz-kit.js';
 //     現代の東京らしき街が舞台だが、登場するキャラクターは全員擬人化した動物の姿をしている。漫画家の此元和津也が本作で初めてオリジナルテレビアニメの脚本を務める。
 //     主人公は個人タクシー運転手のセイウチ。41歳
 // 構成（ヒント6段）：1 夜の街を走る、1台のタクシー・乗ってくるのは、クセのある客ばかり → 2 主人公は、無口で偏屈な運転手・身寄りはなく、人とあまり関わらない
-//   → 3 見慣れた街なのに、何かが少し違う・楽しみは、寝る前の落語と仕事中のラジオ → 4 バズりたい大学生、何かを隠す看護師・何でもない会話が、失踪した少女につながる
+//   → 3 見慣れた街なのに、何かが少し違う・楽しみは、寝る前の落語とラジオ → 4 バズりたい大学生、何かを隠す看護師・何でもない会話が、失踪した少女につながる
 //   → 5 2021年放送の、日本のテレビアニメ・全13話、脚本は漫画家の此元和津也 → 6 決め手：登場人物は、みんな動物の姿・主人公は、41歳のセイウチの運転手
 // 結末・事件の真相・最終回で明かされること・犯人は言わない。登場人物の名前・グループ名は出さない。アニメの絵・キャラクターの見た目（動物のデザイン）・ロゴは使わない。
 //   人は汎用の3D（動物の姿は字幕だけで伝える）
@@ -82,7 +82,7 @@ const NOTES3 = []; for (let i = 0; i < 4; i++) { const n = new THREE.Mesh(new TH
 const DRV3 = person({ ...DRIVER, shirt: '#8a8a9a' }, CX - 0.8, -2.2, 0, 0.05); DRV3.rotation.x = -Math.PI / 2; DRV3.position.set(CX - 0.8, 0.42, -1.6);
 const L3 = new THREE.PointLight('#ffc080', 2.0, 5); L3.position.set(CX, 1.0, -2.4); qs.add(L3);
 const tOff = tag('見慣れた街なのに、何かが少し違う', { size: 42, w: 940, bg: '#14161c', sx: 2.05 }); qs.add(tOff);
-const tRakugo = tag('楽しみは、寝る前の落語と仕事中のラジオ', { size: 38, w: 1000, bg: '#e24050', sx: 2.15 }); qs.add(tRakugo);
+const tRakugo = tag('楽しみは、寝る前の落語とラジオ', { size: 44, w: 900, bg: '#e24050', sx: 2.0 }); qs.add(tRakugo);
 
 // ---------- 4段目. 後ろの席に乗る客（x=70 の車内を使い回し）→ 夜の電柱に貼られた、顔の見えない尋ね人の紙 ----------
 const STU4 = person(STUDENT, BX - 0.4, -1.0, 0, 0.25); const CL4 = new THREE.PointLight('#ffe0b0', 2.0, 4); CL4.position.set(BX, 1.85, 0.2); qs.add(CL4); sit(STU4, -0.08);
@@ -151,7 +151,7 @@ function shotCab(t) { // 2段目 9〜17：主人公は、無口で偏屈な運�
   tQuiet.userData.pop((t - 0.5) / 0.35); if (t > 4.0) tQuiet.visible = false; tAlone.userData.pop((t - 4.3) / 0.35);
   return qs;
 }
-function shotRoom(t) { // 3段目 17〜25：見慣れた街なのに、何かが少し違う。楽しみは、寝る前の落語と仕事中のラジオ
+function shotRoom(t) { // 3段目 17〜25：見慣れた街なのに、何かが少し違う。楽しみは、寝る前の落語とラジオ
   base(); S.aim(CX, -2); lift(0); S.hemi.intensity = 0.4; S.key.intensity = 0.2; S.darken(0.8, '#04050a');
   NOTES3.forEach((n, i) => { const k = (t * 0.5 + i / 4) % 1; n.position.set(RADIO3.position.x - 0.1, RADIO3.position.y + 0.1 + k * 0.4, RADIO3.position.z + 0.12 + k * 0.4); n.scale.setScalar(1 + k * 2); n.material.opacity = 0.6 * (1 - k); });
   const u = ease(t / 4.3);
@@ -162,15 +162,15 @@ function shotRoom(t) { // 3段目 17〜25：見慣れた街なのに、何かが
   return qs;
 }
 function shotFolks(t) { // 4段目 25〜33：バズりたい大学生、何かを隠す看護師。何でもない会話が、失踪した少女につながる
-  base(); lift(0); const poster = t > 4.3;
+  base(); lift(0); const poster = t > 4.5;
   if (!poster) { S.aim(BX, 0); S.hemi.intensity = 0.55; S.key.intensity = 0.3; S.darken(0.75, '#04050a'); streaks(t, 5);
     STU4.visible = true; NUR4.visible = true; PHONE4.visible = true; DRV2.visible = false; STU4.userData.arms[1].rotation.x = -1.6; STU4.updateMatrixWorld(); STU4.userData.arms[1].localToWorld(PHONE4.position.set(0, -0.68, 0.08)); PHONE4.rotation.set(-0.6, 0, 0);
     NUR4.userData.head.rotation.y = -0.5 + Math.sin(t * 1.2) * 0.1; STU4.userData.head.rotation.x = 0.35; NUR4.userData.arms.forEach(a => a.rotation.x = -0.6);
     const u = ease(t / 4.3); look(BX + lerp(-0.1, 0.1, u), lerp(1.5, 1.45, u), lerp(1.3, 1.2, u), BX, 1.05, -1.0, 66); }
-  else { S.aim(PX, -3); S.hemi.intensity = 0.35; S.key.intensity = 0.2; S.darken(0.85, '#04050a'); const v = ease(clamp((t - 4.3) / 3.7));
+  else { S.aim(PX, -3); S.hemi.intensity = 0.35; S.key.intensity = 0.2; S.darken(0.85, '#04050a'); const v = ease(clamp((t - 4.5) / 3.5));
     look(PX + lerp(0.6, 0.3, v), lerp(1.9, 1.85, v), lerp(-1.4, -2.2, v), PX, 1.75, -4.4, 54); }
   pin(tFolks, 1.0); pin(tGirl, 1.0);
-  tFolks.userData.pop((t - 0.5) / 0.35); if (t > 4.0) tFolks.visible = false; tGirl.userData.pop((t - 4.3) / 0.35);
+  tFolks.userData.pop((t - 0.5) / 0.35); if (t > 4.2) tFolks.visible = false; tGirl.userData.pop((t - 4.5) / 0.35);
   return qs;
 }
 function shotTV(t) { // 5段目 33〜42：2021年放送の、日本のテレビアニメ。全13話、脚本は漫画家の此元和津也
@@ -217,9 +217,9 @@ const SUBS = [
   [9.2, 13.2, '主人公は、<br>無口で偏屈な運転手。'],
   [13.2, 17.0, '身寄りはなく、<br>人とあまり関わらない。'],
   [17.2, 21.0, '見慣れた街なのに、<br>何かが少し違う。'],
-  [21.0, 25.0, '楽しみは、寝る前の落語と<br>仕事中のラジオ。'],
-  [25.2, 29.0, 'バズりたい大学生。<br>何かを隠す看護師。'],
-  [29.0, 33.0, '何でもない会話が、<br>失踪した少女につながる。'],
+  [21.0, 25.0, '楽しみは、寝る前の落語と<br>ラジオ。'],
+  [25.2, 29.5, 'バズりたい大学生。<br>何かを隠す看護師。'],
+  [29.5, 33.1, '何でもない会話が、<br>失踪した少女につながる。'],
   [33.2, 37.4, '2021年放送の、<br>日本のテレビアニメ。'],
   [37.4, 41.8, '全13話。脚本は、<br>漫画家の此元和津也。'],
   [42.2, 45.4, '登場人物は、<br>みんな動物の姿。'],
