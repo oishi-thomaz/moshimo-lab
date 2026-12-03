@@ -1,6 +1,6 @@
 {
  "k1": {
-  "dur": 5.28,
+  "dur": 4.979,
   "voice": "Sulafat",
   "text": "パスワードを、かえた。それでも、むすこの、てんを、だれかが、みている。",
   "model": "gemini-3.8-flash-tts"
@@ -144,7 +144,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c8": {
-  "dur": 3.55,
+  "dur": 3.135,
   "voice": "Aoede",
   "text": "ここから、あのいえの、あまどが、みえるんです。",
   "model": "gemini-3.8-flash-tts"
@@ -156,7 +156,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c10": {
-  "dur": 4.88,
+  "dur": 5.132,
   "voice": "Aoede",
   "text": "きょう、ハルトに、あわせてください。あのひとに、しられるまえに。",
   "model": "gemini-3.8-flash-tts"
