@@ -1,0 +1,194 @@
+{
+ "k1": {
+  "dur": 5.28,
+  "voice": "Sulafat",
+  "text": "パスワードを、かえた。それでも、むすこの、てんを、だれかが、みている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 5.33,
+  "voice": "Sulafat",
+  "text": "きょうゆうちゅうの、メンバー、エム。なつから、ずっと。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 6.046,
+  "voice": "Sulafat",
+  "text": "わたしの、パスワードで、うちを、みていたのは、ハルトくんの、ちちおや。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 5.809,
+  "voice": "Sulafat",
+  "text": "パスワードを、かえた。ログインちゅうの、スマホは、わたしの、いちだいだけに、なった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 4.316,
+  "voice": "Sulafat",
+  "text": "でも、きょうゆうの、いちらんに、しらない、なまえが、のこっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 5.555,
+  "voice": "Sulafat",
+  "text": "エム。きょうゆうを、はじめた、ひは、にだいめが、とうろく、された、つぎのひ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 3.928,
+  "voice": "Sulafat",
+  "text": "あの、ちちおやじゃない。もうひとり、いる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 4.339,
+  "voice": "Sulafat",
+  "text": "ソウタ。エムって、ひとに、ちずを、おくった？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 4.277,
+  "voice": "Leda",
+  "text": "ハルトくんが、おぼえてた、ばんごうに、おくった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 3.696,
+  "voice": "Puck",
+  "text": "ママの、ばんごう。ずっと、おぼえてた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 5.15,
+  "voice": "Sulafat",
+  "text": "いちねんまえに、いえを、でていった、ハルトくんの、ははおや。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 3.156,
+  "voice": "Sulafat",
+  "text": "その、ばんごうに、でんわを、かけた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 4.113,
+  "voice": "Aoede",
+  "text": "もしもし。ハルトは、そこに、いますか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 4.428,
+  "voice": "Aoede",
+  "text": "あのひとから、にげたとき、ハルトを、つれて、でられなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 4.342,
+  "voice": "Aoede",
+  "text": "はちがつに、しらない、ばんごうから、ちずが、とどいたんです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b10": {
+  "dur": 6.468,
+  "voice": "Aoede",
+  "text": "まいばん、にじ、あのこの、てんを、ずっと、みていました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b11": {
+  "dur": 5.852,
+  "voice": "Sulafat",
+  "text": "なつから、ソウタの、てんを、みていたのは、ハルトくんの、ははおやだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 5.491,
+  "voice": "Sulafat",
+  "text": "とだ、ミサキ。むすこの、みまもり、ジーピーエスを、なつから、みていた、ひと。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 2.642,
+  "voice": "Sulafat",
+  "text": "いま、どこに、いるんですか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 4.366,
+  "voice": "Aoede",
+  "text": "いえません。でも、まいあさ、ソウタくんに、あっています。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 3.743,
+  "voice": "Sulafat",
+  "text": "げつようびの、あさ。ソウタを、がっこうまで、おくった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 6.941,
+  "voice": "Sulafat",
+  "text": "つうがくろの、おうだんほどうに、まいあさ、たっている、みまもり、ボランティアの、おんなのひと。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 2.033,
+  "voice": "Aoede",
+  "text": "みやしたさん。ミサキです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 4.595,
+  "voice": "Sulafat",
+  "text": "はたを、もっていたのは、ハルトくんの、ははおやだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 3.55,
+  "voice": "Aoede",
+  "text": "ここから、あのいえの、あまどが、みえるんです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 3.744,
+  "voice": "Leda",
+  "text": "はたの、おばさん、いつも、ぼくの、なまえを、よんでくれる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c10": {
+  "dur": 4.88,
+  "voice": "Aoede",
+  "text": "きょう、ハルトに、あわせてください。あのひとに、しられるまえに。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 4.575,
+  "voice": "Sulafat",
+  "text": "ごご、さんじ、よんじっぷん。ソウタの、げこうの、じかん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 3.02,
+  "voice": "Sulafat",
+  "text": "ソウタの、てんが、つうがくろを、はずれた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 2.344,
+  "voice": "Sulafat",
+  "text": "じそく、よんじゅっキロ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 3.61,
+  "voice": "Sulafat",
+  "text": "ソウタは、いま、くるまの、なかに、いる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 4.034,
+  "voice": "Schedar",
+  "text": "じかい。さいしゅうわ。いちじょうほう。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
