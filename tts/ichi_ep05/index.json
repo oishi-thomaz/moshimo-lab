@@ -1,0 +1,188 @@
+{
+ "k1": {
+  "dur": 4.445,
+  "voice": "Sulafat",
+  "text": "きゅうさいの、むすこの、てんが、じそく、よんじゅっキロで、はしっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 1.77,
+  "voice": "Leda",
+  "text": "ママ、ただいま。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 5.007,
+  "voice": "Sulafat",
+  "text": "むすこの、てんは、くるまの、なか。でも、ソウタは、あるいて、かえってきた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 4.517,
+  "voice": "Sulafat",
+  "text": "ソウタ。ランドセルの、タグは、どこに、あるの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 3.867,
+  "voice": "Leda",
+  "text": "ハルトくんの、パパの、くるまに、いれてきた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 3.209,
+  "voice": "Puck",
+  "text": "パパが、どこに、いくか、わかるように。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 5.391,
+  "voice": "Sulafat",
+  "text": "くるまの、なかの、てんは、ソウタじゃない。こどもたちが、しかけた、タグだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 3.601,
+  "voice": "Sulafat",
+  "text": "てんは、かわを、わたって、となりまちに、はいった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 4.181,
+  "voice": "Aoede",
+  "text": "その、みちの、さきは、わたしの、へやです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2b": {
+  "dur": 5.154,
+  "voice": "Aoede",
+  "text": "あのひとは、ハルトが、いなくなったら、わたしが、つれていったと、おもう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 5.319,
+  "voice": "Sulafat",
+  "text": "きょうゆうは、おたがい。エムの、いばしょも、わたしの、ちずに、でていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 5.519,
+  "voice": "Sulafat",
+  "text": "パスワードを、かえるまで、あの、ちちおやは、わたしの、ちずを、みていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 4.393,
+  "voice": "Sulafat",
+  "text": "あの、くるまが、むかっているのは、ハルトくんの、ははおやの、へや。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 4.879,
+  "voice": "Sulafat",
+  "text": "むすこの、タグを、のせた、くるまが、にげた、ははおやの、へやに、むかっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 2.249,
+  "voice": "Sulafat",
+  "text": "ミサキさん、いますぐ、そこを、でて。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 5.276,
+  "voice": "Sulafat",
+  "text": "ちずに、ふたつの、てんを、ならべた。くるまの、あおと、ミサキさんの、あか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 3.546,
+  "voice": "Sulafat",
+  "text": "あおが、かどを、まがるまえに、あかが、へやを、でた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 5.876,
+  "voice": "Sulafat",
+  "text": "ごご、よじ、ごじゅうにふん。あおい、てんは、からっぽの、へやの、まえで、とまった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 3.135,
+  "voice": "Sulafat",
+  "text": "その、ばしょを、そのまま、けいさつに、つたえた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 7.42,
+  "voice": "Sulafat",
+  "text": "よあけ。うちの、げんかんの、まえ。まいばん、ハルトくんが、じゅっぷん、たっていた、ばしょ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 2.182,
+  "voice": "Puck",
+  "text": "ママ。みえてた？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 4.157,
+  "voice": "Aoede",
+  "text": "まいばん、にじ。ずっと、みてたよ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 5.096,
+  "voice": "Leda",
+  "text": "ここまで、あるけば、てんが、うごくって、ハルトくん、いってた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d5": {
+  "dur": 4.963,
+  "voice": "Puck",
+  "text": "てんが、うごいたら、ママが、みつけてくれると、おもった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d6": {
+  "dur": 7.47,
+  "voice": "Sulafat",
+  "text": "げんかんの、まえの、じゅっぷんは、ママに、みつけてもらうための、じゅっぷんだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d7": {
+  "dur": 5.941,
+  "voice": "Aoede",
+  "text": "みやしたさん。ソウタくんの、てんが、あのこを、まもってくれました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e1": {
+  "dur": 4.291,
+  "voice": "Sulafat",
+  "text": "すうじつご。みまもり、アプリに、つうちが、きた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e2": {
+  "dur": 2.301,
+  "voice": "Sulafat",
+  "text": "とうろく、している、きき、さんだい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e3": {
+  "dur": 2.795,
+  "voice": "Sulafat",
+  "text": "さんだいめの、なまえは、アヤ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e4": {
+  "dur": 2.67,
+  "voice": "Sulafat",
+  "text": "わたしは、なにも、もっていない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 2.092,
+  "voice": "Schedar",
+  "text": "いちじょうほう。かん。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
