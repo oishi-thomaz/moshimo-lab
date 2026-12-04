@@ -18,7 +18,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a3": {
-  "dur": 4.517,
+  "dur": 4.523,
   "voice": "Sulafat",
   "text": "ソウタ。ランドセルの、タグは、どこに、あるの？",
   "model": "gemini-3.8-flash-tts"
@@ -42,7 +42,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b1": {
-  "dur": 3.601,
+  "dur": 3.986,
   "voice": "Sulafat",
   "text": "てんは、かわを、わたって、となりまちに、はいった。",
   "model": "gemini-3.8-flash-tts"
@@ -138,13 +138,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "d5": {
-  "dur": 4.963,
+  "dur": 4.173,
   "voice": "Puck",
   "text": "てんが、うごいたら、ママが、みつけてくれると、おもった。",
   "model": "gemini-3.8-flash-tts"
  },
  "d6": {
-  "dur": 7.47,
+  "dur": 5.446,
   "voice": "Sulafat",
   "text": "げんかんの、まえの、じゅっぷんは、ママに、みつけてもらうための、じゅっぷんだった。",
   "model": "gemini-3.8-flash-tts"
