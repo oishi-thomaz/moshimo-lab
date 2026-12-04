@@ -32,7 +32,7 @@ export function appIcon(g, x, y, r, c = I.app) {
 // p は phoneFrame の中（w×h）。view={x,y,z}＝地図のどこを中心に、何倍で見るか
 // dots=[{x,y,name,ch,col,pulse,a}]、trail=[[x,y]...]（点線の通り道）、trailK＝どこまで描くか、night＝夜の地図
 // sheet={title,sub,time,col}＝下のカード、banner={title,body,time}＝上から降りる通知
-export function mapApp(p, w, h, { t = 0, view = { x: 500, y: 700, z: 1 }, dots = [], trail = null, trailK = 1, night = 0, sheet = null, banner = null, bannerT = 0, labels = true, homeA = 1, hiT14 = 0 } = {}) {
+export function mapApp(p, w, h, { t = 0, view = { x: 500, y: 700, z: 1 }, dots = [], trail = null, trailK = 1, night = 0, sheet = null, banner = null, bannerT = 0, labels = true, homeA = 1, hiT14 = 0, extra = null } = {}) {
   const z = view.z * (w / 1000) * 1.0;
   const land = mix(I.land, I.night, night), blk = mix(I.block, I.nblock, night), rd = mix(I.road, I.nroad, night);
   p.save(); p.fillStyle = land; p.fillRect(0, 0, w, h);
@@ -68,6 +68,8 @@ export function mapApp(p, w, h, { t = 0, view = { x: 500, y: 700, z: 1 }, dots =
     text(p, 'みどり小', 805, 610, { size: 28, color: night ? 'rgba(230,220,190,.6)' : '#8a7a5a', weight: 800 });
     text(p, 'みどり公園', 950, 860, { size: 26, color: night ? 'rgba(180,220,180,.5)' : '#5a7a4a', weight: 800 });
   }
+  // 話ごとに足す道・建物（地図の座標で描く）
+  if (extra) extra(p, { night });
   // 3丁目14番（強調）
   if (hiT14 > 0) { p.save(); p.globalAlpha = hiT14; p.lineWidth = 6; p.strokeStyle = I.dot; p.setLineDash([14, 10]); p.strokeRect(T14.x - 60, T14.y - 52, 120, 104); p.restore(); }
   // 自宅
