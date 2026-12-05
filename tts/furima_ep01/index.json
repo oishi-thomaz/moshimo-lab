@@ -1,0 +1,200 @@
+{
+ "k1": {
+  "dur": 5.007,
+  "voice": "Kore",
+  "text": "フリマで、かった、ちゅうこの、ベビーカーに、わたしの、なまえの、ネームバンド。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 1.654,
+  "voice": "Leda",
+  "text": "ママ、それ、なあに？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 5.451,
+  "voice": "Kore",
+  "text": "ろくねんまえ、むすめが、うまれた、ひの、びょういんの、ネームバンド。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 6.227,
+  "voice": "Kore",
+  "text": "はせがわユイ、さんじゅうはっさい。はるに、ふたりめが、うまれる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 7.911,
+  "voice": "Kore",
+  "text": "ベビーカーは、フリマで、さんぜん、はっぴゃくえん。しゅっぴんしゃは、カナ、エス。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 6.245,
+  "voice": "Kore",
+  "text": "ポケットの、おくに、あかちゃんの、てくびの、バンドが、のこっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 9.25,
+  "voice": "Kore",
+  "text": "はせがわユイ、ベビー。にせん、にじゅうねん、しがつ、じゅうににち、ごぜん、にじ、じゅっぷん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 5.739,
+  "voice": "Kore",
+  "text": "さくら、さんいん。むすめの、メイが、うまれた、びょういん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 5.074,
+  "voice": "Kore",
+  "text": "どうして、メイのが、しらない、ひとの、ベビーカーに…",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 4.669,
+  "voice": "Kore",
+  "text": "でも、メイの、ネームバンドは、へそのおと、いっしょに、しまってある。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 4.4,
+  "voice": "Kore",
+  "text": "はこを、あけた。ネームバンドは、ちゃんと、ここにある。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 5.766,
+  "voice": "Kore",
+  "text": "むすめの、なまえの、ネームバンドが、にほん、ある。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 4.312,
+  "voice": "Kore",
+  "text": "おなじ、なまえ。おなじ、ひ。おなじ、びょういん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 3.494,
+  "voice": "Kore",
+  "text": "でも、いっかしょだけ、ちがう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 8.633,
+  "voice": "Kore",
+  "text": "ベビーカーの、ほうは、さんぜん、にひゃく、よんじゅうグラム。うちの、はこの、ほうは、にせん、きゅうひゃく、はちじゅうグラム。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 7.494,
+  "voice": "Kore",
+  "text": "ぼしてちょうを、ひらいた。メイの、たいじゅうは、さんぜん、にひゃく、よんじゅうグラム。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 7.712,
+  "voice": "Kore",
+  "text": "ろくねんまえ、メイの、あしに、ついていたのは、べつの、あかちゃんの、ネームバンドだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 4.819,
+  "voice": "Kore",
+  "text": "フリマの、ベビーカーから、でてきた、にほんめの、ネームバンド。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 5.171,
+  "voice": "Kore",
+  "text": "ポケットの、ネームバンドは、どこで、てにいれたんですか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 5.954,
+  "voice": "Despina",
+  "text": "ははの、いひんです。ははは、さくら、さんいんの、じょさんしでした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 6.102,
+  "voice": "Despina",
+  "text": "せんげつ、なくなりました。ははの、ノートに、こう、かいて、ありました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 7.884,
+  "voice": "Despina",
+  "text": "にじ、じゅっぷんの、こと、にじ、ごじゅっぷんの、こ。わたしが、とりちがえました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 5.333,
+  "voice": "Kore",
+  "text": "あの、よる、おなじ、びょういんで、もうひとりの、おんなのこが、うまれていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 2.54,
+  "voice": "Leda",
+  "text": "ママ？ どうしたの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 5.95,
+  "voice": "Kore",
+  "text": "メイは、ママにも、パパにも、にてないと、よく、いわれる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 3.052,
+  "voice": "Kore",
+  "text": "その、よる、もう、いっつう、とどいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 5.58,
+  "voice": "Despina",
+  "text": "にじ、ごじゅっぷんの、この、おかあさんの、なまえ、しりたいですか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 4.043,
+  "voice": "Kore",
+  "text": "しりたくない。でも、ゆびが、はいを、おしていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 1.384,
+  "voice": "Despina",
+  "text": "にしだ、マキさんです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d5": {
+  "dur": 4.504,
+  "voice": "Kore",
+  "text": "まいあさ、ようちえんの、もんで、あう。いちばん、なかの、いい、ママとも。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d6": {
+  "dur": 3.057,
+  "voice": "Aoede",
+  "text": "ユイちゃん。ベビーカー、もう、とどいた？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d7": {
+  "dur": 4.655,
+  "voice": "Kore",
+  "text": "ベビーカーの、ことは、だれにも、はなしていない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 2.337,
+  "voice": "Schedar",
+  "text": "じかい。ママとも。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
