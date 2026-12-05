@@ -121,9 +121,9 @@ function sWeek1(t, d) { // 1週間後。課長が、会議の前に、空いて�
 }
 function sWeek2(t, d) { // 2週間後。2分たっても脚が震えにくくなって、笑っていた若手のほうが30秒で崩れる
   reset(); lift(120); const sec = 90 + t * 30 / d;
-  wallSit(KACHO, t, -0.6, { shake: 0.15, hot: 0.1 }); timer(-0.3, fmtMS(120 - sec));
+  wallSit(KACHO, t, -0.6, { shake: 0.15, hot: 0.1 }); timer(-0.05, fmtMS(120 - sec)); TIMER.position.y = 1.85; TIMER.position.x = -1.2;
   const sl = ease(clamp((t - d * 0.55) / (d * 0.25))); wallSit(WAKATE, t, 0.6, { shake: 2.2, hot: 0.9, slide: sl }); sweatW.userData.set(1, t);
-  if (t > d * 0.6) say(kuzureru, t, d * 0.6, 0.0, 1.95, WZ + 0.4, 1.05);
+  if (t > d * 0.6) say(kuzureru, t, d * 0.6, 0.45, 1.65, WZ + 0.4, 1.05);
   setHud('毎日2分 空気椅子', '2週間後', 1);
   lift(330); look(1.9, 1.5, WZ + 5.0, -0.35, 1.2, WZ + 0.3, 50);
   return S;
