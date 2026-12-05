@@ -195,7 +195,7 @@ export function gate(g, { dim = 0 } = {}) {
   for (const gx of [80, 1000]) { fillRR(g, gx - 50, 300, 100, 820, 6, mix('#e9e4da', '#3a3630', dim)); fillRR(g, gx - 60, 280, 120, 40, 6, mix('#d8d0c2', '#302c26', dim)); }
   for (let i = 0; i < 16; i++) line(g, 150 + i * 52, 700, 150 + i * 52, 1110, 8, mix('#f4f1ea', '#3a3a3a', dim));
   line(g, 130, 720, 950, 720, 10, mix('#f4f1ea', '#3a3a3a', dim)); line(g, 130, 1090, 950, 1090, 10, mix('#f4f1ea', '#3a3a3a', dim));
-  fillRR(g, 30, 420, 100, 300, 6, mix('#fff', '#444', dim)); [...'みなと幼稚園'].forEach((ch, i) => text(g, ch, 80, 455 + i * 46, { size: 38, color: mix('#3a3a3a', '#aaa', dim), weight: 800, font: SERIF }));
+  fillRR(g, 30, 420, 100, 300, 6, mix('#f6f2ea', '#444444', dim)); [...'みなと幼稚園'].forEach((ch, i) => text(g, ch, 80, 455 + i * 46, { size: 38, color: mix('#3a3a3a', '#aaa', dim), weight: 800, font: SERIF }));
   // 木
   circ(g, 860, 360, 200, mix('#9fc08a', '#2a3a2a', dim)); circ(g, 720, 300, 150, mix('#b0cc98', '#2e3e2e', dim));
 }
