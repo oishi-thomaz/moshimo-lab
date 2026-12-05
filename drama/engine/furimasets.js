@@ -1,0 +1,201 @@
+// 「フリマ」の場面：フリマアプリ「ウリカ」（架空。ロゴも実在のアプリに似せない）の画面、中古のベビーカー、
+//   病院のネームバンド（2本並べる）、へその緒の桐箱、母子手帳の出生の記録、助産師のノート、ロック画面の通知、幼稚園の門
+import { W, H, clamp, lerp, inv, ease, easeOut, rng, rr, fillRR, circ, ell, poly, line, vgrad, glow, rgba, mix, text, FONT, SERIF } from './core.js';
+import { toneRect } from './noir.js';
+import { hand } from './okihaisets.js';
+
+export const FM = {
+  red: '#e8383f', red2: '#ff6b6b', app: '#e8383f', pink: '#f4a3bd', pink2: '#e98aa8', paper: '#fbfaf6', ink: '#1b2a4a',
+  wood: '#d9c29a', wood2: '#c4a878', cream: '#f3ead8', line: '#2fb85a', ui: '#f5f5f7', uiText: '#17181c', uiSub: '#70747e',
+};
+
+// ---------- アプリのアイコン（赤い角丸に白い値札） ----------
+export function uricaIcon(g, x, y, r, c = FM.app) {
+  fillRR(g, x - r, y - r, r * 2, r * 2, r * 0.45, c);
+  g.save(); g.translate(x, y); g.rotate(-0.5);
+  poly(g, [[-r * 0.55, -r * 0.32], [r * 0.25, -r * 0.32], [r * 0.6, 0], [r * 0.25, r * 0.32], [-r * 0.55, r * 0.32]], '#fff');
+  circ(g, r * 0.22, 0, r * 0.1, c); g.restore();
+}
+export function talkIcon(g, x, y, r) {
+  fillRR(g, x - r, y - r, r * 2, r * 2, r * 0.45, FM.line);
+  ell(g, x, y - r * 0.05, r * 0.66, r * 0.5, '#fff'); poly(g, [[x - r * 0.25, y + r * 0.3], [x - r * 0.4, y + r * 0.62], [x + r * 0.05, y + r * 0.38]], '#fff');
+}
+
+// ---------- ロック画面の通知（app＝'urica'|'talk'） ----------
+export function lockF(g, { t = 0, date = '12月5日 土曜日', clock = '14:20', notifs = [], dim = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, mix('#2a2430', '#07080c', dim)], [0.6, '#100f16'], [1, '#06070a']]);
+  text(g, date, 540, 200, { size: 42, color: 'rgba(255,255,255,.85)', weight: 500 });
+  text(g, clock, 540, 330, { size: 190, color: '#f4f6fa', weight: 500 });
+  let y = 500;
+  for (const n of notifs) {
+    const a = easeOut(clamp((t - (n.t || 0)) / 0.3)); if (a <= 0) continue;
+    g.save(); g.globalAlpha = a; g.translate(0, (1 - a) * -40);
+    fillRR(g, 60, y, 960, 220, 44, 'rgba(236,240,250,.17)');
+    if (n.app === 'talk') talkIcon(g, 140, y + 70, 34); else uricaIcon(g, 140, y + 70, 34);
+    text(g, n.app === 'talk' ? 'トーク' : 'ウリカ', 196, y + 70, { size: 30, color: 'rgba(255,255,255,.7)', align: 'left', weight: 600 });
+    text(g, n.time || '今', 980, y + 70, { size: 30, color: 'rgba(255,255,255,.6)', align: 'right', weight: 500 });
+    text(g, n.title || '', 100, y + 134, { size: 44, color: '#fff', align: 'left', weight: 900 });
+    if (n.body) text(g, n.body, 100, y + 186, { size: 36, color: 'rgba(255,255,255,.88)', align: 'left', weight: 600 });
+    g.restore(); y += 246;
+  }
+  if (notifs.length) glow(g, 540, 640, 700, 'rgba(255,150,160,1)', 0.08);
+}
+
+// ---------- ベビーカー（横から。x,y＝床の中心、s＝大きさ）。pocket＝背もたれの後ろのポケットから白いバンドがのぞく ----------
+export function stroller(g, x, y, s = 1, { pocket = 1, col = '#5d6f86', col2 = '#4a5a6e', fold = 0 } = {}) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  ell(g, 0, 8, 330, 34, 'rgba(0,0,0,.3)');
+  // 車輪
+  for (const wx of [-230, -150, 170, 250]) { circ(g, wx, -48, 48, '#22252c'); circ(g, wx, -48, 30, '#3a3e48'); circ(g, wx, -48, 9, '#b8bcc6'); }
+  // フレーム
+  g.lineCap = 'round';
+  line(g, -190, -60, 40, -330, 16, '#c9ccd4'); line(g, 210, -60, -20, -330, 16, '#b2b6c0');
+  line(g, -40, -340, -210, -700, 16, '#c9ccd4'); fillRR(g, -270, -740, 120, 34, 16, '#30333b'); // 持ち手
+  // シート（座面と背もたれ）
+  g.beginPath(); g.moveTo(-170, -560); g.quadraticCurveTo(-120, -300, 10, -300); g.lineTo(200, -310); g.quadraticCurveTo(230, -360, 200, -400); g.lineTo(20, -400); g.quadraticCurveTo(-60, -420, -90, -600); g.closePath(); g.fillStyle = col; g.fill();
+  toneRect(g, -200, -620, 440, 340, 'rgba(0,0,0,.12)', 8, 1.6);
+  // ほろ
+  g.beginPath(); g.moveTo(-200, -560); g.quadraticCurveTo(-180, -800, 60, -760); g.quadraticCurveTo(40, -640, -60, -600); g.closePath(); g.fillStyle = col2; g.fill();
+  for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(-200 + i * 40, -560 - i * 4); g.quadraticCurveTo(-170 + i * 40, -780 + i * 18, 60 - i * 30, -760 + i * 40); g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.18)'; g.stroke(); }
+  // 背もたれの後ろのポケット
+  fillRR(g, -210, -520, 110, 150, 14, col2); line(g, -205, -500, -105, -500, 4, 'rgba(255,255,255,.25)');
+  if (pocket > 0) { g.save(); g.globalAlpha = pocket; g.translate(-160, -510); g.rotate(-0.35); fillRR(g, -12, -70, 24, 80, 8, FM.pink); fillRR(g, -10, -70, 20, 40, 4, FM.paper); g.restore(); glow(g, -160, -540, 90, 'rgba(255,190,210,1)', 0.25 * pocket); }
+  g.restore();
+}
+
+// ---------- ネームバンド（x,y＝中心、s＝大きさ、rot＝傾き）。print＝印刷の字 / 手書きの字。foot＝小さな足形のハンコ ----------
+export function band(g, x, y, s = 1, { rot = 0, name = '長谷川ユイ ベビー', sex = '女', date = '2020.4.12', time = '2:10', weight = '3240', hosp = 'さくら産院', print = false, foot = true, hiW = 0, curl = 1, seed = 3 } = {}) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  // ベルト（ゆるく丸まったピンクの帯）
+  g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 24; g.shadowOffsetY = 10;
+  g.beginPath(); g.moveTo(-430, 40); g.bezierCurveTo(-300, 70 * curl, -200, -10, 0, -10); g.bezierCurveTo(200, -10, 300, 70 * curl, 430, 40);
+  g.lineWidth = 64; g.strokeStyle = FM.pink; g.lineCap = 'round'; g.stroke(); g.restore();
+  g.beginPath(); g.moveTo(-430, 40); g.bezierCurveTo(-300, 70 * curl, -200, -10, 0, -10); g.bezierCurveTo(200, -10, 300, 70 * curl, 430, 40); g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,.35)'; g.stroke();
+  for (let i = 0; i < 5; i++) circ(g, 300 + i * 26, 22 + i * 4 * curl, 7, 'rgba(120,40,70,.45)'); // 調整の穴
+  ell(g, -380, 34, 26, 22, '#f8d6e2'); circ(g, -380, 34, 9, 'rgba(120,40,70,.4)'); // ボタン
+  // 名前の窓（白い紙）
+  fillRR(g, -250, -90, 500, 170, 18, 'rgba(255,255,255,.55)');
+  fillRR(g, -238, -80, 476, 150, 12, FM.paper);
+  if (print) {
+    text(g, name, -220, -46, { size: 40, color: '#14161c', align: 'left', weight: 900 });
+    text(g, `${sex}  ${date}  ${time}`, -220, 2, { size: 30, color: '#2a2d36', align: 'left', weight: 700 });
+    text(g, `${weight} g`, -220, 44, { size: 30, color: hiW ? FM.red : '#2a2d36', align: 'left', weight: 900 });
+    text(g, hosp, 226, 44, { size: 24, color: '#6a6e78', align: 'right', weight: 700 });
+  } else {
+    hand(g, name, -224, -44, { size: 38, color: FM.ink, seed });
+    hand(g, `${sex}  ${date}  ${time}`, -224, 4, { size: 30, color: FM.ink, seed: seed + 3 });
+    hand(g, `${weight} g`, -224, 46, { size: 32, color: hiW ? FM.red : FM.ink, seed: seed + 5 });
+    text(g, hosp, 226, 46, { size: 22, color: '#8a6a78', align: 'right', weight: 700 });
+    if (foot) { g.save(); g.globalAlpha = 0.65; g.translate(170, -30); g.rotate(0.2); ell(g, 0, 0, 16, 28, '#b8324a'); for (let i = 0; i < 5; i++) circ(g, -12 + i * 6.5, -34 + Math.abs(i - 1) * 2, 4.2 - i * 0.4, '#b8324a'); g.restore(); }
+  }
+  if (hiW) { g.save(); g.globalAlpha = hiW; g.lineWidth = 7; g.strokeStyle = FM.red; g.beginPath(); g.ellipse(-150, 46, 110, 36, -0.04, 0, 7 * hiW); g.stroke(); g.restore(); }
+  g.restore();
+}
+
+// ---------- 木のテーブルの上（真上から） ----------
+export function table(g, { dim = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, mix('#8a6a4a', '#2a2018', dim)], [1, mix('#6e5236', '#1e160f', dim)]]);
+  const R = rng(9); for (let i = 0; i < 40; i++) { const y = -300 + i * 62 + R() * 20; g.beginPath(); g.moveTo(-300, y); for (let x = -300; x < W + 300; x += 80) g.lineTo(x, y + Math.sin(x * 0.01 + i) * 6); g.lineWidth = 2 + R() * 3; g.strokeStyle = 'rgba(40,24,10,.16)'; g.stroke(); }
+}
+
+// ---------- へその緒の桐箱（真上から。open 0..1 でふたがずれる） ----------
+export function kiribako(g, x, y, s = 1, { open = 1, bandA = 1, name = '長谷川メイ' } = {}) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 30; g.shadowOffsetY = 14; fillRR(g, -300, -220, 600, 440, 10, FM.wood); g.restore();
+  for (let i = 0; i < 9; i++) line(g, -296, -200 + i * 50, 296, -196 + i * 50, 2, 'rgba(120,90,50,.18)');
+  fillRR(g, -270, -190, 540, 380, 6, '#f6f0e6'); // 中の綿
+  for (let i = 0; i < 18; i++) { const R = rng(i + 2); ell(g, -250 + R() * 500, -170 + R() * 340, 40 + R() * 40, 20 + R() * 16, 'rgba(255,255,255,.6)'); }
+  // へその緒の包み
+  g.save(); g.translate(-150, -30); g.rotate(-0.1); fillRR(g, -70, -90, 140, 180, 8, '#fff'); line(g, -70, -20, 70, -20, 3, 'rgba(200,60,80,.6)'); text(g, 'へその緒', 0, 40, { size: 26, color: '#5a4a40', font: SERIF, weight: 700 }); g.restore();
+  // 名前
+  text(g, name, 160, -140, { size: 26, color: '#5a4a40', font: SERIF, weight: 700 });
+  if (bandA > 0) { g.save(); g.globalAlpha = bandA; band(g, 90, 60, 0.4, { print: true, weight: '2980', rot: 0.05 }); g.restore(); }
+  // ふた
+  if (open < 1) { const k = ease(open); g.save(); g.translate(lerp(0, 520, k), lerp(0, -80, k)); g.rotate(lerp(0, 0.12, k)); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 30; fillRR(g, -310, -230, 620, 460, 10, FM.wood2); g.shadowColor = 'transparent'; for (let i = 0; i < 9; i++) line(g, -306, -210 + i * 50, 306, -206 + i * 50, 2, 'rgba(120,90,50,.2)'); text(g, '臍帯', 0, 0, { size: 90, color: '#5a4228', font: SERIF, weight: 900 }); g.restore(); }
+  g.restore();
+}
+
+// ---------- 母子手帳の出生の記録（紙。hi＝体重の行を赤で囲む 0..1） ----------
+export function techo(g, { t = 0, hi = 0, weight = '3240', time = '午前 2時10分', hosp = 'さくら産院' } = {}) {
+  table(g, { dim: 0.2 });
+  g.save(); g.translate(540, 760); g.rotate(-0.03);
+  g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 40; g.shadowOffsetY = 18; fillRR(g, -420, -520, 840, 1040, 12, '#fffdf7'); g.shadowColor = 'transparent';
+  fillRR(g, -420, -520, 840, 110, 12, '#f3c6d3'); text(g, '出産の状態', 0, -464, { size: 46, color: '#5a2a3a', weight: 900 });
+  const rows = [['出産日時', `2020年4月12日 ${time}`], ['出産場所', hosp], ['性別', '女'], ['体重', `${weight} g`], ['身長', '49.5 cm'], ['母の氏名', '長谷川ユイ']];
+  rows.forEach(([k, v], i) => {
+    const y = -340 + i * 130; line(g, -380, y + 60, 380, y + 60, 2, 'rgba(90,60,60,.25)');
+    text(g, k, -360, y, { size: 34, color: '#7a6a6a', align: 'left', weight: 700 });
+    hand(g, v, -110, y, { size: k === '体重' ? 50 : 40, color: k === '体重' && hi ? FM.red : FM.ink, seed: 11 + i });
+    if (k === '体重' && hi) { g.save(); g.globalAlpha = hi; g.lineWidth = 8; g.strokeStyle = FM.red; g.beginPath(); g.ellipse(30, y, 210, 58, -0.02, 0, 7 * hi); g.stroke(); g.restore(); }
+  });
+  g.restore();
+}
+
+// ---------- フリマの商品ページ（スマホの中 w×h） ----------
+export function itemPage(p, w, h, { t = 0, sold = 1, price = '3,800', title = 'ベビーカー A型 両対面 美品', seller = 'kana_s', soldA = 1 } = {}) {
+  p.fillStyle = '#fff'; p.fillRect(0, 0, w, h);
+  // 写真
+  vgrad(p, 0, 0, w, 560, [[0, '#ece7df'], [1, '#d9d2c6']]);
+  stroller(p, w / 2 + 30, 520, 0.62, { pocket: 0 });
+  fillRR(p, 0, 0, w, 120, 0, 'rgba(255,255,255,.0)'); text(p, '‹', 40, 76, { size: 64, color: '#333', weight: 500 });
+  if (sold) { p.save(); p.globalAlpha = soldA; poly(p, [[0, 0], [250, 0], [0, 250]], FM.red); p.translate(70, 70); p.rotate(-Math.PI / 4); text(p, 'SOLD', 0, 0, { size: 50, color: '#fff', weight: 900 }); p.restore(); }
+  // 文字
+  text(p, title, 40, 620, { size: 40, color: FM.uiText, align: 'left', weight: 900 });
+  text(p, `¥${price}`, 40, 700, { size: 58, color: FM.uiText, align: 'left', weight: 900 });
+  text(p, '送料込み', 40 + 34 * price.length + 70, 708, { size: 26, color: FM.uiSub, align: 'left', weight: 700 });
+  line(p, 30, 770, w - 30, 770, 2, '#eee');
+  text(p, '出品者', 40, 820, { size: 28, color: FM.uiSub, align: 'left', weight: 700 });
+  circ(p, 80, 900, 44, '#c9b8a8'); text(p, 'K', 80, 902, { size: 40, color: '#fff' });
+  text(p, seller, 146, 884, { size: 40, color: FM.uiText, align: 'left', weight: 900 });
+  text(p, '★★★★★  12', 146, 932, { size: 28, color: '#f2a31b', align: 'left', weight: 700 });
+}
+
+// ---------- 取引メッセージ（白いアプリの画面。msgs＝[{t, text, me, img}]） ----------
+export function tradeChat(p, w, h, { t = 9, msgs = [], title = '取引メッセージ', sub = 'ベビーカー A型 両対面 美品', scroll = 0, hi = -1 } = {}) {
+  p.fillStyle = FM.ui; p.fillRect(0, 0, w, h);
+  let y = 230 - scroll;
+  msgs.forEach((m, i) => {
+    const a = clamp((t - (m.t || 0)) / 0.25); if (a <= 0) return;
+    p.save(); p.globalAlpha = a;
+    if (m.img) { const iw = 470, ih = 330, x = m.me ? w - 40 - iw : 110; if (!m.me) { circ(p, 60, y + 36, 32, '#c9b8a8'); text(p, 'K', 60, y + 38, { size: 30, color: '#fff' }); } fillRR(p, x - 6, y - 6, iw + 12, ih + 12, 22, '#fff'); p.save(); rr(p, x, y, iw, ih, 18); p.clip(); p.translate(x, y); m.img(p, iw, ih); p.restore(); p.restore(); y += ih + 30; return; }
+    p.font = `800 36px ${FONT}`;
+    const lines = String(m.text).split('\n'), bw = Math.min(w - 170, Math.max(...lines.map(s => p.measureText(s).width)) + 56), bh = lines.length * 50 + 34;
+    const x = m.me ? w - 30 - bw : 110;
+    if (!m.me) { circ(p, 60, y + 36, 32, '#c9b8a8'); text(p, 'K', 60, y + 38, { size: 30, color: '#fff' }); }
+    if (i === hi) { p.save(); p.globalAlpha = 0.35 + 0.25 * Math.sin(t * 5); fillRR(p, x - 10, y - 10, bw + 20, bh + 20, 34, FM.red2); p.restore(); }
+    fillRR(p, x, y, bw, bh, 26, m.me ? FM.app : '#fff');
+    lines.forEach((s, k) => text(p, s, x + 28, y + 41 + k * 50, { size: 36, color: m.me ? '#fff' : FM.uiText, align: 'left' }));
+    if (m.time && (m.me || x + bw + 80 < w)) text(p, m.time, m.me ? x - 12 : x + bw + 12, y + bh - 14, { size: 22, color: '#9a9ea8', align: m.me ? 'right' : 'left', weight: 600 });
+    p.restore(); y += bh + 22;
+  });
+  // ヘッダー
+  fillRR(p, 0, 0, w, 190, 0, '#fff'); line(p, 0, 190, w, 190, 2, '#e6e6ea');
+  text(p, '‹', 40, 82, { size: 64, color: '#333', weight: 500 }); text(p, title, w / 2, 82, { size: 40, color: FM.uiText, weight: 900 });
+  fillRR(p, 30, 120, 60, 54, 8, '#ddd6cc'); stroller(p, 60, 168, 0.06, { pocket: 0 });
+  text(p, sub, 108, 148, { size: 28, color: FM.uiSub, align: 'left', weight: 700 });
+}
+
+// ---------- 助産師の古いノート（紙の写真。k 0..1 で最後の行が出る） ----------
+export function mitsukoNote(g, w, h, { k = 1 } = {}) {
+  vgrad(g, 0, 0, w, h, [[0, '#e9dfc8'], [1, '#d8cbb0']]);
+  for (let i = 0; i < 8; i++) line(g, 20, 50 + i * 44, w - 20, 50 + i * 44, 2, 'rgba(70,90,140,.28)');
+  line(g, 70, 0, 70, h, 2, 'rgba(200,80,80,.35)');
+  hand(g, '4月12日', 90, 64, { size: 28, color: '#2a2a40', seed: 21, style: 'b' });
+  hand(g, '2時10分の子と、', 90, 132, { size: 32, color: '#2a2a40', seed: 22, style: 'b' });
+  hand(g, '2時50分の子。', 90, 198, { size: 32, color: '#2a2a40', seed: 24, style: 'b' });
+  if (k > 0) hand(g, '私が、取り違えました。', 84, 272, { size: 31, color: '#7a1a1a', seed: 23, style: 'b', alpha: k });
+  g.save(); g.globalAlpha = 0.18; ell(g, w * 0.75, h * 0.7, 80, 50, '#7a5a30'); g.restore(); // しみ
+}
+
+// ---------- 幼稚園の門（朝。背景だけ） ----------
+export function gate(g, { dim = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, mix('#cfe0ea', '#2a3038', dim)], [1, mix('#e8e2d6', '#1a1c20', dim)]]);
+  vgrad(g, -300, 1100, W + 600, 900, [[0, mix('#c8b89c', '#2a241c', dim)], [1, mix('#b0a084', '#1a1610', dim)]]);
+  // 門柱とフェンス
+  for (const gx of [80, 1000]) { fillRR(g, gx - 50, 300, 100, 820, 6, mix('#e9e4da', '#3a3630', dim)); fillRR(g, gx - 60, 280, 120, 40, 6, mix('#d8d0c2', '#302c26', dim)); }
+  for (let i = 0; i < 16; i++) line(g, 150 + i * 52, 700, 150 + i * 52, 1110, 8, mix('#f4f1ea', '#3a3a3a', dim));
+  line(g, 130, 720, 950, 720, 10, mix('#f4f1ea', '#3a3a3a', dim)); line(g, 130, 1090, 950, 1090, 10, mix('#f4f1ea', '#3a3a3a', dim));
+  fillRR(g, 30, 420, 100, 300, 6, mix('#fff', '#444', dim)); [...'みなと幼稚園'].forEach((ch, i) => text(g, ch, 80, 455 + i * 46, { size: 38, color: mix('#3a3a3a', '#aaa', dim), weight: 800, font: SERIF }));
+  // 木
+  circ(g, 860, 360, 200, mix('#9fc08a', '#2a3a2a', dim)); circ(g, 720, 300, 150, mix('#b0cc98', '#2e3e2e', dim));
+}
