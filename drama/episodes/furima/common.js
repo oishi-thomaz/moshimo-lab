@@ -12,6 +12,8 @@ export const P = {
   yui: { hair: 'long2', hairC: '#3a2820', top: '#d9cdb8', top2: '#c4b8a2', bottom: '#4a4a52', shoes: '#ddd', tall: 0.95, female: true },
   mei: { hair: 'tied', hairC: '#1e1614', top: '#f0a8b8', top2: '#de94a6', bottom: '#3a4060', shoes: '#eee', tall: 0.62, cheek: 0.35, collar: '#fff' },
   maki: { hair: 'bob2', hairC: '#2a1c18', top: '#8aa6b8', top2: '#7690a2', bottom: '#3a3e4a', shoes: '#ddd', tall: 0.94, female: true },
+  rina: { hair: 'bob2', hairC: '#2a1c18', top: '#f3d28a', top2: '#e0bc72', bottom: '#4a5a6e', shoes: '#eee', tall: 0.62, cheek: 0.3, collar: '#fff' },
+  takuya: { hair: 'parted', hairC: '#221a16', top: '#5a6a7a', top2: '#4a5a6a', bottom: '#3a3a44', shoes: '#2a2018', tall: 1.0 },
   kana: { hair: 'pony2', hairC: '#2c2220', top: '#6e6a74', top2: '#5c5862', bottom: '#2e3038', shoes: '#ccc', tall: 0.95, female: true },
 };
 

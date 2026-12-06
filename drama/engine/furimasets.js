@@ -199,3 +199,71 @@ export function gate(g, { dim = 0 } = {}) {
   // 木
   circ(g, 860, 360, 200, mix('#9fc08a', '#2a3a2a', dim)); circ(g, 720, 300, 150, mix('#b0cc98', '#2e3e2e', dim));
 }
+
+// ---------- お下がりの小さな商品写真（kind＝bib|dress|boots|hat|shirt|pants|coat|bag） ----------
+export function thumb(p, x, y, s, kind = 'dress', col = FM.pink) {
+  p.save(); p.translate(x, y); p.scale(s, s);
+  fillRR(p, -55, -55, 110, 110, 12, '#efe9e0');
+  if (kind === 'bib') { circ(p, 0, 6, 36, col); circ(p, 0, -18, 16, '#efe9e0'); }
+  else if (kind === 'dress') { poly(p, [[-14, -38], [14, -38], [20, -20], [38, 36], [-38, 36], [-20, -20]], col); line(p, -20, -20, 20, -20, 4, 'rgba(255,255,255,.6)'); }
+  else if (kind === 'boots') { for (const bx of [-22, 14]) { fillRR(p, bx - 10, -34, 22, 52, 6, col); fillRR(p, bx - 10, 8, 34, 18, 7, col); } }
+  else if (kind === 'hat') { ell(p, 0, 14, 44, 12, col); p.beginPath(); p.ellipse(0, 10, 28, 30, 0, Math.PI, 0); p.fillStyle = col; p.fill(); }
+  else if (kind === 'shirt') { poly(p, [[-16, -34], [16, -34], [40, -18], [30, -4], [22, -10], [22, 36], [-22, 36], [-22, -10], [-30, -4], [-40, -18]], col); }
+  else if (kind === 'pants') { poly(p, [[-26, -34], [26, -34], [30, 38], [6, 38], [0, -6], [-6, 38], [-30, 38]], col); }
+  else if (kind === 'coat') { poly(p, [[-18, -36], [18, -36], [36, -14], [34, 38], [-34, 38], [-36, -14]], col); line(p, 0, -30, 0, 36, 3, 'rgba(0,0,0,.25)'); for (let i = 0; i < 3; i++) circ(p, 6, -16 + i * 18, 3, '#fff'); }
+  else if (kind === 'bag') { fillRR(p, -32, -14, 64, 48, 10, col); p.beginPath(); p.arc(0, -14, 18, Math.PI, 0); p.lineWidth = 6; p.strokeStyle = col; p.stroke(); }
+  p.restore();
+}
+// メイのお下がり（売れた記録）。2023年〜、買った人はすべて maki_n
+export const OSAGARI = [
+  ['スタイ 3枚セット 女の子', '500', '2023.4.18', 'bib', '#f4a3bd'], ['ワンピース 90cm 花柄', '800', '2023.6.2', 'dress', '#e98aa8'],
+  ['長靴 15cm ピンク', '600', '2023.10.9', 'boots', '#f08aa0'], ['帽子 48cm', '400', '2023.12.1', 'hat', '#f3d28a'],
+  ['Tシャツ 100cm 2枚', '600', '2024.3.20', 'shirt', '#a8c8e8'], ['ズボン 100cm', '500', '2024.5.11', 'pants', '#8a9ab8'],
+  ['コート 100cm', '1,200', '2024.11.3', 'coat', '#c98a7a'], ['通園バッグ 名前なし', '900', '2025.3.28', 'bag', '#e8b84a'],
+  ['ワンピース 110cm', '900', '2025.6.14', 'dress', '#b8a2e0'], ['長靴 17cm', '700', '2025.9.30', 'boots', '#7ab8a0'],
+  ['Tシャツ 110cm', '400', '2025.10.4', 'shirt', '#f4a3bd'], ['帽子 52cm', '500', '2026.4.6', 'hat', '#a8c8e8'],
+  ['コート 110cm', '1,500', '2026.10.21', 'coat', '#8a9ab8'], ['ワンピース 120cm', '1,000', '2026.11.8', 'dress', '#e98aa8'],
+];
+// 売れた記録（スマホの中 w×h）。hi＝買った人の名前を赤く囲む 0..1、count＝見出しの件数を光らせる 0..1、scroll＝下へずらす px
+export function soldList(p, w, h, { t = 0, hi = 0, count = 0, scroll = 0, rows = OSAGARI } = {}) {
+  p.fillStyle = '#fff'; p.fillRect(0, 0, w, h);
+  const rh = 150;
+  rows.forEach(([title, price, date, kind, col], i) => {
+    const y = 290 + i * rh - scroll; if (y < 140 || y > h + 20) return;
+    const a = clamp((t - i * 0.06) / 0.25); if (a <= 0) return;
+    p.save(); p.globalAlpha = a;
+    thumb(p, 90, y + rh / 2 - 6, 1.05, kind, col);
+    p.save(); p.globalAlpha *= 0.9; poly(p, [[33, y + 13], [83, y + 13], [33, y + 63]], FM.red); p.restore();
+    text(p, title, 170, y + 34, { size: 30, color: FM.uiText, align: 'left', weight: 800 });
+    text(p, `¥${price}`, 170, y + 80, { size: 30, color: FM.uiText, align: 'left', weight: 900 });
+    text(p, date, w - 30, y + 80, { size: 24, color: FM.uiSub, align: 'right', weight: 700 });
+    text(p, '購入者', 170, y + 120, { size: 24, color: FM.uiSub, align: 'left', weight: 700 });
+    text(p, 'maki_n', 260, y + 120, { size: 28, color: hi ? mix(FM.uiText, FM.red, clamp(hi)) : FM.uiText, align: 'left', weight: 900 });
+    if (hi > 0) { p.save(); p.globalAlpha *= clamp(hi); p.lineWidth = 4; p.strokeStyle = FM.red; p.beginPath(); p.ellipse(310, y + 120, 72, 24, 0, 0, 7 * clamp(hi)); p.stroke(); p.restore(); }
+    line(p, 30, y + rh - 2, w - 30, y + rh - 2, 2, '#eee');
+    p.restore();
+  });
+  // ヘッダー
+  fillRR(p, 0, 0, w, 270, 0, '#fff'); line(p, 0, 270, w, 270, 2, '#e6e6ea');
+  text(p, '‹', 40, 82, { size: 64, color: '#333', weight: 500 }); text(p, '出品した商品', w / 2, 82, { size: 40, color: FM.uiText, weight: 900 });
+  uricaIcon(p, w - 70, 82, 30);
+  const tabs = ['出品中', '取引中', '売却済み']; tabs.forEach((s, i) => { const x = w / 6 + i * w / 3; text(p, s, x, 160, { size: 30, color: i === 2 ? FM.red : FM.uiSub, weight: 900 }); if (i === 2) line(p, x - 80, 190, x + 80, 190, 6, FM.red); });
+  if (count > 0) { p.save(); p.globalAlpha = 0.25 + 0.25 * Math.sin(t * 5); fillRR(p, w / 2 - 150, 206, 300, 54, 27, FM.red2); p.restore(); }
+  text(p, `売却済み ${rows.length}件`, w / 2, 234, { size: 30, color: count > 0 ? FM.red : FM.uiSub, weight: 900 });
+}
+// 血液型（3人の丸。x＝A型の子に赤いバツ k 0..1）
+export function bloodCard(g, { t = 0, k = 0, x = 0 } = {}) {
+  const P3 = [['ユイ', 'O', 300, 520], ['タクヤ', 'O', 780, 520], ['メイ', 'A', 540, 900]];
+  P3.forEach(([nm, bt, cx, cy], i) => {
+    const a = easeOut(clamp((t - i * 0.35) / 0.35)); if (a <= 0) return;
+    g.save(); g.globalAlpha = a;
+    if (i === 2) { line(g, 300, 640, 500, 790, 8, 'rgba(255,255,255,.35)'); line(g, 780, 640, 580, 790, 8, 'rgba(255,255,255,.35)'); }
+    circ(g, cx, cy, 130, i === 2 ? FM.pink : '#e9edf3'); circ(g, cx, cy, 116, i === 2 ? '#fff4f7' : '#ffffff');
+    text(g, bt, cx, cy - 10, { size: 120, color: i === 2 ? FM.red : '#2a2d36', weight: 900 });
+    text(g, '型', cx, cy + 74, { size: 34, color: '#6a6e78', weight: 800 });
+    text(g, nm, cx, cy - 175, { size: 44, color: '#f4f6f8', weight: 900 });
+    g.restore();
+  });
+  if (x > 0) { g.save(); g.globalAlpha = clamp(x); const s = 120 * easeOut(clamp(x)); g.lineCap = 'round'; line(g, 540 - s, 900 - s, 540 + s, 900 + s, 22, FM.red); line(g, 540 + s, 900 - s, 540 - s, 900 + s, 22, FM.red); g.restore(); }
+  if (k > 0) { g.save(); g.globalAlpha = clamp(k); text(g, 'O型 ＋ O型 → O型だけ', 540, 1140, { size: 46, color: '#fff', weight: 900 }); g.restore(); }
+}
