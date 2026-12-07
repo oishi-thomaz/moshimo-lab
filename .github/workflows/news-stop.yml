@@ -1,0 +1,22 @@
+name: news-stop
+
+# なにこれ通信（2026/12/07 にアカウント削除）：投稿サーバー（VPS /news/）の投稿と在庫切れの知らせを止める。手で1回だけ動かす
+on:
+  workflow_dispatch:
+    inputs:
+      act:
+        description: pause（止める）か resume（再開）
+        default: pause
+
+jobs:
+  stop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      NEWS_BASE_URL: ${{ secrets.NEWS_BASE_URL }}
+      NEWS_SECRET: ${{ secrets.NEWS_SECRET }}
+    steps:
+      - run: |
+          B="${NEWS_BASE_URL%/}"
+          curl -fsS --retry 3 -X POST -H "x-secret: $NEWS_SECRET" -H 'content-type: application/json' -d "{\"act\":\"${{ inputs.act }}\"}" "$B/an/control"; echo
+          curl -fsS "$B/health"; echo
