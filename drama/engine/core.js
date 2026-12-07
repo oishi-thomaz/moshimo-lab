@@ -22,6 +22,9 @@ export function poly(g, pts, c) { g.beginPath(); pts.forEach(([x, y], i) => i ? 
 export function line(g, x1, y1, x2, y2, w, c, cap = 'round') { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineWidth = w; g.strokeStyle = c; g.lineCap = cap; g.stroke(); }
 export function vgrad(g, x, y, w, h, stops) { const gr = g.createLinearGradient(0, y, 0, y + h); stops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(x, y, w, h); }
 export function glow(g, x, y, r, color, a = 1) { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, color); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.globalAlpha = a; g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore(); }
+// 表紙の 第◯話 の色（2026/12/07 ゆうと：赤だけだとフィードで話の見分けがつきにくいので話ごとに色分け）。1 赤・2 黄・3 緑・4 青・最終話 紫
+export const EP_COLORS = ['#ff4b55', '#ffd23f', '#35d07f', '#4aa8ff', '#b884ff'];
+export const epColor = no => EP_COLORS[Math.max(1, Math.min(5, no | 0)) - 1];
 export function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 export function mix(h1, h2, k) { const a = parseInt(h1.slice(1), 16), b = parseInt(h2.slice(1), 16); const c = s => Math.round(lerp((a >> s) & 255, (b >> s) & 255, k)); return `rgb(${c(16)},${c(8)},${c(0)})`; }
 
