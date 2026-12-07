@@ -247,7 +247,7 @@ runStory({
     hookLine: '喫煙所のドアを開けた課長の名札の上で、給料の数字がチャリン、チャリンと1分ずつ減りはじめる。',
     series: '大人の本音',
     hookType: 'H2',
-    cat: '仕事・職場',
+    cat: '社会・仕事',
     title: 'もしもタバコ休憩の多い課長の給料が、1分ずつ減っていったら？',
     titleHtml: 'もしもタバコ休憩の<br>多い課長の給料が、<br>1分ずつ<br>減っていったら？',
     mood: 'mystery', seed: 781, hits: [TP, P.at(5, 1.0), P.at(15)], risers: [P.at(11)], impacts: [P.at(15, 0.3), P.at(16, 0.8), P.at(19, 0.2)],

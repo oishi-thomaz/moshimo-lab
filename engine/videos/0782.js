@@ -229,7 +229,7 @@ runStory({
     hookLine: '38度2分の体温計を持ったバイトが店に入ろうとした瞬間、自動ドアがピタッと閉じたまま開かなくなる。',
     series: '社会の消えたら',
     hookType: 'H2',
-    cat: '仕事・職場',
+    cat: '社会・仕事',
     title: 'もしも日本から、熱があっても出勤 が消えたら？',
     titleHtml: 'もしも日本から、<br>熱があっても出勤<br>が消えたら？',
     mood: 'mystery', seed: 782, hits: [TP, P.at(9), P.at(14)], risers: [P.at(10)], impacts: [P.at(14, 0.3), P.at(15, 0.3), P.at(20, 0.2)],
