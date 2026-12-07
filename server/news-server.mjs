@@ -145,7 +145,7 @@ async function tick() {
 }
 
 async function refreshToken() {
-  if (!state.igToken || Date.now() - (state.igTokenAt || 0) < 20 * 86400e3) return;
+  if (!state.igToken || state.paused || Date.now() - (state.igTokenAt || 0) < 20 * 86400e3) return; // 止めている間はトークン更新もしない（2026/12/07 アカウント削除）
   try {
     const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(state.igToken)}`);
     const j = await r.json();
