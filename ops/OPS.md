@@ -11,7 +11,7 @@
 | 8:00 ごろ | ゆうと | SNS司令室で 動画の承認・修正の指示・台本の返事（1日1回） |
 | 書き出しのあと | 投稿サーバー | 各アカウントの LINE に 承認待ちがそろった を1通（届くのが20分止まったら。23時〜7時は7時に）。そのアカウントの LINE からも承認・修正・却下・台本の返事ができる（SNS司令室と同じ記録に入る）。メニューは 承認待ち・今日の投稿・数字・収益（もしもラボ）／通数 |
 | 8:45 | moshimo-analytics の daily-prep.yml | 3アカウントの collect と集計（analysis/）を commit |
-| 8:41 | moshimo-lab の news-collect.yml | ニュースアカウント（@nanikore.tsushin・インスタのみ・承認なし）のネタの候補を集める。9:23 の today.mjs が ■ make-news を出したら Claude が文章を書き、news-build.yml が画像にして投稿サーバー（VPS /news/）へ。投稿は 07:30・12:10・18:30・21:30（docs/NEWS.md） |
+| — | （停止）news-collect.yml・news-build.yml・news-reel.yml | なにこれ通信（@nanikore.tsushin）は 2026/12/07 にアカウントを削除したので止めた。ワークフローは無効、today.mjs も make-news・news-collect を出さない |
 | いつも | 投稿サーバー（VPS） | 投稿・承認カード・バズの通知（TikTok の下書きに送る仕組みは 2026/11/09 にやめた。TikTok は3アカウントとも Chrome で予約する） |
 
 リポジトリ：oishi-thomaz/moshimo-lab（公開。動画・台本・手順書）と oishi-thomaz/moshimo-analytics（非公開。数字・日報・TikTok の記録）。アカウントや仕組みの細かいこと（アカウント一覧・LINE・声の上限・収益化の条件）は ops/reference.md。要るときだけ読む。
@@ -24,11 +24,11 @@
    - 書き出しの予定を書き換えた：moshimo-lab で ops/render.json だけを commit・push。
    - 書き出しが今日まだ動いていない：`gh api -X POST repos/oishi-thomaz/moshimo-lab/actions/workflows/render-chain.yml/dispatches -f ref=main` を1回だけ。終わるのは待たない。
 5. ■ render-fix（書き出しの失敗）：ops/render-fix.md を読んで自分で直す。
-   ■ news-collect（自分で。手順書なし）：`gh api -X POST repos/oishi-thomaz/moshimo-lab/actions/workflows/news-collect.yml/dispatches -f ref=main` を1回だけ。`gh api "repos/oishi-thomaz/moshimo-lab/actions/workflows/news-collect.yml/runs?per_page=1"` で終わるのを待って（数分）、`node tools/today.mjs` をもう一度動かす（■ make-news が出る）。
+   ■ news-collect・make-news：2026/12/07 になにこれ通信のアカウントを削除したので止めた（today.mjs が出さない）。出てもやらない。
 6. ほかのモジュールはサブエージェントに任せる（Agent ツール、general-purpose、run_in_background）。自分では手順書を読まない。依頼文は下の形をそのまま使う：
    `<モジュール>：today.mjs の出力は次のとおり。<そのモジュールの行をそのまま貼る>。/home/claude/moshimo-lab/<手順書> を最後まで読んで、そのとおりにやって。作業フォルダは cp -r /home/claude/moshimo-lab /home/claude/w-<モジュール>-lab と cp -r /home/claude/moshimo-analytics /home/claude/w-<モジュール>-an で作ってそこで作業し、終わる前に全部 push してから消す（push の前に git pull --rebase）。/home/claude/moshimo-lab/ops/rules.md を読んで守る。最後に、やったこと（番号・タイトル）と、できなかったこととその理由を短く返す。`
    - モデル：feedback・make-moshimo・make-quiz・make-itsuwa・make-news・make-carousel・report は model に opus。make-carousel の手順書は ops/make-carousel.md（もしもラボの人気回のカルーセル。2026/11/18 に止めた。today.mjs が立てないので今は動かさない）。tiktok は 2026/11/30〜 サブエージェントを立てずに親が自分でやる（Chrome は使わない）。moshimo-analytics の TIKTOK.md の 7 のとおり、前の日の結果を notes に取り込み、予約の中身（tiktok-plan_日付.json）を作って Google ドライブの SNS-TikTok予約 フォルダに置くところまで。予約そのものは Mac 必須の別タスク TikTok 予約（11:13）が Chrome でやる（毎日の運用は Mac 必須にすると GitHub が使えなくなり、Mac 必須にしないと Chrome が使えないため。11/12〜11/29 に予約や在庫作りが止まった原因）。TikTok Studio の数字の記録（3.6）も今は止まっている。
-   - 順番：feedback・report・tiktok・make-moshimo を先に立て、make-quiz・make-itsuwa・make-news・make-carousel は空いたら立てる（同時に動かすのは4つまで。日報は 12:58 までに push すれば昼のまとめに載る）。
+   - 順番：feedback・report・tiktok・make-moshimo を先に立て、make-quiz・make-itsuwa・make-carousel は空いたら立てる（同時に動かすのは4つまで。日報は 12:58 までに push すれば昼のまとめに載る）。
 7. 全部のサブエージェントが返ってきたら、両方のリポジトリで git pull --rebase してから `node tools/today.mjs` をもう一度だけ動かして、残りがあれば最後の返答に書く（やり直しはしない。次の回が拾う）。作業フォルダ（/home/claude/w-*）が残っていれば push 済みか確かめて消す。
 8. 最後の返答：関西弁のタメ口で短く。アカウントごとに1〜2行（作った番号・TikTok に予約した回・直したこと・日報の要点）と、ゆうとにやってほしいことがあればそれだけ。
 
