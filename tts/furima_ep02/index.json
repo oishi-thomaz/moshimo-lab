@@ -1,0 +1,224 @@
+{
+ "k1": {
+  "dur": 4.052,
+  "voice": "Kore",
+  "text": "ろくねんまえ、むすめは、びょういんで、べつの、あかちゃんと、とりちがえられた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 4.848,
+  "voice": "Kore",
+  "text": "もうひとりの、ははおやは、まいあさ、あう、ママともだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 0.863,
+  "voice": "Aoede",
+  "text": "ユイちゃん、おはよう！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 8.587,
+  "voice": "Kore",
+  "text": "はせがわユイ、さんじゅうはっさい。フリマの、ベビーカーから、ネームバンドが、でてきた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 8.608,
+  "voice": "Kore",
+  "text": "しゅっぴんしゃは、あの、よるの、じょさんしの、むすめ。もうひとりの、ははおやは、にしだ、マキ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 5.952,
+  "voice": "Kore",
+  "text": "その、よる、マキから、ラインが、きた。ベビーカー、もう、とどいた？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 4.708,
+  "voice": "Kore",
+  "text": "ベビーカーの、ことは、だれにも、はなしていない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 8.884,
+  "voice": "Kore",
+  "text": "にしださんは、どうして、ベビーカーの、ことを、しってるんですか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 6.012,
+  "voice": "Despina",
+  "text": "ごめんなさい。いっしゅうかん、まえ、にしださんにも、れんらく、しました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 2.598,
+  "voice": "Despina",
+  "text": "にしださんは、こう、いいました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 2.032,
+  "voice": "Aoede",
+  "text": "ユイちゃんには、いわないで。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 5.296,
+  "voice": "Kore",
+  "text": "この、いっしゅうかん、マキは、もんの、まえで、いつもどおり、わらっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 3.692,
+  "voice": "Kore",
+  "text": "メイが、きられなくなった、ふくは、フリマに、だしてきた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 7.592,
+  "voice": "Kore",
+  "text": "うれた、きろくを、ひらいた。スタイ、ワンピース、ちいさな、ながぐつ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 3.215,
+  "voice": "Kore",
+  "text": "さんねんかんで、じゅうよんてん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 3.597,
+  "voice": "Kore",
+  "text": "かった、ひとの、なまえが、ぜんぶ、おなじ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 0.919,
+  "voice": "Kore",
+  "text": "マキ、エヌ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 6.754,
+  "voice": "Kore",
+  "text": "さんねんまえから、メイの、ふくを、ぜんぶ、かっていたのは、にしだ、マキだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 6.305,
+  "voice": "Kore",
+  "text": "ママともが、さんねんかん、むすめの、おさがりを、ぜんぶ、かっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 6.694,
+  "voice": "Kore",
+  "text": "つぎの、あさ、ようちえんの、もん。マキは、いつもの、かおで、てを、ふった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 1.591,
+  "voice": "Aoede",
+  "text": "ベビーカー、どうだった？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 1.729,
+  "voice": "Kore",
+  "text": "うん。きれいだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 2.014,
+  "voice": "Kore",
+  "text": "なにも、きけなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 1.543,
+  "voice": "Leda",
+  "text": "メイちゃんママ、おはよう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 7.41,
+  "voice": "Kore",
+  "text": "マキの、むすめの、リナちゃんは、ひだりてで、てを、ふる。わらうと、みぎにだけ、えくぼが、できる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 1.81,
+  "voice": "Kore",
+  "text": "わたしと、おなじ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 4.928,
+  "voice": "Kore",
+  "text": "ねえ、メイの、けつえきがたって、なにがた、だっけ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 4.202,
+  "voice": "Achird",
+  "text": "エーがた。きょねん、けがしたとき、びょういんで、しらべて、もらっただろ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 3.664,
+  "voice": "Kore",
+  "text": "わたしは、オーがた。タクヤも、オーがた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 4.299,
+  "voice": "Kore",
+  "text": "オーがたの、ふたりから、エーがたの、こは、うまれない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d5": {
+  "dur": 5.37,
+  "voice": "Achird",
+  "text": "ん？ びょういんの、けんさなんて、まちがえることも、あるって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d6": {
+  "dur": 6.956,
+  "voice": "Kore",
+  "text": "ねている、メイの、かおを、みた。この、めもとを、わたしは、しっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d7": {
+  "dur": 5.875,
+  "voice": "Kore",
+  "text": "まいあさ、もんの、まえで、みている。マキと、おなじ、め。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e1": {
+  "dur": 3.731,
+  "voice": "Aoede",
+  "text": "ユイちゃん。あした、メイちゃん、うちに、おとまり、しない？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e2": {
+  "dur": 1.887,
+  "voice": "Aoede",
+  "text": "リナが、どうしてもって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e3": {
+  "dur": 2.651,
+  "voice": "Kore",
+  "text": "マキは、いつから、しっていたの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.652,
+  "voice": "Schedar",
+  "text": "じかい。おさがり。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
