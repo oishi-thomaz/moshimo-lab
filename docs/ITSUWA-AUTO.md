@@ -36,7 +36,7 @@
 2. 声：`gh api -X POST repos/oishi-thomaz/moshimo-lab/actions/workflows/drama-tts.yml/dispatches -f ref=main -f 'inputs[script]=drama/episodes/<作品>/epNN.script.js' -f 'inputs[name]=<作品>_epNN'`。終わるまで待つ。1日の上限で途中までしかできなかったときは、そこで止めて次の回に続ける（作れた分はキャッシュに残る）。前の話の声を使う行は drama/tools/reuse.mjs。
 3. 声の確認：全行を文字起こし（`pip install --break-system-packages faster-whisper` のあと `python3 drama/tools/wcheck.py tts/<作品>_epNN out/drama/<作品>_epNN.whisper.json '<登場人物の名前を並べた一文>'`）して、台本と読みが違う行は read で読みを直して撮り直す。
 4. 書き出し：`bash drama/tools/build.sh <作品>/epNN tts/<作品>_epNN out/drama/<作品>_epNN`。178.5秒を超えたら、声を最大1.08倍まで速める・間を詰める・台本を削るの順で直す。
-5. 静止画を15枚以上書き出して全部自分の目で見る（`node drama/tools/render.mjs --ep <作品>/epNN --tts tts/<作品>_epNN/index.json --stills shots --outdir out/drama/stills`）。人物の顔が字幕（y=1262）にかぶっていないか、文字の切れ・暗すぎ・崩れがないか。表紙（out/drama/<作品>_epNN_cover.jpg）にタイトルと第◯話が大きく出ているか。直して120点の状態にする。
+5. 静止画を15枚以上書き出して全部自分の目で見る（`node drama/tools/render.mjs --ep <作品>/epNN --tts tts/<作品>_epNN/index.json --stills shots --outdir out/drama/stills`）。人物の顔が字幕（y=1262）にかぶっていないか、文字の切れ・暗すぎ・崩れがないか。表紙（out/drama/<作品>_epNN_cover.jpg）にタイトルと第◯話が大きく出ているか。第◯話の文字の色は話ごとに変える（2026/12/07 ゆうと：赤だけだとフィードで話の見分けがつかない）。engine/core.js の epColor(no)（1 赤・2 黄・3 緑・4 青・最終話 紫）を使い、新しい作品の common.js の cover でも fillStyle と glow にこれを使う（furima/common.js が見本）。直して120点の状態にする。
 6. 台本・映像・キャプションを main に commit・push（最後に Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>）。
 7. 送る：`bash drama/publish/send.sh <作品> <話数>`。いつわ劇場の LINE に承認カードが届く。
 
