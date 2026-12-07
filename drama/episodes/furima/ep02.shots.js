@@ -106,8 +106,8 @@ const SHOTS = [
   // ── 2. 売れた記録
   { at: 'b1', draw(g, lt, D0) { phone(g, lt, D0, (p, w, h) => soldList(p, w, h, { t: lt })); } },
   { at: 'b2', draw(g, lt, D0) { phone(g, lt, D0, (p, w, h) => soldList(p, w, h, { t: 9, scroll: lerp(0, 1350, ease(inv(0.2, D0, lt))) })); } },
-  { at: 'b3', finish: { vignette: 0.55 }, draw(g, lt, D0) { phone(g, lt, D0, (p, w, h) => soldList(p, w, h, { t: lt + 9, count: 1, scroll: lerp(1350, 0, ease(inv(0, 0.6, lt))) }), { x: 540, y: 420, z0: 1.3, z1: 1.36 }); } },
-  { at: 'b4', finish: { vignette: 0.6 }, draw(g, lt, D0) { phone(g, lt, D0, (p, w, h) => soldList(p, w, h, { t: 9, hi: inv(0.3, 1.2, lt) }), { x: 520, y: 640, z0: 1.25, z1: 1.35 }); } },
+  { at: 'b3', finish: { vignette: 0.55 }, draw(g, lt, D0) { phone(g, lt, D0, (p, w, h) => soldList(p, w, h, { t: lt + 9, count: 1, scroll: lerp(1350, 0, ease(inv(0, 0.6, lt))) }), { x: 540, y: 420, z0: 1.3, z1: 1.36 }); subBand(g, 0.9); } },
+  { at: 'b4', finish: { vignette: 0.6 }, draw(g, lt, D0) { phone(g, lt, D0, (p, w, h) => soldList(p, w, h, { t: 9, hi: inv(0.3, 1.2, lt) }), { x: 520, y: 640, z0: 1.25, z1: 1.35 }); subBand(g, 0.9); } },
   { at: 'b5', finish: { vignette: 0.7 }, draw(g, lt, D0) { phone(g, lt, D0, (p, w, h) => soldList(p, w, h, { t: 9, hi: 1, scroll: lerp(0, 600, ease(inv(0, D0, lt))) }), { x: 440, y: 470, z0: 1.8, z1: 1.95 }); subBand(g, 0.97); } },
   { at: 'b6', finish: { vignette: 0.7 }, draw(g, lt, D0, S) { faceS(g, lt, D0, S, 'maki', [], { back: gateBack, mouth: 'smile', eyes: 'normal', look: 0.4, lightFrom: 'left', z0: 1.05, z1: 1.2 }); nameCard(g, lt, '西田マキ（33）', 'maki_n'); mood(g, { dark: 0.15 + 0.2 * ease(clamp(lt / D0)) }); } },
 
