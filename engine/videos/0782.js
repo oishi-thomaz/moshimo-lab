@@ -114,7 +114,7 @@ function sKatamaru(t, d) { // 代わりを見つけてから と言いかけた�
 }
 function sFuman(t, d) { // バイトたちの不満から。熱があっても、代わりを探してから休め
   reset(); lift(120); baitoOut(-0.3, 1.3); BAITO.rotation.y = 0.2; tenchoReg();
-  FUMAN.forEach((l, i) => { const t0 = 0.2 + i * d * 0.4; if (t > t0) say(l, t, t0, -0.3, 2.75 - i * 0.42, 1.2, 0.95); });
+  FUMAN.forEach((l, i) => { const t0 = 0.2 + i * d * 0.4; if (t > t0) say(l, t, t0, -0.3, 2.55 - i * 0.42, 1.2, 0.95); });
   look(-0.2, 1.7, 5.6, -0.2, 1.75, 0.6, 50);
   return S;
 }
@@ -138,7 +138,7 @@ function sWeek(t, d) { // 1週間後。いつもなら3人にうつる熱が、1
   BAITO.visible = true; BAITO.position.set(BX - 0.8, 0.62, -1.2); BAITO.rotation.x = -Math.PI / 2; BAITO.position.z = -0.25; setSick(BAITO, 0.6); BAITO.position.y = 0.72;
   STAFF.forEach((p, i) => { p.visible = true; p.position.set(BX + 0.6 + i * 0.75, 0, -1.6 + (i % 2) * 0.3); p.rotation.y = -0.3; });
   const first = t < d * 0.5; STAFF.forEach(p => setSick(p, first ? clamp((t - 0.3) / 0.8) * 0.8 : 0));
-  if (first) say(sannin, t, 0.2, BX + 1.35, 2.55, -1.5, 0.7); else say(hitoride, t, d * 0.5, BX - 0.6, 1.8, -0.9, 0.65);
+  if (first) say(sannin, t, 0.2, BX + 0.6, 2.45, -1.0, 0.8); else say(hitoride, t, d * 0.5, BX - 0.6, 1.8, -0.9, 0.65);
   setHud('熱があっても出勤 が消えた', '1週間後', 1);
   look(BX + 0.2, 2.1, 5.2, BX + 0.2, 1.1, -1.2, 50);
   return S;
@@ -157,7 +157,7 @@ function sMask(t, d) { // 迷惑かけたくない と、マスクで熱をか�
 function sTencho379(t, d) { // 37度9分で 店長だから と来た店長の前でも
   reset(); lift(120); TENCHO.visible = true; TENCHO.position.set(-0.4, 0, 0.9); TENCHO.rotation.y = Math.PI - 0.95; TENCHO.userData.arms[1].rotation.set(-1.35, 0, 0.2); TH_T.visible = true; setSick(TENCHO, 0.45);
   say(t379, t, 0.15, -0.15, 1.55, 1.25, 0.42);
-  if (t > d * 0.35) say(tenchodakara, t, d * 0.35, -0.4, 2.4, 0.9, 0.5);
+  if (t > d * 0.35) say(tenchodakara, t, d * 0.35, 0.05, 2.25, 0.9, 0.5);
   if (t > d * 0.6) { say(pita, t, d * 0.6, 0.45, 1.95, 0.3, 0.4); sweatT.userData.set(1, t); }
   look(0.75, 1.7, 4.2, 0.05, 1.6, -0.4, 50);
   return S;
