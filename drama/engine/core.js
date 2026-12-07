@@ -25,7 +25,10 @@ export function glow(g, x, y, r, color, a = 1) { const gr = g.createRadialGradie
 // 表紙の 第◯話 の色は作品ごとに変える（2026/12/07 ゆうと：赤ばかりだとフィードで作品の見分けがつきにくい。1〜5話は同じ色）。
 // 新しい作品は SERIES_COLORS に足し、直前の2作品と違う色を COLOR_ORDER の順に選ぶ。common.js の cover で seriesColor('<作品>') を使う。
 export const COLOR_ORDER = ['#ff4b55', '#ffd23f', '#35d07f', '#4aa8ff', '#b884ff', '#ff8a3d', '#ff6fb5', '#3fd6d6'];
-export const SERIES_COLORS = { ichi: '#ff4a3d', dorareco: '#e3263b', furima: '#e8383f' };
+export const SERIES_COLORS = {
+  white: '#3fd6d6', kakusan: '#ff6a2b', futari: '#36d27f', okihai: '#b884ff', chichi: '#f2c14e',
+  dorareco: '#4aa8ff', ichi: '#ff6fb5', furima: '#e8383f',
+};
 export const seriesColor = id => SERIES_COLORS[id] || COLOR_ORDER[0];
 export function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 export function mix(h1, h2, k) { const a = parseInt(h1.slice(1), 16), b = parseInt(h2.slice(1), 16); const c = s => Math.round(lerp((a >> s) & 255, (b >> s) & 255, k)); return `rgb(${c(16)},${c(8)},${c(0)})`; }

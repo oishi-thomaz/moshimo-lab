@@ -1,5 +1,5 @@
 // 置き配 の共通部品：人物・表紙（第◯話を大きく）・エンドカード・見出しチップ
-import { W, H, clamp, lerp, inv, ease, easeOut, back, noise1, rr, fillRR, circ, vgrad, glow, rgba, text, poly, FONT, SERIF, cam } from '../../engine/core.js';
+import { W, H, clamp, lerp, inv, ease, easeOut, back, noise1, rr, fillRR, circ, vgrad, glow, rgba, text, poly, FONT, SERIF, cam, seriesColor } from '../../engine/core.js';
 import { C, close, speedLines } from '../../engine/noir.js';
 import { phoneFrame } from '../../engine/sns.js';
 import { O, OP, cardboard, topPhoto, print, waybill } from '../../engine/okihaisets.js';
@@ -42,14 +42,14 @@ export function cover(g, lt, { no, title, back: drawBack, face }) {
   cardboard(g, 210, 1720, 0.85, { tilt: -0.06, to: '相沢ミオ 様' });
   print(g, 860, 1520, 300, 225, (q, w, h) => topPhoto(q, w, h, { stamp: true }), { rot: 0.12 });
   g.restore();
-  glow(g, 540, 820, 760, 'rgba(216,52,63,1)', 0.16 * k);
+  glow(g, 540, 820, 760, rgba(seriesColor('okihai'), 1), 0.16 * k);
   g.save(); g.globalAlpha = k; face(g); g.restore();
   vgrad(g, 0, 1250, W, 200, [[0, 'rgba(4,5,9,.6)'], [1, 'rgba(4,5,9,0)']]);
   seriesTitle(g, 540, 560, 190, k, gl);
   const b = easeOut(inv(0.15, 0.5, lt)), sc = lerp(1.3, 1, back(b)), label = no === 5 ? '最終話' : `第${no}話`;
   g.save(); g.translate(540, 840); g.scale(sc, sc); g.globalAlpha = b;
   g.font = `900 ${no === 5 ? 270 : 300}px "Noto Sans CJK JP", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.lineWidth = 30; g.strokeStyle = '#05060a'; g.strokeText(label, 0, 0); g.fillStyle = O.red2; g.fillText(label, 0, 0); g.restore();
+  g.lineWidth = 30; g.strokeStyle = '#05060a'; g.strokeText(label, 0, 0); g.fillStyle = seriesColor('okihai'); g.fillText(label, 0, 0); g.restore();
   const c = easeOut(inv(0.35, 0.7, lt));
   g.save(); g.globalAlpha = c; g.font = `800 82px ${FONT}`; const tw = Math.max(640, g.measureText(title).width + 120);
   fillRR(g, 540 - tw / 2, 1030, tw, 116, 14, '#f4f2ee'); text(g, title, 540, 1090, { size: 82, color: '#0a0a0e', weight: 800 });

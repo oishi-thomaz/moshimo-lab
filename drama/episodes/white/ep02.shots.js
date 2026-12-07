@@ -1,5 +1,5 @@
 // ホワイト案件 第2話「おかえり」— 映像・効果音・BGM
-import { W, H, clamp, lerp, inv, ease, easeOut, back, rng, noise1, rr, fillRR, circ, ell, poly, line, vgrad, glow, rgba, mix, cam, shake, text, FONT, SERIF } from '../../engine/core.js';
+import { W, H, clamp, lerp, inv, ease, easeOut, back, rng, noise1, rr, fillRR, circ, ell, poly, line, vgrad, glow, rgba, seriesColor, mix, cam, shake, text, FONT, SERIF } from '../../engine/core.js';
 import { C, CAST2, figure, close, head, speedLines, sfxText, panels, mood, chat, subBand, toneRect, crowIcon } from '../../engine/noir.js';
 import { street, house, genkan, stairsUp, altar, mapPhoto, living, stairsDown, carWindow, buzzPhone } from '../../engine/noirsets.js';
 import { runEpisode } from '../../engine/player.js';
@@ -20,7 +20,7 @@ export function cover(g, lt = 9) {
   const k = easeOut(inv(0, 0.3, lt)), gl = lt < 0.35 ? noise1(lt * 60, 3) * 16 : 0;
   g.save(); cam(g, { x: 520, y: 1000, z: 1.25 }); street(g, { lit2: 1.2, lit1: 0 }); g.restore();
   vgrad(g, 0, 0, W, H, [[0, 'rgba(3,3,6,.9)'], [0.3, 'rgba(3,3,6,.45)'], [0.6, 'rgba(3,3,6,.35)'], [1, 'rgba(3,3,6,.9)']]);
-  glow(g, 540, 820, 760, 'rgba(220,20,40,1)', 0.28 * k);
+  glow(g, 540, 820, 760, rgba(seriesColor('white'), 1), 0.28 * k);
   g.save(); g.globalAlpha = k; close(g, P.sakaguchi, { y: 1560, s: 3.0, eyes: 'narrow', mouth: 'smile', glint: 0.6, lightFrom: 'left' }); g.restore();
   vgrad(g, 0, 1250, W, 200, [[0, 'rgba(3,3,6,.6)'], [1, 'rgba(3,3,6,0)']]);
   g.save(); g.globalAlpha = k; fillRR(g, 190, 330, 700, 110, 34, 'rgba(24,26,36,.95)'); g.lineWidth = 4; g.strokeStyle = C.red; rr(g, 190, 330, 700, 110, 34); g.stroke(); circ(g, 255, 385, 34, '#2a2e3a'); text(g, '？', 255, 387, { size: 40, color: '#fff' });
@@ -31,7 +31,7 @@ export function cover(g, lt = 9) {
   const b = easeOut(inv(0.15, 0.5, lt)), sc = lerp(1.3, 1, back(b));
   g.save(); g.translate(540, 870); g.scale(sc, sc); g.globalAlpha = b;
   g.font = `900 300px "Noto Sans CJK JP", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.lineWidth = 30; g.strokeStyle = '#05060a'; g.strokeText('第2話', 0, 0); g.fillStyle = C.red; g.fillText('第2話', 0, 0); g.restore();
+  g.lineWidth = 30; g.strokeStyle = '#05060a'; g.strokeText('第2話', 0, 0); g.fillStyle = seriesColor('white'); g.fillText('第2話', 0, 0); g.restore();
   const c = easeOut(inv(0.35, 0.7, lt));
   g.save(); g.globalAlpha = c; fillRR(g, 540 - 320, 1060, 640, 116, 14, '#f4f1ea'); text(g, 'おかえり', 540, 1120, { size: 82, color: '#0a0a0e', weight: 800 });
   fillRR(g, 540 - 90, 1196, 180, 52, 26, C.red); text(g, '全5話', 540, 1223, { size: 32, color: '#fff', weight: 800, spacing: 6 }); g.restore();

@@ -1,5 +1,5 @@
 // ドラレコ の共通部品：人物・表紙（第◯話を大きく）・エンドカード・見出しチップ・よく使う画面
-import { W, H, clamp, lerp, inv, ease, easeOut, back, noise1, rr, fillRR, circ, vgrad, glow, rgba, text, poly, FONT, SERIF, cam } from '../../engine/core.js';
+import { W, H, clamp, lerp, inv, ease, easeOut, back, noise1, rr, fillRR, circ, vgrad, glow, rgba, text, poly, FONT, SERIF, cam, seriesColor } from '../../engine/core.js';
 import { C, close } from '../../engine/noir.js';
 import { phoneFrame } from '../../engine/sns.js';
 import { D, camView, driver, rearSeat } from '../../engine/dorasets.js';
@@ -61,14 +61,14 @@ export function cover(g, lt, { no, title, back: drawBack, face: drawFace }) {
   const k = easeOut(inv(0, 0.3, lt)), gl = lt < 0.35 ? noise1(lt * 60, 3) * 14 : 0;
   drawBack(g);
   vgrad(g, 0, 0, W, H, [[0, 'rgba(4,5,8,.92)'], [0.3, 'rgba(4,5,8,.5)'], [0.6, 'rgba(4,5,8,.35)'], [1, 'rgba(4,5,8,.93)']]);
-  glow(g, 540, 820, 760, 'rgba(255,80,70,1)', 0.12 * k);
+  glow(g, 540, 820, 760, rgba(seriesColor('dorareco'), 1), 0.12 * k);
   g.save(); g.globalAlpha = k; drawFace(g); g.restore();
   vgrad(g, 0, 1250, W, 200, [[0, 'rgba(4,5,8,.6)'], [1, 'rgba(4,5,8,0)']]);
   seriesTitle(g, 540, 560, 170, k, gl);
   const b = easeOut(inv(0.15, 0.5, lt)), sc = lerp(1.3, 1, back(b)), label = no === 5 ? '最終話' : `第${no}話`;
   g.save(); g.translate(540, 840); g.scale(sc, sc); g.globalAlpha = b;
   g.font = `900 ${no === 5 ? 270 : 300}px "Noto Sans CJK JP", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.lineWidth = 30; g.strokeStyle = '#05060a'; g.strokeText(label, 0, 0); g.fillStyle = D.rec; g.fillText(label, 0, 0); g.restore();
+  g.lineWidth = 30; g.strokeStyle = '#05060a'; g.strokeText(label, 0, 0); g.fillStyle = seriesColor('dorareco'); g.fillText(label, 0, 0); g.restore();
   const c = easeOut(inv(0.35, 0.7, lt));
   g.save(); g.globalAlpha = c; g.font = `800 82px ${FONT}`; const tw = Math.max(640, g.measureText(title).width + 120);
   fillRR(g, 540 - tw / 2, 1030, tw, 116, 14, '#f4f6f8'); text(g, title, 540, 1090, { size: 82, color: '#0a0a0e', weight: 800 });

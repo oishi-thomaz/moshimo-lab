@@ -1,5 +1,5 @@
 // ホワイト案件 第3話からの共通部品：表紙（第◯話を大きく）・エンドカード・見出しチップ・よく使う動き
-import { W, H, clamp, lerp, inv, ease, easeOut, back, noise1, rr, fillRR, circ, vgrad, glow, rgba, text, poly, FONT, SERIF } from '../../engine/core.js';
+import { W, H, clamp, lerp, inv, ease, easeOut, back, noise1, rr, fillRR, circ, vgrad, glow, rgba, text, poly, FONT, SERIF, seriesColor } from '../../engine/core.js';
 import { C, crowIcon } from '../../engine/noir.js';
 
 export const talking = (lt, S, ids) => { for (const id of ids) { const a = S.L(id), b = S.Le(id); if (lt >= a && lt <= b) return 0.3 + 0.7 * Math.abs(Math.sin((lt - a) * 13)); } return 0; };
@@ -18,7 +18,7 @@ export function cover(g, lt, { no, title, back: drawBack, face, pill }) {
   const k = easeOut(inv(0, 0.3, lt)), gl = lt < 0.35 ? noise1(lt * 60, 3) * 16 : 0;
   drawBack(g);
   vgrad(g, 0, 0, W, H, [[0, 'rgba(3,3,6,.9)'], [0.3, 'rgba(3,3,6,.45)'], [0.6, 'rgba(3,3,6,.35)'], [1, 'rgba(3,3,6,.9)']]);
-  glow(g, 540, 820, 760, 'rgba(220,20,40,1)', 0.28 * k);
+  glow(g, 540, 820, 760, rgba(seriesColor('white'), 1), 0.28 * k);
   g.save(); g.globalAlpha = k; face(g); g.restore();
   vgrad(g, 0, 1250, W, 200, [[0, 'rgba(3,3,6,.6)'], [1, 'rgba(3,3,6,0)']]);
   if (pill) {
@@ -34,7 +34,7 @@ export function cover(g, lt, { no, title, back: drawBack, face, pill }) {
   const label = no === 5 ? '最終話' : `第${no}話`;
   g.save(); g.translate(540, 870); g.scale(sc, sc); g.globalAlpha = b;
   g.font = `900 ${no === 5 ? 270 : 300}px "Noto Sans CJK JP", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.lineWidth = 30; g.strokeStyle = '#05060a'; g.strokeText(label, 0, 0); g.fillStyle = C.red; g.fillText(label, 0, 0); g.restore();
+  g.lineWidth = 30; g.strokeStyle = '#05060a'; g.strokeText(label, 0, 0); g.fillStyle = seriesColor('white'); g.fillText(label, 0, 0); g.restore();
   const c = easeOut(inv(0.35, 0.7, lt));
   g.save(); g.globalAlpha = c; g.font = `800 82px ${FONT}`; const tw = Math.max(640, g.measureText(title).width + 120);
   fillRR(g, 540 - tw / 2, 1060, tw, 116, 14, '#f4f1ea'); text(g, title, 540, 1120, { size: 82, color: '#0a0a0e', weight: 800 });
