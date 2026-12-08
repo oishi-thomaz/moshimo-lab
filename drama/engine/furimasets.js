@@ -132,22 +132,31 @@ export function techo(g, { t = 0, hi = 0, weight = '3240', time = '午前 2時10
 }
 
 // ---------- フリマの商品ページ（スマホの中 w×h） ----------
-export function itemPage(p, w, h, { t = 0, sold = 1, price = '3,800', title = 'ベビーカー A型 両対面 美品', seller = 'kana_s', soldA = 1 } = {}) {
+export function itemPage(p, w, h, { t = 0, sold = 1, price = '3,800', title = 'ベビーカー A型 両対面 美品', seller = 'kana_s', soldA = 1, img = null, desc = '', hiDesc = 0 } = {}) {
   p.fillStyle = '#fff'; p.fillRect(0, 0, w, h);
-  // 写真
-  vgrad(p, 0, 0, w, 560, [[0, '#ece7df'], [1, '#d9d2c6']]);
-  stroller(p, w / 2 + 30, 520, 0.62, { pocket: 0 });
-  fillRR(p, 0, 0, w, 120, 0, 'rgba(255,255,255,.0)'); text(p, '‹', 40, 76, { size: 64, color: '#333', weight: 500 });
+  // 写真（説明文を出すときは写真を短くして、説明を画面に収める）
+  const ph = desc ? 440 : 560, o = desc ? -120 : 0;
+  vgrad(p, 0, 0, w, ph, [[0, '#ece7df'], [1, '#d9d2c6']]);
+  if (img) { p.save(); p.beginPath(); p.rect(0, 0, w, ph); p.clip(); img(p, w, ph); p.restore(); } else stroller(p, w / 2 + 30, 520, 0.62, { pocket: 0 });
+  text(p, '‹', 40, 76, { size: 64, color: '#333', weight: 500 });
   if (sold) { p.save(); p.globalAlpha = soldA; poly(p, [[0, 0], [250, 0], [0, 250]], FM.red); p.translate(70, 70); p.rotate(-Math.PI / 4); text(p, 'SOLD', 0, 0, { size: 50, color: '#fff', weight: 900 }); p.restore(); }
   // 文字
-  text(p, title, 40, 620, { size: 40, color: FM.uiText, align: 'left', weight: 900 });
-  text(p, `¥${price}`, 40, 700, { size: 58, color: FM.uiText, align: 'left', weight: 900 });
-  text(p, '送料込み', 40 + 34 * price.length + 70, 708, { size: 26, color: FM.uiSub, align: 'left', weight: 700 });
-  line(p, 30, 770, w - 30, 770, 2, '#eee');
-  text(p, '出品者', 40, 820, { size: 28, color: FM.uiSub, align: 'left', weight: 700 });
-  circ(p, 80, 900, 44, '#c9b8a8'); text(p, 'K', 80, 902, { size: 40, color: '#fff' });
-  text(p, seller, 146, 884, { size: 40, color: FM.uiText, align: 'left', weight: 900 });
-  text(p, '★★★★★  12', 146, 932, { size: 28, color: '#f2a31b', align: 'left', weight: 700 });
+  text(p, title, 40, 620 + o, { size: 40, color: FM.uiText, align: 'left', weight: 900 });
+  text(p, `¥${price}`, 40, 700 + o, { size: 58, color: FM.uiText, align: 'left', weight: 900 });
+  text(p, '送料込み', 40 + 34 * price.length + 70, 708 + o, { size: 26, color: FM.uiSub, align: 'left', weight: 700 });
+  line(p, 30, 770 + o, w - 30, 770 + o, 2, '#eee');
+  let y = 820 + o;
+  if (desc) {
+    const ls = String(desc).split('\n');
+    text(p, '商品の説明', 40, y, { size: 28, color: FM.uiSub, align: 'left', weight: 700 });
+    if (hiDesc > 0) { p.save(); p.globalAlpha = clamp(hiDesc) * (0.45 + 0.2 * Math.sin(t * 5)); fillRR(p, 24, y + 26, w - 48, ls.length * 52 + 26, 16, FM.red2); p.restore(); }
+    ls.forEach((s2, i) => text(p, s2, 40, y + 66 + i * 52, { size: 34, color: FM.uiText, align: 'left', weight: 700 }));
+    y += 66 + ls.length * 52 + 20; line(p, 30, y, w - 30, y, 2, '#eee'); y += 46;
+  }
+  text(p, '出品者', 40, y, { size: 28, color: FM.uiSub, align: 'left', weight: 700 });
+  circ(p, 80, y + 80, 44, '#c9b8a8'); text(p, seller[0].toUpperCase(), 80, y + 82, { size: 40, color: '#fff' });
+  text(p, seller, 146, y + 64, { size: 40, color: FM.uiText, align: 'left', weight: 900 });
+  text(p, '★★★★★  12', 146, y + 112, { size: 28, color: '#f2a31b', align: 'left', weight: 700 });
 }
 
 // ---------- 取引メッセージ（白いアプリの画面。msgs＝[{t, text, me, img}]） ----------
@@ -266,4 +275,74 @@ export function bloodCard(g, { t = 0, k = 0, x = 0 } = {}) {
   });
   if (x > 0) { g.save(); g.globalAlpha = clamp(x); const s = 120 * easeOut(clamp(x)); g.lineCap = 'round'; line(g, 540 - s, 900 - s, 540 + s, 900 + s, 22, FM.red); line(g, 540 + s, 900 - s, 540 - s, 900 + s, 22, FM.red); g.restore(); }
   if (k > 0) { g.save(); g.globalAlpha = clamp(k); text(g, 'O型 ＋ O型 → O型だけ', 540, 1140, { size: 46, color: '#fff', weight: 900 }); g.restore(); }
+}
+
+// ---------- 名前の刺しゅう入りのスタイ（商品の写真 w×h。ユイが3年前に出品したもの） ----------
+export function bibPhoto(p, w, h, { name = 'メイ' } = {}) {
+  vgrad(p, 0, 0, w, h, [[0, '#f1ece4'], [1, '#ddd5c8']]);
+  const cx = w / 2, cy = h * 0.55, r = Math.min(w, h) * 0.36;
+  p.save(); p.shadowColor = 'rgba(0,0,0,.2)'; p.shadowBlur = 24; p.shadowOffsetY = 10; circ(p, cx, cy, r, '#fbe3ea'); p.restore();
+  circ(p, cx, cy - r * 0.62, r * 0.36, '#f1ece4'); // 首まわり
+  p.save(); p.beginPath(); p.arc(cx, cy, r * 0.92, 0, 7); p.setLineDash([10, 8]); p.lineWidth = 4; p.strokeStyle = FM.pink2; p.stroke(); p.restore();
+  fillRR(p, cx + r * 0.62, cy - r * 0.78, r * 0.3, r * 0.22, 8, '#fff'); // スナップ
+  text(p, name, cx, cy + r * 0.25, { size: r * 0.42, color: FM.red, weight: 900, font: SERIF });
+  for (let i = 0; i < 3; i++) circ(p, cx - r * 0.3 + i * r * 0.3, cy + r * 0.62, r * 0.05, FM.pink2);
+}
+
+// ---------- クローゼット（マキの部屋・夜）。open 0..1 で扉が開く。袋に入ったままのたたんだ服。hi 0..1＝袋の口のシールを赤く囲む ----------
+const CLOSET = [['dress', '#e98aa8'], ['boots', '#f08aa0'], ['bib', '#f4a3bd'], ['hat', '#f3d28a'], ['shirt', '#a8c8e8'], ['pants', '#8a9ab8'], ['coat', '#c98a7a'],
+  ['bag', '#e8b84a'], ['dress', '#b8a2e0'], ['boots', '#7ab8a0'], ['shirt', '#f4a3bd'], ['hat', '#a8c8e8'], ['coat', '#8a9ab8'], ['dress', '#f4a3bd']];
+export function closet(g, { t = 0, open = 1, hi = 0, light = 1, hand: hd = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#1c1a22'], [1, '#0a090d']]);
+  // 中（奥の壁と棚）
+  fillRR(g, 90, 160, 900, 1560, 8, '#2e2a30'); vgrad(g, 90, 160, 900, 1560, [[0, 'rgba(255,240,220,.10)'], [1, 'rgba(0,0,0,.35)']]);
+  const sh = [470, 820, 1170, 1520];
+  for (const y of sh) { fillRR(g, 100, y, 880, 26, 4, '#8a7258'); fillRR(g, 100, y + 26, 880, 10, 2, 'rgba(0,0,0,.35)'); }
+  line(g, 110, 260, 970, 260, 10, '#9aa0aa'); // ハンガーパイプ
+  // たたんだ服（透明の袋入り）を棚に並べる。上の段から4・4・3・3
+  const per = [4, 4, 3, 3]; let k = 0;
+  per.forEach((n, row) => {
+    const y = sh[row] - 130, gap = 880 / n;
+    for (let i = 0; i < n; i++) {
+      const [kind, col] = CLOSET[k++], x = 100 + gap * (i + 0.5);
+      fillRR(g, x - 100, y - 30, 200, 150, 14, col); fillRR(g, x - 100, y - 30, 200, 26, 10, 'rgba(255,255,255,.18)');
+      line(g, x - 90, y + 40, x + 90, y + 40, 3, 'rgba(0,0,0,.12)');
+      g.save(); g.translate(x, y + 48); g.scale(0.55, 0.55); thumb(g, 0, 0, 1, kind, col); g.restore();
+      // 袋（光るふち）と口のシール（送ったときのまま）
+      g.save(); g.globalAlpha = 0.55; g.lineWidth = 4; g.strokeStyle = 'rgba(235,245,255,.75)'; rr(g, x - 110, y - 42, 220, 174, 18); g.stroke(); g.restore();
+      fillRR(g, x - 110, y - 46, 220, 20, 8, 'rgba(230,240,255,.35)');
+      fillRR(g, x - 36, y - 52, 72, 30, 6, '#f6f0e2'); uricaIcon(g, x - 18, y - 37, 10);
+      if (hi > 0) { g.save(); g.globalAlpha = clamp(hi); g.lineWidth = 6; g.strokeStyle = FM.red; g.beginPath(); g.ellipse(x, y - 37, 64, 30, 0, 0, 7 * clamp(hi)); g.stroke(); g.restore(); }
+    }
+  });
+  if (light > 0) glow(g, 540, 300, 760, 'rgba(255,230,200,1)', 0.12 * light);
+  // 手（ユイの手が袋に伸びる）
+  if (hd > 0) { const hx = lerp(1180, 760, ease(clamp(hd))), hy = 1080; g.save(); g.translate(hx, hy); g.rotate(-0.15); fillRR(g, 0, -46, 420, 92, 40, '#d9cdb8'); ell(g, -10, 0, 70, 52, '#e9c7a8'); for (let i = 0; i < 4; i++) fillRR(g, -92, -40 + i * 22, 70, 18, 9, '#e9c7a8'); g.restore(); }
+  // 扉（左右にスライド）
+  const d = ease(clamp(open)), dw = 450;
+  for (const sd of [-1, 1]) {
+    const x0 = sd < 0 ? 90 - d * dw * 0.92 : 540 + d * dw * 0.92;
+    g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30; fillRR(g, x0, 150, dw, 1580, 6, '#d8d2c8'); g.restore();
+    vgrad(g, x0, 150, dw, 1580, [[0, 'rgba(255,255,255,.05)'], [1, 'rgba(0,0,0,.45)']]);
+    fillRR(g, x0 + (sd < 0 ? dw - 40 : 20), 860, 20, 160, 10, '#a69e92');
+  }
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, 'rgba(10,10,20,.15)'], [1, 'rgba(5,5,10,.45)']]);
+}
+
+// ---------- 寝顔（ふとんに横になった子ども。左手をほっぺの下に）。sepia＝古い写真の色 ----------
+export function sleepKid(g, P, kidFn, { x = 540, y = 760, s = 3.2, sepia = 0, t = 0 } = {}) {
+  const r = 66 * s;
+  // まくら・ふとん
+  ell(g, x + r * 0.2, y + r * 0.3, r * 2.0, r * 0.95, sepia ? '#e6d6b8' : '#eef0f6');
+  g.save(); g.translate(x, y); g.rotate(-0.42); g.translate(-x, -y);
+  kidFn(g, P, { x, y, s, eyes: 'closed', mouth: 'line', lightFrom: 'left', look: 0, t });
+  g.restore();
+  // 左手（見る側から右）をほっぺの下に
+  g.save(); g.translate(x + r * 0.55, y + r * 0.95); g.rotate(-0.5);
+  ell(g, 0, 0, r * 0.42, r * 0.2, '#efcdb0'); for (let i = 0; i < 4; i++) ell(g, -r * 0.32 + i * r * 0.15, -r * 0.14, r * 0.08, r * 0.12, '#efcdb0');
+  g.restore();
+  // かけぶとん
+  g.beginPath(); g.moveTo(x - r * 2.6, y + r * 1.25); g.quadraticCurveTo(x, y + r * 0.95, x + r * 2.6, y + r * 1.4); g.lineTo(x + r * 2.6, y + r * 4); g.lineTo(x - r * 2.6, y + r * 4); g.closePath();
+  g.fillStyle = sepia ? '#c9a878' : '#f0b8c8'; g.fill(); toneRect(g, x - r * 2.6, y + r * 1.2, r * 5.2, r * 3, 'rgba(0,0,0,.1)', 9, 2);
+  if (sepia) { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(200,160,110,.55)'; g.fillRect(-300, -300, W + 600, H + 600); g.restore(); }
 }
