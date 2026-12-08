@@ -1,0 +1,224 @@
+{
+ "k2": {
+  "dur": 5.732,
+  "voice": "Kore",
+  "text": "その、ふくは、ママともの、クローゼットに、いちまいも、きせないまま、しまってあった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 0.737,
+  "voice": "Aoede",
+  "text": "みちゃったんだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 7.801,
+  "voice": "Kore",
+  "text": "はせがわユイ、さんじゅうはっさい。ろくねんまえ、むすめは、びょういんで、とりちがえられた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 9.588,
+  "voice": "Kore",
+  "text": "もうひとりの、ははおやは、ママともの、にしだ、マキ。むすめの、おさがりを、さんねんかん、ぜんぶ、かっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 3.314,
+  "voice": "Kore",
+  "text": "その、マキから、おとまりに、さそわれた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 6.533,
+  "voice": "Kore",
+  "text": "おとまりは、まだ、はやいかな。いまから、すこし、いっても、いい？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 3.078,
+  "voice": "Kore",
+  "text": "メイは、いかせない。いくのは、わたしだけ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 2.488,
+  "voice": "Aoede",
+  "text": "いらっしゃい。リナ、もう、ねちゃった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 3.874,
+  "voice": "Kore",
+  "text": "マキが、おちゃを、いれている、あいだに、クローゼットを、あけた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 2.557,
+  "voice": "Kore",
+  "text": "たたんだ、ふくが、ぎっしり、ならんでいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 6.402,
+  "voice": "Kore",
+  "text": "はながらの、ワンピース。ピンクの、ながぐつ。ちいさな、スタイ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 3.48,
+  "voice": "Kore",
+  "text": "ぜんぶ、メイの、おさがり。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 6.718,
+  "voice": "Kore",
+  "text": "どれも、わたしが、おくったときの、ふくろのまま。いちども、きた、あとが、ない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 2.926,
+  "voice": "Kore",
+  "text": "うしろに、マキが、たっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 2.253,
+  "voice": "Aoede",
+  "text": "きせられるわけ、ないよ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 2.237,
+  "voice": "Aoede",
+  "text": "メイちゃんの、においが、するの。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 4.746,
+  "voice": "Kore",
+  "text": "ママともの、クローゼットに、むすめの、ふくが、じゅうよんてん、しまってあった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 3.277,
+  "voice": "Kore",
+  "text": "どうして、この、まちに、いるの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 4.477,
+  "voice": "Aoede",
+  "text": "さんねんまえ、ユイちゃんの、しゅっぴんを、みつけたの。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 7.344,
+  "voice": "Kore",
+  "text": "しがつ、じゅうににち、うまれの、むすめの、おさがりです。なまえいりの、スタイ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 6.444,
+  "voice": "Kore",
+  "text": "わたしが、かいた、しゅっぴんの、せつめい。メイと、ししゅうした、しゃしん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 3.18,
+  "voice": "Kore",
+  "text": "マキは、それを、みて、この、まちに、ひっこしてきた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 5.885,
+  "voice": "Kore",
+  "text": "おなじ、ようちえんに、はいって、いちばん、なかの、いい、ママともに、なった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 2.857,
+  "voice": "Kore",
+  "text": "それより、まえは？ いつから、しってたの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 1.87,
+  "voice": "Aoede",
+  "text": "それは、いえない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 2.902,
+  "voice": "Kore",
+  "text": "かえりぎわ、リナちゃんの、ねがおを、みた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 6.298,
+  "voice": "Kore",
+  "text": "ひだりてを、ほっぺの、したに、いれて、まるくなって、ねむっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 3.491,
+  "voice": "Kore",
+  "text": "じっかの、アルバムで、なんども、みた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 3.074,
+  "voice": "Kore",
+  "text": "ろくさいの、わたしと、おなじ、ねがお。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d5": {
+  "dur": 5.246,
+  "voice": "Kore",
+  "text": "リナちゃんは、わたしの、むすめだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d6": {
+  "dur": 4.017,
+  "voice": "Kore",
+  "text": "リナちゃんを、かえしてって、いったら？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d7": {
+  "dur": 3.572,
+  "voice": "Aoede",
+  "text": "ユイちゃんは、メイちゃんを、かえせる？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d8": {
+  "dur": 3.183,
+  "voice": "Kore",
+  "text": "マキは、かえさないとは、いわなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e1": {
+  "dur": 4.997,
+  "voice": "Despina",
+  "text": "ははの、ノート、にページめが、やぶられて、いました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e2": {
+  "dur": 1.979,
+  "voice": "Despina",
+  "text": "やぶったのは、ははじゃ、ありません。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e3": {
+  "dur": 1.354,
+  "voice": "Kore",
+  "text": "じゃあ、だれが？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.707,
+  "voice": "Schedar",
+  "text": "じかい。おむかえ。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
