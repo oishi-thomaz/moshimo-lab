@@ -24,13 +24,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a4": {
-  "dur": 4.123,
+  "dur": 4.88,
   "voice": "Despina",
   "text": "さんページめに、ははの、じで、こう、かいて、ありました。",
   "model": "gemini-3.8-flash-tts"
  },
  "a5": {
-  "dur": 10.878,
+  "dur": 9.16,
   "voice": "Despina",
   "text": "にじ、ごじっぷんの、ははおやは、あさ、このこは、わたしのこじゃない、と、いった。",
   "model": "gemini-3.8-flash-tts"
@@ -198,7 +198,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "e2": {
-  "dur": 4.292,
+  "dur": 4.628,
   "voice": "Kore",
   "text": "うみで、メイと、リナちゃんが、てを、つないでいる。",
   "model": "gemini-3.8-flash-tts"
@@ -210,7 +210,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "e4": {
-  "dur": 4.182,
+  "dur": 3.807,
   "voice": "Kore",
   "text": "マキは、ふたりの、むすめを、つれて、どこへ、いくの？",
   "model": "gemini-3.8-flash-tts"
