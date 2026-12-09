@@ -221,6 +221,15 @@ export function thumb(p, x, y, s, kind = 'dress', col = FM.pink) {
   else if (kind === 'pants') { poly(p, [[-26, -34], [26, -34], [30, 38], [6, 38], [0, -6], [-6, 38], [-30, 38]], col); }
   else if (kind === 'coat') { poly(p, [[-18, -36], [18, -36], [36, -14], [34, 38], [-34, 38], [-36, -14]], col); line(p, 0, -30, 0, 36, 3, 'rgba(0,0,0,.25)'); for (let i = 0; i < 3; i++) circ(p, 6, -16 + i * 18, 3, '#fff'); }
   else if (kind === 'bag') { fillRR(p, -32, -14, 64, 48, 10, col); p.beginPath(); p.arc(0, -14, 18, Math.PI, 0); p.lineWidth = 6; p.strokeStyle = col; p.stroke(); }
+  // 部屋の物（第4話：マキの出品）
+  else if (kind === 'fridge') { fillRR(p, -26, -42, 52, 84, 6, col); line(p, -26, -8, 26, -8, 3, 'rgba(0,0,0,.25)'); line(p, 18, -34, 18, -16, 4, '#8a8f9a'); line(p, 18, 0, 18, 22, 4, '#8a8f9a'); }
+  else if (kind === 'washer') { fillRR(p, -34, -38, 68, 76, 8, col); line(p, -34, -22, 34, -22, 3, 'rgba(0,0,0,.2)'); circ(p, 0, 8, 22, '#8aa0b8'); circ(p, 0, 8, 15, '#c8d6e6'); }
+  else if (kind === 'bike') { p.lineWidth = 5; p.strokeStyle = '#3a3e48'; for (const bx of [-24, 24]) { p.beginPath(); p.arc(bx, 18, 18, 0, 7); p.stroke(); } line(p, -24, 18, -2, -10, 6, col); line(p, -2, -10, 24, 18, 6, col); line(p, -2, -10, 18, -14, 6, col); line(p, -8, -22, 6, -22, 6, '#3a3e48'); line(p, 18, -14, 20, -28, 5, '#3a3e48'); }
+  else if (kind === 'table') { fillRR(p, -42, -12, 84, 14, 4, col); fillRR(p, -36, 2, 8, 30, 2, col); fillRR(p, 28, 2, 8, 30, 2, col); }
+  else if (kind === 'futon') { fillRR(p, -40, -14, 80, 44, 10, col); fillRR(p, -34, -30, 40, 20, 8, '#fff'); }
+  else if (kind === 'shelf') { fillRR(p, -30, -42, 60, 84, 3, col); for (let i = 0; i < 3; i++) { fillRR(p, -24, -36 + i * 27, 48, 21, 2, '#efe9e0'); fillRR(p, -20, -32 + i * 27, 8, 17, 1, ['#c98a7a', '#8a9ab8', '#7ab8a0'][i]); } }
+  else if (kind === 'tv') { fillRR(p, -42, -30, 84, 52, 4, col); fillRR(p, -37, -25, 74, 42, 2, '#4a5468'); fillRR(p, -10, 22, 20, 12, 2, col); }
+  else if (kind === 'lamp') { poly(p, [[-20, -40], [20, -40], [28, -14], [-28, -14]], col); line(p, 0, -14, 0, 30, 5, '#8a8f9a'); ell(p, 0, 34, 20, 6, '#8a8f9a'); }
   p.restore();
 }
 // メイのお下がり（売れた記録）。2023年〜、買った人はすべて maki_n
@@ -234,10 +243,11 @@ export const OSAGARI = [
   ['コート 110cm', '1,500', '2026.10.21', 'coat', '#8a9ab8'], ['ワンピース 120cm', '1,000', '2026.11.8', 'dress', '#e98aa8'],
 ];
 // 売れた記録（スマホの中 w×h）。hi＝買った人の名前を赤く囲む 0..1、count＝見出しの件数を光らせる 0..1、scroll＝下へずらす px
-export function soldList(p, w, h, { t = 0, hi = 0, count = 0, scroll = 0, rows = OSAGARI } = {}) {
+// head＝見出し（ほかの人の出品ページ）、行の6つ目＝購入者（なければ maki_n）、soldHi 0..1＝商品の写真に SOLD の札を上から順に押す
+export function soldList(p, w, h, { t = 0, hi = 0, count = 0, scroll = 0, rows = OSAGARI, head = '出品した商品', soldHi = 0 } = {}) {
   p.fillStyle = '#fff'; p.fillRect(0, 0, w, h);
   const rh = 150;
-  rows.forEach(([title, price, date, kind, col], i) => {
+  rows.forEach(([title, price, date, kind, col, buyer = 'maki_n'], i) => {
     const y = 290 + i * rh - scroll; if (y < 140 || y > h + 20) return;
     const a = clamp((t - i * 0.06) / 0.25); if (a <= 0) return;
     p.save(); p.globalAlpha = a;
@@ -247,14 +257,16 @@ export function soldList(p, w, h, { t = 0, hi = 0, count = 0, scroll = 0, rows =
     text(p, `¥${price}`, 170, y + 80, { size: 30, color: FM.uiText, align: 'left', weight: 900 });
     text(p, date, w - 30, y + 80, { size: 24, color: FM.uiSub, align: 'right', weight: 700 });
     text(p, '購入者', 170, y + 120, { size: 24, color: FM.uiSub, align: 'left', weight: 700 });
-    text(p, 'maki_n', 260, y + 120, { size: 28, color: hi ? mix(FM.uiText, FM.red, clamp(hi)) : FM.uiText, align: 'left', weight: 900 });
-    if (hi > 0) { p.save(); p.globalAlpha *= clamp(hi); p.lineWidth = 4; p.strokeStyle = FM.red; p.beginPath(); p.ellipse(310, y + 120, 72, 24, 0, 0, 7 * clamp(hi)); p.stroke(); p.restore(); }
+    text(p, buyer, 260, y + 120, { size: 28, color: hi ? mix(FM.uiText, FM.red, clamp(hi)) : FM.uiText, align: 'left', weight: 900 });
+    if (hi > 0 && buyer === 'maki_n') { p.save(); p.globalAlpha *= clamp(hi); p.lineWidth = 4; p.strokeStyle = FM.red; p.beginPath(); p.ellipse(310, y + 120, 72, 24, 0, 0, 7 * clamp(hi)); p.stroke(); p.restore(); }
+    const sk = clamp(soldHi * rows.length * 1.2 - i);
+    if (sk > 0) { p.save(); p.translate(90, y + rh / 2 - 6); p.rotate(-0.25); const sc = 1 + (1 - easeOut(sk)) * 0.8; p.scale(sc, sc); p.globalAlpha *= sk; fillRR(p, -62, -24, 124, 48, 8, FM.red); text(p, 'SOLD', 0, 2, { size: 34, color: '#fff', weight: 900 }); p.restore(); }
     line(p, 30, y + rh - 2, w - 30, y + rh - 2, 2, '#eee');
     p.restore();
   });
   // ヘッダー
   fillRR(p, 0, 0, w, 270, 0, '#fff'); line(p, 0, 270, w, 270, 2, '#e6e6ea');
-  text(p, '‹', 40, 82, { size: 64, color: '#333', weight: 500 }); text(p, '出品した商品', w / 2, 82, { size: 40, color: FM.uiText, weight: 900 });
+  text(p, '‹', 40, 82, { size: 64, color: '#333', weight: 500 }); text(p, head, w / 2, 82, { size: 40, color: FM.uiText, weight: 900 });
   uricaIcon(p, w - 70, 82, 30);
   const tabs = ['出品中', '取引中', '売却済み']; tabs.forEach((s, i) => { const x = w / 6 + i * w / 3; text(p, s, x, 160, { size: 30, color: i === 2 ? FM.red : FM.uiSub, weight: 900 }); if (i === 2) line(p, x - 80, 190, x + 80, 190, 6, FM.red); });
   if (count > 0) { p.save(); p.globalAlpha = 0.25 + 0.25 * Math.sin(t * 5); fillRR(p, w / 2 - 150, 206, 300, 54, 27, FM.red2); p.restore(); }
