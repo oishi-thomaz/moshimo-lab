@@ -12,6 +12,7 @@ export const VOICES = {
   RI: { name: 'リナ', voice: 'Leda', style: STD + '6歳の女の子。少し恥ずかしがりで、小さな声。' + PACE, model: m, fx: 'child' },
   KA: { name: 'カナ', voice: 'Despina', style: STD + '34歳の女性。亡くなった母の秘密を打ち明ける。丁寧で、静かで、少しおびえた声。' + PACE, model: m },
   MK: { name: 'マキ', voice: 'Aoede', style: STD + '33歳の女性。明るく親しげなママ友。やさしい声。' + PACE, model: m },
+  SE: { name: '先生', voice: 'Sulafat', style: STD + '30代の女性。幼稚園の先生。電話で、明るく、ていねいに。何も疑っていない。' + PACE, model: m, fx: 'phone' },
   TK: { name: 'タクヤ', voice: 'Achird', style: STD + '40歳の男性。ユイの夫。穏やかでやさしい。' + PACE, model: m },
   X: { name: '', voice: 'Schedar', style: STD + '感情のない機械の読み上げ音声のように、平坦に、一定の速さで淡々と読む。', model: m, fx: 'robot' },
 };
