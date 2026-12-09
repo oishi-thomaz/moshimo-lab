@@ -1,0 +1,224 @@
+{
+ "k1": {
+  "dur": 3.813,
+  "voice": "Kore",
+  "text": "ママともが、へやの、ものを、ぜんぶ、フリマで、うっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 5.993,
+  "voice": "Kore",
+  "text": "ろくねんまえ、びょういんで、むすめを、とりちがえられた、もうひとりの、ははおや。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 1.418,
+  "voice": "Aoede",
+  "text": "ごめんね、ユイちゃん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 5.637,
+  "voice": "Kore",
+  "text": "あの、よるの、じょさんしの、ノートは、にページめが、やぶられていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 4.123,
+  "voice": "Despina",
+  "text": "さんページめに、ははの、じで、こう、かいて、ありました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 10.878,
+  "voice": "Despina",
+  "text": "にじ、ごじっぷんの、ははおやは、あさ、このこは、わたしのこじゃない、と、いった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 1.667,
+  "voice": "Despina",
+  "text": "わたしが、とめた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 3.622,
+  "voice": "Kore",
+  "text": "にじ、ごじっぷんの、ははおやは、マキ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 5.636,
+  "voice": "Kore",
+  "text": "ノートの、にページめ、マキちゃんが、もってるの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 2.717,
+  "voice": "Aoede",
+  "text": "うん。やぶったのは、わたし。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 2.63,
+  "voice": "Aoede",
+  "text": "ろくねんかん、ずっと、もってた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a11": {
+  "dur": 5.932,
+  "voice": "Kore",
+  "text": "マキは、ろくねんまえの、あの、あさから、しっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 3.879,
+  "voice": "Kore",
+  "text": "つぎの、あさ、マキは、ようちえんの、もんに、こなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 4.077,
+  "voice": "Kore",
+  "text": "パートの、きゅうけいちゅう、マキの、フリマの、ページを、ひらいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 5.66,
+  "voice": "Kore",
+  "text": "れいぞうこ。せんたくき。リナちゃんの、ちいさな、じてんしゃ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 1.713,
+  "voice": "Kore",
+  "text": "ぜんぶ、ソールド。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 6.854,
+  "voice": "Kore",
+  "text": "ゆうべ、わたしが、かえった、あとに、ぜんぶ、しゅっぴん、されていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 2.09,
+  "voice": "Kore",
+  "text": "マキは、この、まちを、でていく。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 5.217,
+  "voice": "Kore",
+  "text": "ママともが、なにも、いわずに、へやの、ものを、ぜんぶ、うっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 3.319,
+  "voice": "Kore",
+  "text": "その、とき、ようちえんから、でんわが、きた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 3.719,
+  "voice": "Sulafat",
+  "text": "メイちゃんの、おかあさん？ にしださんが、おむかえに、きましたよ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 2.768,
+  "voice": "Sulafat",
+  "text": "おかあさんに、たのまれたって。もう、かえられました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 2.645,
+  "voice": "Kore",
+  "text": "わたし、たのんでません。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 5.453,
+  "voice": "Sulafat",
+  "text": "でも、きんきゅうの、おむかえの、ひとに、とうろく、されてますよね？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 7.434,
+  "voice": "Kore",
+  "text": "ねんちょうの、はる、いちばん、たよれる、ひとだと、おもって、わたしが、じぶんで、かいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 2.317,
+  "voice": "Kore",
+  "text": "さんにんめ、にしだ、マキ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 2.226,
+  "voice": "Kore",
+  "text": "マキの、アパートまで、はしった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 4.207,
+  "voice": "Kore",
+  "text": "ドアの、かぎは、あいていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 2.568,
+  "voice": "Kore",
+  "text": "へやは、からっぽだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 5.345,
+  "voice": "Kore",
+  "text": "じゅうよんてんの、おさがりが、ならんでいた、クローゼットも、なにもない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d5": {
+  "dur": 4.067,
+  "voice": "Kore",
+  "text": "マキちゃん、でて。メイを、かえして。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d6": {
+  "dur": 1.389,
+  "voice": "Kore",
+  "text": "でんわは、つながらない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e1": {
+  "dur": 2.951,
+  "voice": "Kore",
+  "text": "ゆうがた、マキから、しゃしんが、いちまい、とどいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e2": {
+  "dur": 4.292,
+  "voice": "Kore",
+  "text": "うみで、メイと、リナちゃんが、てを、つないでいる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e3": {
+  "dur": 6.016,
+  "voice": "Aoede",
+  "text": "ごめんね。いちにちだけ、ふたりとも、わたしの、こで、いさせて。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e4": {
+  "dur": 4.182,
+  "voice": "Kore",
+  "text": "マキは、ふたりの、むすめを、つれて、どこへ、いくの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 2.875,
+  "voice": "Schedar",
+  "text": "じかい。さいしゅうわ。フリマ。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
