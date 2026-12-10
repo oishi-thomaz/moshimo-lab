@@ -27,7 +27,7 @@ export function glow(g, x, y, r, color, a = 1) { const gr = g.createRadialGradie
 export const COLOR_ORDER = ['#ff4b55', '#ffd23f', '#35d07f', '#4aa8ff', '#b884ff', '#ff8a3d', '#ff6fb5', '#3fd6d6'];
 export const SERIES_COLORS = {
   white: '#3fd6d6', kakusan: '#ff6a2b', futari: '#36d27f', okihai: '#b884ff', chichi: '#f2c14e',
-  dorareco: '#4aa8ff', ichi: '#ff6fb5', furima: '#e8383f',
+  dorareco: '#4aa8ff', ichi: '#ff6fb5', furima: '#e8383f', classline: '#ffd23f',
 };
 export const seriesColor = id => SERIES_COLORS[id] || COLOR_ORDER[0];
 export function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
