@@ -1,0 +1,218 @@
+{
+ "k1": {
+  "dur": 4.721,
+  "voice": "Kore",
+  "text": "むすめを、つれていった、ママともが、わたし、せんようの、しゅっぴんを、していた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 3.401,
+  "voice": "Aoede",
+  "text": "ユイちゃん、さいごに、あいに、きて。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 7.713,
+  "voice": "Kore",
+  "text": "もうひとりの、ははおやは、ママともの、にしだ、マキ。きのう、むすめを、ようちえんから、つれだした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 3.214,
+  "voice": "Kore",
+  "text": "よなか、マキの、しゅっぴんが、ひとつだけ、ふえた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 5.034,
+  "voice": "Kore",
+  "text": "ユイちゃん、せんよう。ねだんは、ゼロえん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 5.544,
+  "voice": "Aoede",
+  "text": "むすめが、うまれた、さくらさんいんの、すぐ、したの、うみに、います。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 4.725,
+  "voice": "Kore",
+  "text": "あさ、いちばんの、でんしゃで、じょさんしの、むすめの、カナと、いった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 1.882,
+  "voice": "Leda",
+  "text": "ママ！ みて、かいがら！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 3.605,
+  "voice": "Kore",
+  "text": "メイは、なにも、しらずに、わらっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 2.312,
+  "voice": "Aoede",
+  "text": "にげる、つもりなんて、なかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 5.572,
+  "voice": "Aoede",
+  "text": "らいしゅう、とおい、まちで、はたらくの。ははを、みおくったから。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 7.284,
+  "voice": "Aoede",
+  "text": "いくまえに、いちにちだけ、ふたりの、ははおやで、いたかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 5.565,
+  "voice": "Kore",
+  "text": "マキは、じょさんしの、ノートの、やぶられた、にページめを、だした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 7.271,
+  "voice": "Despina",
+  "text": "あさ、にじ、ごじっぷんの、ははおやは、だまっている、と、いった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 5.175,
+  "voice": "Despina",
+  "text": "このこが、わたしを、わすれても、しあわせなら、いい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 5.504,
+  "voice": "Kore",
+  "text": "マキが、ろくねんかん、だまっていたのは、メイの、ためだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d0": {
+  "dur": 4.781,
+  "voice": "Kore",
+  "text": "むすめを、とりちがえられた、ママともは、ろくねんかん、だまっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 3.221,
+  "voice": "Kore",
+  "text": "マキは、スーツケースを、あけた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 4.338,
+  "voice": "Kore",
+  "text": "じゅうよんてんの、おさがりが、おくった、ときの、ふくろの、まま。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 2.619,
+  "voice": "Aoede",
+  "text": "あけなかったのは、いつか、かえすため。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 3.558,
+  "voice": "Aoede",
+  "text": "それに、ユイちゃんも、かってくれてた、でしょう？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d5": {
+  "dur": 4.75,
+  "voice": "Kore",
+  "text": "せんげつ、ふたりめの、ために、フリマで、ベビーふくを、かった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d6": {
+  "dur": 2.966,
+  "voice": "Kore",
+  "text": "しゅっぴんしゃは、エヌ、クローゼット。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d7": {
+  "dur": 3.961,
+  "voice": "Aoede",
+  "text": "あれ、リナが、あかちゃんの、ころの、ふく。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d8": {
+  "dur": 7.594,
+  "voice": "Kore",
+  "text": "マキは、さんねんかん、リナちゃんの、ちいさい、ころを、わたしに、おくっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e1": {
+  "dur": 4.39,
+  "voice": "Kore",
+  "text": "マキちゃん、まいしゅう、あいに、きて。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e2": {
+  "dur": 3.125,
+  "voice": "Kore",
+  "text": "メイも、リナちゃんも、いれかえない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e3": {
+  "dur": 4.816,
+  "voice": "Kore",
+  "text": "ふたつの、かぞくで、いっしょに、そだてよう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e4": {
+  "dur": 2.081,
+  "voice": "Aoede",
+  "text": "うん。ありがとう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e5": {
+  "dur": 2.371,
+  "voice": "Leda",
+  "text": "メイちゃん、また、らいしゅうね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e6": {
+  "dur": 1.772,
+  "voice": "Leda",
+  "text": "うん！ また、らいしゅう！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "f1": {
+  "dur": 4.655,
+  "voice": "Kore",
+  "text": "いっかげつご。フリマに、つうちが、きた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "f2": {
+  "dur": 2.759,
+  "voice": "Kore",
+  "text": "カナ、エスさんが、しゅっぴん、しました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "f3": {
+  "dur": 9.401,
+  "voice": "Kore",
+  "text": "ネームバンド、おとこのこ。にせんにじゅうねん、しがつ、じゅうににち、さんじ、さんじゅっぷん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "f5": {
+  "dur": 3.391,
+  "voice": "Kore",
+  "text": "あの、よる、うまれたのは、ふたりだけじゃ、なかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.646,
+  "voice": "Schedar",
+  "text": "フリマ。かん。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
