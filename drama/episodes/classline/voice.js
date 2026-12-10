@@ -3,7 +3,7 @@
 export const STD = 'あなたはテレビドラマの俳優です。標準語（東京式アクセント）の自然な話し方で、実際のドラマのセリフとして演じてください。方言は使わないでください。';
 export const TTS_MODEL = 'gemini-3.8-flash-tts';
 export const TTS_FALLBACK = []; // 声が混ざらないよう同じモデルだけで作る
-export const PACE = '会話は普通のドラマの速さで。ゆっくりすぎず、急ぎすぎず、言葉ははっきりと。';
+export const PACE = 'テンポよく、間を詰めて。読点で長く止まらない。ショートドラマの速さで、言葉ははっきりと。';
 const m = TTS_MODEL;
 export const VOICES = {
   N: { name: '', voice: 'Sulafat', style: STD + '35歳の女性。5歳の娘の母親。自分の身に起きたことを語る心の声。落ち着いた声に、不安と緊張をにじませる。' + PACE, model: m },
