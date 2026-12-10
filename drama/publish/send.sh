@@ -49,6 +49,8 @@ fi
 python3 -c 'import sys;from PIL import Image;p=sys.argv[1];im=Image.open(p);im.load();assert im.size==(1080,1920),im.size;(b"moshimo-cover" in open(p,"rb").read(4096)) or im.convert("RGB").save(p,quality=95,comment=b"moshimo-cover")' "$COV"
 META=$(PART="$PART" PARTS="${PARTS:-2}" node drama/publish/meta.mjs "$S" "$N" "$MP4")
 ID=$(printf '%s' "$META" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).id))')
+# 出し直し用：ID_AS=1114 のように別の番号で送る（投稿済みの番号はもう使えないため。2026/12/10 クラスLINE 前編の出し直し）
+if [ -n "${ID_AS:-}" ]; then META=$(printf '%s' "$META" | ID_AS="$ID_AS" node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const m=JSON.parse(s);m.id=process.env.ID_AS;process.stdout.write(JSON.stringify(m))})'); ID="$ID_AS"; fi
 W=$(mktemp -d)
 if git ls-remote --exit-code origin drama-out >/dev/null; then
   git fetch -q origin drama-out && git worktree add -q -f "$W" FETCH_HEAD && git -C "$W" checkout -q -B drama-out
