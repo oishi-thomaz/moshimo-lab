@@ -114,9 +114,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b4": {
-  "dur": 3.882,
+  "dur": 5.476,
   "voice": "Sulafat",
-  "text": "べつのグループのがめん。ひまわりぐみ、ユキさんぬき。",
+  "text": "べつのグループのがめん。ひまわりぐみ、ユキさん、ぬき。",
   "model": "gemini-3.8-flash-tts"
  },
  "b5": {
@@ -234,7 +234,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "d4": {
-  "dur": 3.028,
+  "dur": 3.861,
   "voice": "Sulafat",
   "text": "あなたが、みなかったことにした、ひと。",
   "model": "gemini-3.8-flash-tts"
