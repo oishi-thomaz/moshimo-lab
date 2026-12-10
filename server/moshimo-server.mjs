@@ -63,12 +63,13 @@ function nextSlot(id) {
   const car = !!(id && isCarousel(id));
   const taken = new Set(Object.entries(state.items).filter(([k, i]) => (i.status === 'approved' || i.status === 'publishing') && i.publishAt && isCarousel(k) === car).map(([, i]) => i.publishAt));
   const now = Date.now();
+  const last = Math.max(0, ...taken);
   const j = new Date(now + JST);
   const day0 = Date.UTC(j.getUTCFullYear(), j.getUTCMonth(), j.getUTCDate()) - JST;
   for (let d = 0; d < 400; d++) for (const hm of (car ? CAROUSEL_TIMES : postTimesOn(day0 + d * 86400e3))) {
     const [hh, mm] = hm.split(':').map(Number);
     const t = day0 + d * 86400e3 + (hh * 60 + mm) * 60e3;
-    if (t > now + 5 * 60e3 && !taken.has(t)) return t;
+    if (t > now + 5 * 60e3 && !taken.has(t) && t > last) return t; // 予約済みのどれよりも後の枠にする（承認した順に出す。2026/12/10 投稿時刻を変えたら新しい作品が前の作品の最終話より先に出たため）
   }
   return now + 86400e3;
 }
