@@ -11,7 +11,9 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? a.concat([[x.slice(2), arr[i + 1]]]) : a), []));
-const KEY = process.env.GEMINI_API_KEY || '';
+// 1日の上限に当たったら、GEMINI_API_KEYS_FALLBACK（カンマ区切り）のキーに順に切り替える（2026/12/10 ゆうと：上限のときはもしもラボ・タイトル当てのキーを使ってよい）
+const KEYS = [process.env.GEMINI_API_KEY || '', ...String(process.env.GEMINI_API_KEYS_FALLBACK || '').split(',')].map(x => x.trim()).filter((x, i, a) => x && a.indexOf(x) === i);
+let KEY = KEYS[0] || '', KI = 0;
 const MOCK = process.env.MOCK_TTS === '1';
 if (!KEY && !MOCK) { console.error('GEMINI_API_KEY が無い'); process.exit(2); }
 let MODEL = process.env.TTS_MODEL || 'gemini-3.8-flash-tts';
@@ -120,6 +122,7 @@ for (const J of jobs) {
         else { fs.writeFileSync(raw, await ttsRetry(J.text, J.style, J.voice, M)); await sleep(6500); }
       }
     } catch (e) {
+      if (isDaily(e) && KI < KEYS.length - 1 && !MOCK) { KEY = KEYS[++KI]; console.log(`1日の上限 → 別のキー（${KI + 1}本目）に切り替え`); continue; }
       if ((isDaily(e) || isModel(e)) && FALLBACK.length && !MOCK) { const nx = FALLBACK.shift(); console.log(`${M} が使えない（${e.message.slice(0, 160)}）→ ${nx}`); DEAD[M] = nx; continue; }
       console.log(`止めた：${e.message.slice(0, 1500)}`); throw e;
     }
