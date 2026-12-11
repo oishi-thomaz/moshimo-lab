@@ -1,0 +1,218 @@
+{
+ "k3": {
+  "dur": 2.503,
+  "voice": "Aoede",
+  "text": "ミホさん、よくこられたわね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 4.69,
+  "voice": "Sulafat",
+  "text": "あさの、ようちえんのもん。ママたちが、めをそらす。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 2.665,
+  "voice": "Sulafat",
+  "text": "よなかのクラスラインを、みんな、よんでいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 5.476,
+  "voice": "Aoede",
+  "text": "あのがめんを、うつせるのは、あのグループの、じゅうさんにんだけ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 3.672,
+  "voice": "Aoede",
+  "text": "じぶんでうつして、じぶんで、はったんでしょ？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 2.639,
+  "voice": "Sulafat",
+  "text": "ちがいます。わたし、うつしてません。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 3.352,
+  "voice": "Aoede",
+  "text": "じゃあ、じぶんのスマホ、みてみたら？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 4.764,
+  "voice": "Sulafat",
+  "text": "しゃしんのアプリ。ひなのえのしゃしんのあいだに、みおぼえのない、いちまい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 4.996,
+  "voice": "Sulafat",
+  "text": "あのグループの、がめんしゃしん。じゅうにがつようか、よるのしちじよんじっぷん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 5.256,
+  "voice": "Sulafat",
+  "text": "うつしたのは、わたしのスマホ。でも、わたしは、とっていない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 2.907,
+  "voice": "Sulafat",
+  "text": "わたしのスマホで、だれかが、とった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 3.827,
+  "voice": "Sulafat",
+  "text": "わたしのスマホに、のこっていた、あのグループのがめん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 4.852,
+  "voice": "Sulafat",
+  "text": "じゅうにがつようかの、よるのしちじよんじっぷん。わたしは、おふろにいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 4.788,
+  "voice": "Achird",
+  "text": "そのじかんなら、ひなが、ミホのスマホで、あそんでたよ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 4.217,
+  "voice": "Sulafat",
+  "text": "ひな。ママのスマホで、しゃしん、とった？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 3.243,
+  "voice": "Leda",
+  "text": "うん。ソラくんのママに、みせたの。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 3.601,
+  "voice": "Leda",
+  "text": "ソラくん、ひとりで、かわいそうだったから。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 3.044,
+  "voice": "Sulafat",
+  "text": "うつしたのは、ごさいのむすめだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 2.815,
+  "voice": "Sulafat",
+  "text": "ひなが、いれたのは、きょうゆうアルバム。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 4.9,
+  "voice": "Sulafat",
+  "text": "なつに、ユキさんとつくった。なまえは、ひなとソラ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 6.148,
+  "voice": "Sulafat",
+  "text": "ユキさんは、ソラくんのママ。ひなはまいにち、ふたりのしゃしんを、いれている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b10": {
+  "dur": 2.849,
+  "voice": "Sulafat",
+  "text": "メンバーは、わたしと、ユキさんの、ふたりだけ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b11": {
+  "dur": 4.499,
+  "voice": "Sulafat",
+  "text": "あのがめんは、ユキさんに、とどいていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 3.243,
+  "voice": "Sulafat",
+  "text": "あのがめんを、みたのは、ソラくんのママ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 3.444,
+  "voice": "Sulafat",
+  "text": "ユキさんのアパート。ドアのまえに、だんボール。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 3.533,
+  "voice": "Erinome",
+  "text": "ユキさん、クラスラインに、いないでしょ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 4.56,
+  "voice": "Erinome",
+  "text": "じゅういちがつ、にじゅうろくにちに、たいかいさせられてた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 4.945,
+  "voice": "Sulafat",
+  "text": "しっていた。そのよる、わたしも、みていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 4.466,
+  "voice": "Sulafat",
+  "text": "なにも、いわなかった。きどくを、つけただけ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 2.288,
+  "voice": "Sulafat",
+  "text": "ユキさんは、もう、クラスラインに、いない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 3.659,
+  "voice": "Sulafat",
+  "text": "なのに、ナツミさんから、けさのがめんが、とどいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 4.299,
+  "voice": "Sulafat",
+  "text": "ユキさんが、けされたよるも、わたしは、だまっていました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 4.391,
+  "voice": "Sulafat",
+  "text": "もうひとりのわたしは、いまも、クラスラインで、かいている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 1.419,
+  "voice": "Sulafat",
+  "text": "ドアが、あいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 4.115,
+  "voice": "Despina",
+  "text": "ミホさん。えんそくのひ、ソラのこと、みてたよね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 2.228,
+  "voice": "Schedar",
+  "text": "じかい。えんそく。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
