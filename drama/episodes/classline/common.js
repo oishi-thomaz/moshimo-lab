@@ -12,7 +12,7 @@ export const P = {
   miho: { hair: 'bun2', hairC: '#2e2018', top: '#b8c8c0', top2: '#a4b4ac', bottom: '#4a4a52', shoes: '#ddd', tall: 0.95, female: true },
   hina: { hair: 'pony', hairC: '#241a16', top: '#ffd84a', top2: '#f0c430', bottom: '#3a4060', shoes: '#eee', tall: 0.62, cheek: 0.35, collar: '#fff' },
   reika: { hair: 'long2', hairC: '#5a3624', top: '#2c2a34', top2: '#24222c', bottom: '#2a2a30', shoes: '#ccc', tall: 0.97, female: true },
-  yuki: { hair: 'pony2', hairC: '#161212', top: '#8e949c', top2: '#7a8088', bottom: '#33363e', shoes: '#ccc', tall: 0.93, female: true },
+  yuki: { hair: 'bob2', hairC: '#161212', top: '#8e949c', top2: '#7a8088', bottom: '#33363e', shoes: '#ccc', tall: 0.93, female: true },
   sora: { hair: 'messy', hairC: '#2a1c16', top: '#ffd84a', top2: '#f0c430', bottom: '#3a4a60', shoes: '#eee', tall: 0.62, cheek: 0.25, collar: '#fff' },
   tatsuya: { hair: 'parted', hairC: '#221a16', top: '#5a6a7a', top2: '#4a5a6a', bottom: '#3a3a44', shoes: '#2a2018', tall: 1.0 },
 };

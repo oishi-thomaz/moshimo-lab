@@ -1,6 +1,8 @@
 // 「クラスLINE」の場面：架空のトークアプリ（実在のアプリのロゴ・色に似せない）のグループのトーク画面、メンバーの一覧、
 //   別グループの画面写真（背景はひなの描いたひまわり）、遠足の写真、アイコン、夜の寝室
-import { W, H, clamp, lerp, inv, ease, easeOut, rng, rr, fillRR, circ, ell, poly, line, vgrad, glow, rgba, mix, text, FONT } from './core.js';
+import { W, H, clamp, lerp, inv, ease, easeOut, rng, rr, fillRR, circ, ell, poly, line, vgrad, glow, rgba, mix, text, FONT, SERIF } from './core.js';
+import { gate } from './furimasets.js';
+import { cardboard } from './okihaisets.js';
 
 export const KL = {
   sun: '#ffd23f', sun2: '#f5b82e', green: '#2fb85a', me: '#a6e39a', bg: '#d9e1ea', bg2: '#cfd8e2', ui: '#ffffff', text: '#17181c', sub: '#70747e',
@@ -28,6 +30,11 @@ export function avatar(g, who, x, y, r) {
   } else if (who === 'natsumi') {
     circ(g, x, y, r, '#cfe3c4'); ell(g, x, y + r * 0.15, r * 0.55, r * 0.5, '#b98a5a'); ell(g, x - r * 0.45, y - r * 0.15, r * 0.18, r * 0.32, '#8a5a32', -0.3); ell(g, x + r * 0.45, y - r * 0.15, r * 0.18, r * 0.32, '#8a5a32', 0.3);
     circ(g, x - r * 0.18, y + r * 0.05, r * 0.06, '#1a1210'); circ(g, x + r * 0.18, y + r * 0.05, r * 0.06, '#1a1210'); ell(g, x, y + r * 0.3, r * 0.12, r * 0.08, '#1a1210');
+  } else if (who === 'yuki') {
+    // ユキ：夕方の空と紙飛行機
+    vgrad(g, x - r, y - r, r * 2, r * 2, [[0, '#9cc4e8'], [1, '#f4c8a8']]);
+    poly(g, [[x - r * 0.55, y + r * 0.1], [x + r * 0.55, y - r * 0.35], [x - r * 0.05, y + r * 0.25]], '#fff');
+    poly(g, [[x - r * 0.05, y + r * 0.25], [x + r * 0.55, y - r * 0.35], [x + r * 0.05, y + r * 0.5]], '#dfe6ee');
   } else {
     const k = [...String(who)].reduce((a, c) => a + c.charCodeAt(0), 0);
     circ(g, x, y, r, AVC[k % AVC.length]); text(g, String(who).slice(0, 1), x, y + 2, { size: r * 0.95, color: '#fff', weight: 800 });
@@ -210,4 +217,97 @@ export function bedroom(g, { t = 0, glowA = 1, dim = 0 } = {}) {
   // ベッド
   fillRR(g, -60, 1080, W + 120, 900, 30, '#1e2538'); fillRR(g, -60, 1040, W + 120, 90, 30, '#262e46');
   if (glowA > 0) glow(g, 420, 1000, 620, 'rgba(120,160,255,1)', 0.14 * glowA);
+}
+
+// ---------- 第2話〜：ひかり幼稚園の門（furimasets の門に、この作品の名前の札） ----------
+export function kGate(g, { dim = 0 } = {}) {
+  gate(g, { dim });
+  fillRR(g, 30, 420, 100, 300, 6, mix('#f6f2ea', '#444444', dim));
+  [...'ひかり幼稚園'].forEach((ch, i) => text(g, ch, 80, 455 + i * 46, { size: 38, color: mix('#3a3a3a', '#aaa', dim), weight: 800, font: SERIF }));
+  // 門のひまわりの飾り
+  for (const [x, y] of [[300, 690], [780, 690]]) { for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; ell(g, x + Math.cos(a) * 30, y + Math.sin(a) * 30, 18, 9, mix(KL.sun, '#5a5030', dim), a); } circ(g, x, y, 20, mix('#8a5a2a', '#3a2a1a', dim)); }
+}
+
+// ---------- 写真アプリ：1枚の表示（上に日付と時刻）。img(p,w,h) で中身 ----------
+export function photoView(p, w, h, { img, date = '12月8日', time = '19:40', hiTime = 0, info = '' } = {}) {
+  p.fillStyle = '#000'; p.fillRect(0, 0, w, h);
+  text(p, '‹', 40, 80, { size: 60, color: '#fff', weight: 500 });
+  text(p, date, w / 2, 62, { size: 34, color: '#fff', weight: 800 }); text(p, time, w / 2, 106, { size: 28, color: 'rgba(255,255,255,.75)', weight: 700 });
+  if (hiTime > 0) { p.save(); p.globalAlpha = clamp(hiTime); p.lineWidth = 6; p.strokeStyle = KL.red; p.beginPath(); p.ellipse(w / 2, 84, 150, 54, 0, 0, Math.PI * 2 * clamp(hiTime * 1.2)); p.stroke(); p.restore(); }
+  const top = 150, ih = h - top - (info ? 130 : 60);
+  p.save(); rr(p, 0, top, w, ih, 0); p.clip(); p.translate(0, top); img(p, w, ih); p.restore();
+  if (info) { fillRR(p, 40, h - 110, w - 80, 76, 38, 'rgba(255,255,255,.14)'); text(p, info, w / 2, h - 72, { size: 28, color: '#fff', weight: 700 }); }
+}
+
+// ---------- 写真アプリの一覧（最近の写真）。cells＝[(p,cw)=>描く]。hi＝光らせる番号 ----------
+export function cameraRoll(p, w, h, { t = 9, cells = [], hi = -1, hiK = 1, title = '最近の項目', sub = '' } = {}) {
+  p.fillStyle = '#fff'; p.fillRect(0, 0, w, h);
+  text(p, title, 40, 90, { size: 48, color: '#111', align: 'left', weight: 900 });
+  if (sub) text(p, sub, 40, 146, { size: 28, color: KL.sub, align: 'left', weight: 700 });
+  const cols = 3, gap = 6, cw = (w - gap * (cols + 1)) / cols, y0 = 190;
+  cells.forEach((draw, i) => {
+    const x = gap + (i % cols) * (cw + gap), y = y0 + Math.floor(i / cols) * (cw + gap);
+    p.save(); rr(p, x, y, cw, cw, 4); p.clip(); p.translate(x, y); draw(p, cw); p.restore();
+    if (i === hi && hiK > 0) { p.save(); p.globalAlpha = clamp(hiK) * (0.6 + 0.4 * Math.sin(t * 6)); p.lineWidth = 9; p.strokeStyle = KL.red; rr(p, x + 3, y + 3, cw - 6, cw - 6, 6); p.stroke(); p.restore(); }
+  });
+}
+// 一覧の中の絵（正方形 cw）
+export const cellShot = (p, cw) => { p.save(); p.translate(cw * 0.18, 0); p.scale(cw * 0.64 / 768, cw / 968); secretShot(p, 768, 968, {}); p.restore(); p.fillStyle = 'rgba(0,0,0,.06)'; p.fillRect(0, 0, cw, cw); };
+export const cellSun = (p, cw) => { p.save(); p.scale(cw / 400, cw / 400); sunflower(p, 400, 400); p.restore(); };
+export const cellSora = (p, cw) => { p.save(); p.translate(-cw * 0.2, 0); p.scale(cw * 1.4 / 840, cw / 600); soraPhoto(p, 840, 600, {}); p.restore(); };
+export const cellKids = (p, cw, k = 0) => {
+  // ひなとソラ（2人で並んだ写真・色ちがい）
+  vgrad(p, 0, 0, cw, cw, [[0, ['#bfe0f4', '#f8e0c8', '#d8ecd0'][k % 3]], [1, ['#e8f2e0', '#f0d0b0', '#b8d8a8'][k % 3]]]);
+  for (const [dx, hc, cap] of [[-0.2, '#241a16', 1], [0.2, '#2a1c16', 0]]) {
+    const x = cw * (0.5 + dx), y = cw * 0.5;
+    fillRR(p, x - cw * 0.12, y + cw * 0.08, cw * 0.24, cw * 0.4, cw * 0.08, KL.sun); circ(p, x, y - cw * 0.02, cw * 0.11, '#f4d4b8');
+    p.beginPath(); p.ellipse(x, y - cw * 0.06, cw * 0.12, cw * 0.09, 0, Math.PI, 0); p.fillStyle = hc; p.fill();
+    p.beginPath(); p.arc(x, y + cw * 0.01, cw * 0.04, 0.2, Math.PI - 0.2); p.lineWidth = 2; p.strokeStyle = '#2a2020'; p.stroke();
+    if (cap) circ(p, x + cw * 0.1, y - cw * 0.1, cw * 0.035, hc);
+    circ(p, x - cw * 0.035, y - cw * 0.025, cw * 0.012, '#2a2020'); circ(p, x + cw * 0.035, y - cw * 0.025, cw * 0.012, '#2a2020');
+  }
+};
+
+// ---------- 共有アルバム「ひなとソラ」（メンバーはミホとユキの2人）。hiMembers＝メンバーの行を光らせる ----------
+export function sharedAlbum(p, w, h, { t = 9, cells = [], hi = -1, hiK = 1, hiMembers = 0, title = 'ひなとソラ' } = {}) {
+  vgrad(p, 0, 0, w, h, [[0, '#fffaf0'], [1, '#fff3da']]);
+  text(p, '‹', 36, 72, { size: 64, color: '#333', weight: 500 });
+  text(p, '共有アルバム', 40, 150, { size: 28, color: KL.sub, align: 'left', weight: 700 });
+  text(p, title, 40, 210, { size: 60, color: '#111', align: 'left', weight: 900 });
+  // メンバー
+  const my = 290;
+  if (hiMembers > 0) { p.save(); p.globalAlpha = clamp(hiMembers) * (0.55 + 0.3 * Math.sin(t * 6)); fillRR(p, 20, my - 50, w - 40, 100, 50, 'rgba(255,75,85,.2)'); p.lineWidth = 5; p.strokeStyle = KL.red; rr(p, 20, my - 50, w - 40, 100, 50); p.stroke(); p.restore(); }
+  avatar(p, 'miho', 80, my, 36); avatar(p, 'yuki', 150, my, 36);
+  text(p, 'メンバー 2人：佐伯ミホ・小野ユキ', 206, my, { size: 28, color: '#333', align: 'left', weight: 800 });
+  const cols = 3, gap = 6, cw = (w - gap * (cols + 1)) / cols, y0 = 370;
+  cells.forEach((draw, i) => {
+    const x = gap + (i % cols) * (cw + gap), y = y0 + Math.floor(i / cols) * (cw + gap); if (y > h) return;
+    p.save(); rr(p, x, y, cw, cw, 4); p.clip(); p.translate(x, y); draw(p, cw); p.restore();
+    if (i === hi && hiK > 0) { p.save(); p.globalAlpha = clamp(hiK) * (0.6 + 0.4 * Math.sin(t * 6)); p.lineWidth = 9; p.strokeStyle = KL.red; rr(p, x + 3, y + 3, cw - 6, cw - 6, 6); p.stroke(); p.restore(); }
+  });
+}
+
+// ---------- ユキのアパート（1階・102。ドアの前に引っ越しの段ボール）。open 0..1＝ドアが開く（中の明かり） ----------
+export function aptDoor(g, { t = 0, boxes = 1, open = 0, dusk = 0.4 } = {}) {
+  const D = dusk;
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, mix('#d8dade', '#2a2e3a', D)], [1, mix('#c0c4ca', '#161a22', D)]]);
+  fillRR(g, -300, 140, W + 600, 1400, 0, mix('#e6e2da', '#3a3c44', D));
+  for (let y = 180; y < 1540; y += 60) line(g, -300, y, W + 300, y, 2, mix('rgba(0,0,0,.05)', 'rgba(0,0,0,.18)', D));
+  fillRR(g, -300, 1540, W + 600, 500, 0, mix('#a8a49c', '#24262c', D));
+  ell(g, 540, 200, 80, 20, mix('#f4f1ea', '#ffe6b0', D)); if (D > 0.2) glow(g, 540, 220, 640, 'rgba(255,225,170,1)', 0.3 * D);
+  // ドア（102）
+  const dx = 330, dy = 380, dw = 420, dh = 1160;
+  fillRR(g, dx - 20, dy - 20, dw + 40, dh + 20, 6, mix('#8a8e96', '#30343c', D));
+  if (open > 0) { vgrad(g, dx, dy, dw, dh, [[0, '#ffe9c4'], [1, '#d8b88c']]); glow(g, dx + dw / 2, dy + dh / 2, 700, 'rgba(255,220,160,1)', 0.35 * open); }
+  g.save(); g.translate(dx + dw, 0); g.scale(1 - 0.72 * clamp(open), 1); g.translate(-(dx + dw), 0);
+  fillRR(g, dx, dy, dw, dh, 4, mix('#6e7c8c', '#2a3442', D)); fillRR(g, dx + 30, dy + 30, dw - 60, dh - 60, 4, mix('#7a8898', '#323c4a', D));
+  circ(g, dx + 60, dy + 600, 16, '#c9ccd2'); g.restore();
+  fillRR(g, dx + dw + 50, dy + 60, 210, 70, 6, mix('#f4f1ea', '#c8c4bc', D)); text(g, '102　小野', dx + dw + 155, dy + 96, { size: 30, color: '#333', weight: 800 });
+  // 段ボール（積んである）
+  if (boxes > 0) {
+    g.save(); g.globalAlpha *= clamp(boxes);
+    cardboard(g, 140, 1660, 0.62, { label: false }); cardboard(g, 160, 1520, 0.55, { label: false, tilt: -0.03 }); cardboard(g, 900, 1690, 0.6, { label: false }); cardboard(g, 930, 1550, 0.5, { label: false, tilt: 0.04 });
+    for (const [x, y, s] of [[140, 1660, 0.62], [160, 1520, 0.55], [900, 1690, 0.6], [930, 1550, 0.5]]) text(g, '割れもの', x, y - 80 * s, { size: 44 * s, color: 'rgba(150,40,40,.75)', weight: 900 });
+    g.restore();
+  }
 }
