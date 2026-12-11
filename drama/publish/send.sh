@@ -25,7 +25,8 @@ if [ -n "$PART" ]; then
   RANGE=(-ss "$A" -t "$LEN")
   AF=$(python3 -c "a,b,t=$A,$B,$TOT;f=[];(a>0) and f.append('afade=t=in:st=0:d=0.08');(b<t-0.01) and f.append('afade=t=out:st=%.3f:d=0.12'%max(0,b-a-0.12));print(','.join(f) or 'anull')")
   python3 -c "import sys;sys.exit(0 if $LEN>=$MINLEN else 1)" || { echo "${MINLEN}秒より短い（${LEN}秒）。CUT を見直す"; exit 1; }
-  ffmpeg -v error -y -i "$SRC" "${RANGE[@]}" -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -af "$AF" -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$MP4"
+  # -ss は -i の前（入力側で切る）。後ろに置くと音のフィルターが元の時刻のまま動き、中編の音が途中から全部消えていた（2026/12/11）
+  ffmpeg -v error -y "${RANGE[@]}" -i "$SRC" -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -af "$AF" -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$MP4"
   # 表紙：1話の表紙に 前編／後編 の札（2026/11/13〜 上の真ん中・題名の上。インスタのプロフィールの一覧は縦3:4で上下240pxずつ切れるので、それより内側に置く）
   python3 - "$COV" "$PCOV" "$PART" "$PARTS" <<'PY'
 import sys, glob
