@@ -58,10 +58,21 @@ function postTimesOn(dayStart) { // dayStart: その日の0時（日本時間）
 // カルーセル（もしもラボの人気回を画像でめくる形。2026/11/10〜）は、動画とは別の投稿時刻（CAROUSEL_TIMES）・別の枠
 const CAROUSEL_TIMES = (env.CAROUSEL_TIMES || '12:00,21:00').split(',').map(x => x.trim()).filter(Boolean).sort();
 const isCarousel = id => { try { return JSON.parse(fs.readFileSync(path.join(MEDIA, `${id}.json`), 'utf8')).type === 'carousel'; } catch { return false; } };
+// いつわ劇場：同じ話の前編・中編・後編（番号の十の位まで同じ）は、承認した順にかかわらず番号の順に出す（2026/12/11 中編が前編より先の枠に入ったため）
+function approveItem(id) {
+  const it = state.items[id]; it.status = 'approved'; it.publishAt = nextSlot(id);
+  if (PREFIX === '/itsuwa' && /^\d{4}$/.test(id)) {
+    const g = Math.floor(+id / 10);
+    const grp = Object.entries(state.items).filter(([k, i]) => /^\d{4}$/.test(k) && Math.floor(+k / 10) === g && i.status === 'approved' && i.publishAt).sort((a, b) => +a[0] - +b[0]);
+    const times = grp.map(([, i]) => i.publishAt).sort((a, b) => a - b);
+    grp.forEach(([, i], n) => { i.publishAt = times[n]; });
+  }
+  save(); return it.publishAt;
+}
 function nextSlot(id) {
   // 次に空いている投稿枠（POST_TIMES の各時刻 × 日付）。1枠1本。カルーセルは CAROUSEL_TIMES の枠
   const car = !!(id && isCarousel(id));
-  const taken = new Set(Object.entries(state.items).filter(([k, i]) => (i.status === 'approved' || i.status === 'publishing') && i.publishAt && isCarousel(k) === car).map(([, i]) => i.publishAt));
+  const taken = new Set(Object.entries(state.items).filter(([k, i]) => k !== id && (i.status === 'approved' || i.status === 'publishing') && i.publishAt && isCarousel(k) === car).map(([, i]) => i.publishAt));
   const now = Date.now();
   const last = Math.max(0, ...taken);
   const j = new Date(now + JST);
@@ -358,7 +369,7 @@ async function doAction(act, id) {
     delete it.tt; save(); ttQueue = ttQueue.then(() => tiktokDraft(id)).catch(e => log('ttdraft', id, e)); return `${meta(id).title || id} を TikTok の下書きに送る（順番待ち）`;
   }
   if (it.status === 'published') return `${id} はもう投稿済み`;
-  if (act === 'approve') { it.status = 'approved'; it.publishAt = nextSlot(id); save(); return `OK。${meta(id).title || id} は ${fmt(it.publishAt)} に投稿する`; }
+  if (act === 'approve') { approveItem(id); return `OK。${meta(id).title || id} は ${fmt(it.publishAt)} に投稿する`; }
   if (act === 'now') { it.status = 'approved'; it.publishAt = Date.now(); it.ttNow = true; save(); return `OK。${meta(id).title || id} を今から投稿する`; }
   if (act === 'reject') { it.status = 'rejected'; save(); return `${meta(id).title || id} は却下にした`; }
   if (act === 'retry') { it.status = 'approved'; it.publishAt = Date.now(); it.error = ''; save(); return `${meta(id).title || id} をもう一回投稿してみる`; }
@@ -381,7 +392,7 @@ async function onPostback(ev) {
   if (act === 'ytretry') { it.yt = {}; save(); await reply(ev.replyToken, text(`${id} をYouTubeにもう一回上げてみる`)); return youtube(id); }
   if (act === 'ttretry') { await reply(ev.replyToken, text(`${id} をTikTokの下書きにもう一回送ってみる`)); const tr = await tiktokDraft(id); return pushPosted(id, { tt: tr }); }
   if (it.status === 'published') return reply(ev.replyToken, text(`${id} はもう投稿済み：${it.permalink || ''}`));
-  if (act === 'approve') { it.status = 'approved'; it.publishAt = nextSlot(id); save(); return reply(ev.replyToken, text(`OK。${id} は ${fmt(it.publishAt)} に投稿する`)); }
+  if (act === 'approve') { approveItem(id); return reply(ev.replyToken, text(`OK。${id} は ${fmt(it.publishAt)} に投稿する`)); }
   if (act === 'now') { it.status = 'approved'; it.publishAt = Date.now(); it.ttNow = true; save(); return reply(ev.replyToken, text(`OK。${id} を今から投稿する${TT_UPLOAD && state.tt && state.tt.refresh ? '（TikTokは下書きに送る）' : ''}`)); }
   if (act === 'reject') { it.status = 'rejected'; save(); return reply(ev.replyToken, text(`${id} は却下にした。直したいところがあったら Claude に伝えて`)); }
   if (act === 'retry') { it.status = 'approved'; it.publishAt = Date.now(); it.error = ''; save(); return reply(ev.replyToken, text(`${id} をもう一回投稿してみる`)); }
