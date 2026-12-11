@@ -94,7 +94,7 @@ const SHOTS = [
   } },
 
   // ── 後編の頭：ユキさんに届いていた
-  { at: 'c0', finish: { vignette: 0.6 }, draw(g, lt, D0) { dphone(g, lt, D0, (p, w, h) => sharedAlbum(p, w, h, { t: lt + 9, cells: ALBUM, hi: 0, hiK: 1, hiMembers: 1 }), { y: 800, z0: 1.12, z1: 1.2 }); } },
+  { at: 'c0', finish: { vignette: 0.6 }, draw(g, lt, D0) { dphone(g, lt, D0, (p, w, h) => sharedAlbum(p, w, h, { t: lt + 9, cells: ALBUM, hi: 0, hiK: 1, hiMembers: 1 }), { y: 800, z0: 1.12, z1: 1.2 }); subBand(g, 0.6); } },
 
   // ── 3. 既読
   { at: 'apt', finish: { vignette: 0.6 }, draw(g, lt) { aptBack(g); } },
