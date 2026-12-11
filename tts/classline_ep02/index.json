@@ -6,9 +6,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a1": {
-  "dur": 4.69,
+  "dur": 4.272,
   "voice": "Sulafat",
-  "text": "あさの、ようちえんのもん。ママたちが、めをそらす。",
+  "text": "あさの、ようちえんの、もん。ママたちが、めをそらす。",
   "model": "gemini-3.8-flash-tts"
  },
  "a2": {
@@ -78,7 +78,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b2": {
-  "dur": 4.788,
+  "dur": 3.993,
   "voice": "Achird",
   "text": "そのじかんなら、ひなが、ミホのスマホで、あそんでたよ。",
   "model": "gemini-3.8-flash-tts"
@@ -132,7 +132,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b11": {
-  "dur": 4.499,
+  "dur": 3.816,
   "voice": "Sulafat",
   "text": "あのがめんは、ユキさんに、とどいていた。",
   "model": "gemini-3.8-flash-tts"
