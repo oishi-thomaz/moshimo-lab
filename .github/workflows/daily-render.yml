@@ -82,7 +82,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: engine/assets/real${{ steps.pick.outputs.id }}
-          key: real-${{ steps.pick.outputs.id }}-${{ hashFiles(format('engine/real/{0}/**', steps.pick.outputs.id), 'engine/real/lib/**') }}
+          key: real-${{ steps.pick.outputs.id }}-${{ hashFiles(format('engine/real/{0}/**', steps.pick.outputs.id) ) }}
       - name: Blender (bpy)
         if: steps.real.outputs.on == '1' && steps.realcache.outputs.cache-hit != 'true'
         uses: astral-sh/setup-uv@v6

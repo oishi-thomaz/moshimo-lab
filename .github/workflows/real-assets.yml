@@ -55,7 +55,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: engine/assets/real${{ matrix.id }}
-          key: real-${{ matrix.id }}-${{ hashFiles(format('engine/real/{0}/**', matrix.id), 'engine/real/lib/**') }}
+          key: real-${{ matrix.id }}-${{ hashFiles(format('engine/real/{0}/**', matrix.id) ) }}
       - uses: astral-sh/setup-uv@v6
         if: steps.realcache.outputs.cache-hit != 'true'
       - name: Build

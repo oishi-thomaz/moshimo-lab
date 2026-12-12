@@ -1,0 +1,61 @@
+# もしもラボ リアル版の作り方（2026/12/12〜 全部この作り）
+
+2026/12/12 ゆうとの決定：これからこれでいこう（見本 0692r：もしもカスハラ客に、出禁のハンコが押せたら？）。
+2026/12/14 の書き出しから、新しく動画にする回は全部この作り。もう作ってある今の作り（three.js だけ）の回は、作り直さずにそのまま出す。
+
+## 何が変わるか
+- 背景：Blender（Cycles）で作った写真みたいな1枚。場面ごとに1枚（1本で3〜6枚）。カメラの寄り・横移動は三次元の中でなく、写真をゆっくり寄せて見せる（shot()）。
+- 人物：いつものもしもラボの箱の人形（three.js の makePerson と同じ形）を Blender で作り直し、背景と同じ光と影で描いた透過PNG。ポーズごとに1枚撮って、コマ送り・弾み・伸び縮みで動かす。
+- 吹き出し・図解・地図・人の数のグラフ：今までどおり HTML（#gfx）。
+- 字幕・ナレーション・BGM・題名・最後のカード・META：今までと同じ（runStory・build.sh はそのまま）。
+- やめたこと（2026/12/12 までに試して、ゆうとが却下）：ピクサー風に作った人物、MakeHuman の体、Blender Studio のキャラ（Rain・Snow など）。顔や頭身を変えない。人物はいつもの箱の人形のまま。
+
+## ファイル
+| 場所 | 中身 |
+|---|---|
+| engine/real/lib/kit.py | Blender の土台（reset・mat・noisy・fabric・wood・glass・emit・imgmat・cube・cyl・sphere・plane・lathe・area・point・world・camera・render） |
+| engine/real/lib/props.py | よく使う小物（emit_img 光る画像・window_glass 店のガラス・products_shelf 商品棚・frame 細い枠） |
+| engine/real/lib/blocky.py | 人物（Person）。形はいつもの makePerson |
+| engine/real/lib/spr.py | 人物を撮る土台（stage・shoot・walk・go） |
+| engine/real/lib/spritemeta.py | 撮った人物を同じ枠で切り抜いて meta.json を書く |
+| engine/real/<番号>/real.json | {"scenes": [背景の名前...], "ref": "基準の立ち姿の人物", "copy": [エンジンにも渡す画像]} |
+| engine/real/<番号>/tex.py | 看板・マークなどの画像（Pillow。なくてもよい） |
+| engine/real/<番号>/scenes.py | 背景（scenes.py -- <名前> <samples> <scale>） |
+| engine/real/<番号>/sprites.py | 人物（sprites.py -- <samples> <scale> [名前...]） |
+| engine/real.js | 重ねて動かす共通部品（shot・swap・chr・plate・screenRect・makeGfx・bub・hearts・wrap・loadReal と動きの部品） |
+| engine/videos/<番号>.js | その回の場面（見本 engine/videos/0692r.js） |
+| tools/real-assets.sh | 素材を作る（--preview で荒く速く） |
+| engine/assets/real<番号>/ | できた素材。git には入れない（重いので）。Actions が作る |
+
+## 1本の作り方（make-moshimo のサブエージェント）
+0. 用意（1回だけ）：`python3.13 -m venv /home/claude/bvenv && /home/claude/bvenv/bin/pip install -q bpy==5.3.1 pillow numpy`（python3.13 がなければ `uv venv -p 3.13 /home/claude/bvenv` で作って `uv pip install -p /home/claude/bvenv/bin/python bpy==5.3.1 pillow numpy`）。
+1. 台本から場面を割る：0秒目（サムネ）・異変・各段・結果・最後の質問。背景は3〜6枚に収める（同じ背景を寄りと引き・暗くして図解の下地に使い回す）。人物はポーズ15〜30枚。
+2. `cp -r engine/real/0692r engine/real/<番号>`。real.json の scenes と ref を書き換える。
+3. 背景（scenes.py）：場所ごとに関数を1つ。使える部屋は 0692r の store（コンビニの中・F＝店員側から客側を見る／C＝客側からレジを見る）・storefront（店の外観）・home（和室・こたつ・夕方の窓）。新しい場所はこれを手本に作る。
+   - カメラの高さは 1.4〜1.6m、レンズ 28〜32mm（人物の撮り方とそろえる。人物は高さ1.2mから見下ろさずに撮っている）。人物が立つ床が画面の下 1/3 に入るように。
+   - 光は明るすぎない：天井の照明 emission 8、area は 160 と 60 くらい、外の光 1.6、world 0.3〜0.6。AgX。白飛び・真っ黒がないか確かめる。
+   - ガラスは window_glass（屈折のガラスは黒くなる）。店の中に見せる商品は emit_img の画像を壁より手前に貼る。
+   - 看板や店名は架空（もしもマート など）。実在の店・会社・ブランドのロゴや色の組み合わせを使わない。
+4. 人物（sprites.py）：Person(名前, skin, shirt, pants, hair, long, skirt, bald, tie, belly, apron, mustache, mouth, scale)。話の中身に合わせて、服・髪・年齢の見た目を毎回決める（例：会社員はシャツ＋ネクタイ・中年は belly と白髪・子どもは scale 0.7・店員は apron）。足りない見た目（メガネ・帽子・スーツの上着・制服など）は blocky.py に足してよい（前の回の素材は作り直されないので、今までの形は変えないこと）。
+   - 小物：add_crown（王冠）・add_mark（おでこのマーク画像）・add_sweat（汗）・show(名前, True/False)。
+   - pose(arms, legs, head, yaw, mouth)：three.js のラジアンのまま。arms[0] が画面の左側（キャラの右手）。腕の x がマイナスで前・上、arms[1] の z がプラスで外へ開く。yaw は体の向き（0 が正面、π×0.88 で後ろ姿）。歩きは walk(位相) で4枚。口パクは mouth True/False の2枚。
+   - 1本のファイルの中で stage() → Person を作る → pose → shoot('名前') をくり返す。名前は 役_ポーズ（oji_yell1 など）。ref には基準の立ち姿を1つ。
+5. 素材を荒く作る：`bash tools/real-assets.sh <番号> --preview`（2コアで7〜8分）。場面を1つ直すときは `--only storeC,oji_yell1`。
+6. エンジン（engine/videos/<番号>.js）：0692r.js をコピーして場面を書き換える。
+   - 背景：shot(名前, t, 長さ, 寄り0, 寄り1, x0, x1, y0, y1, 暗さ)。溶かすときは swap。
+   - 人物：chr(名前, {x, y（足もとの画面座標）, h（背の高さpx）, clip（カウンターの向こうなど、それより下を隠す線）, flip, lift, sx, sy, rot, op, dark})。奥の人ほど y を上・h を小さく。足もとが床に乗って見えるか必ず見る。
+   - 動き：breathe（息）・bob（歩きの弾み）・hop（ぴょん）・pop（ぽんと出る）・shake・frames（コマ送り）。止まった人形に見せない。どの場面も人物が何かしている。
+   - 吹き出しと図解：makeGfx({bubs, css, html, ids})・bub(キー, x, y, t, 出る秒, 消える秒)・hearts。数字は setTop、出典は setHud（story.js のまま）。
+   - 背景の中の板（出禁の扉の灰色など）は plate() と screenRect()。毎フレーム消すものは onFrame で。
+   - 場面は wrap(f) で包む。素材は loadReal(DIR, BG, SP, {キー: 'ファイル'}) で読んでから runStory。META は今までどおり（v2: true・hookLine・series・titleHtml・ask・caption・hashtags・endStats・sources）。
+7. 確かめる：静止画15枚（0・0.4・1・2・3秒を含む）を書き出して全部目で見る。いつもの確認（0秒目がサムネになる・0.6秒までに異変・文字のかぶり・はみ出し・暗すぎ）に加えて：人物の足が浮いていない／床にめり込んでいない、人物と背景の光の向きと明るさが合っている、人物の大きさが遠近と合っている、カウンターや机で切った線が自然。`bash tools/flicker.sh <番号>` も通す。
+8. commit・push：engine/real/<番号>/ と engine/videos/<番号>.js（素材は入れない）。push すると Actions の real-assets が本番の画質で素材を作って cache に入れる（1本15〜25分）。書き出し（daily-render）はその cache を使う。cache がなければ書き出しの中で作る。
+
+## 本番の画質
+背景 40 samples・1080×1920 の 1.1倍、人物 48 samples・1080×1620。確認用（--preview）は背景 8 samples・0.35倍、人物 8 samples・0.4倍（同じ js のまま大きさだけ違う）。
+
+## 気をつけること
+- 背景の写真と人物の光をそろえる（人物は上からの柔らかい光＋前から少し＋後ろの縁取り。夜・夕方の部屋は stage(warm=True)）。
+- 実在の人物・ブランドの見た目は使わない（RULES.md の 5）。看板の文字は架空の名前。
+- 1本で背景6枚・人物30枚くらいまで（Actions の時間）。
+- engine/real/<番号>/ を変えると、その回の素材は作り直しになる（Actions の cache の鍵がその回のファイルだけで決まる）。lib を変えても前の回は作り直されない。
