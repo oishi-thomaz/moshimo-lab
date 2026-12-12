@@ -1,116 +1,23 @@
 import * as THREE from 'three';
-import { clamp, lerp, ease, easeOut, easeBack, fade, renderer } from '../lib.js';
+import { clamp, lerp, easeOut, fade } from '../lib.js';
 import { runStory, endCard, setTop, setHud, el } from '../story.js';
+import { S, cam, view, shot, chr, screenRect, plate, bob, breathe, pop, frames, makeGfx, onFrame, $g, bub, hearts, wrap, loadReal, TEX } from '../real.js';
 
-// もしもカスハラ客に、出禁のハンコが押せたら？ リアル背景＋いつもの人物の試作（2026/12/12）
-// 背景は Blender（Cycles）で場面ごとに1枚。人物はいつもの もしもラボ の箱の人形を、形はそのままブレンダーで作り直して、
-// 背景と同じ光と影で描いた透過PNG。ここで重ねて動かす。字幕・数字・最後のカードは元の 0692 のまま。
-
-renderer.setSize(1080, 1920, false); // 写真なので 1080×1920 で描く（ふだんの 720×1280 だと甘くなる）
+// もしもカスハラ客に、出禁のハンコが押せたら？ リアル版の見本（2026/12/12 ゆうと：これからこれでいこう）
+// 背景は Blender（engine/real/0692r/scenes.py）、人物はいつもの箱の人形をブレンダーの光で描いた透過PNG（sprites.py）。
+// 素材は bash tools/real-assets.sh 0692r で engine/assets/real0692r/ にできる。共通の部品は engine/real.js、作り方は docs/REAL.md
 
 const GOLD = '#ffd27a', MINT = '#7ff0c8', RED = '#ff5a5a';
 const DIR = '../assets/real0692r/';
 const BG = ['storeF', 'storeC', 'shop_mart', 'shop_super', 'shop_kippu', 'home'];
 const SP = ['oji_yell1', 'oji_yell2', 'oji_yellm1', 'oji_yellm2', 'oji_frozen', 'oji_walk1', 'oji_walk2', 'oji_walk3', 'oji_walk4', 'oji_stop', 'oji_kekka', 'oji_crown0', 'oji_crown1', 'oji_crown2', 'oji_homeyell', 'oji_homestop', 'clerk_down', 'clerk_smile1', 'clerk_smile2', 'clerk_kekka', 'q0', 'q1', 'q2', 'tsuma', 'hanko'];
-const TEX = {};
-let SPM = null; // sprites/meta.json：切り抜いた画像の大きさと足もとの位置
 
-renderer.localClippingEnabled = true;
-const S = new THREE.Scene();
-S.background = new THREE.Color('#000');
-const cam = new THREE.OrthographicCamera(-540, 540, 960, -960, -10, 10);
-const geo = new THREE.PlaneGeometry(1080, 1920);
-const A = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ transparent: true }));
-const B = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ transparent: true }));
-B.position.z = 1; S.add(A); S.add(B);
-
-// ---------- 背景 ----------
-const view = { z: 1, x: 0, y: 0 }; // 今のカメラ（人物も同じだけ寄せる）
-function put(m, name, z, x = 0, y = 0, op = 1, dark = 1) {
-  m.material.map = TEX[name]; m.material.opacity = op; m.material.needsUpdate = true; m.visible = op > 0.001;
-  m.material.color.setScalar(dark);
-  m.scale.set(z, z, 1);
-  const mx = (z - 1) * 540, my = (z - 1) * 960;
-  m.position.x = -x * mx; m.position.y = -y * my;
-}
-function camAt(z, x, y) { view.z = z; view.x = x; view.y = y; }
-function shot(name, t, dur, z0, z1, x0 = 0, x1 = 0, y0 = 0, y1 = 0, dark = 1) {
-  const u = ease(clamp(t / dur));
-  const z = lerp(z0, z1, u), x = lerp(x0, x1, u), y = lerp(y0, y1, u);
-  put(A, name, z, x, y, 1, dark); B.visible = false; camAt(z, x, y);
-  return S;
-}
-function swap(na, nb, t, tc, d, dur, z0, z1, x0 = 0, x1 = 0, y0 = 0, y1 = 0, dark = 1) {
-  const u = ease(clamp(t / dur)); const z = lerp(z0, z1, u), x = lerp(x0, x1, u), y = lerp(y0, y1, u);
-  put(A, na, z, x, y, 1, dark); put(B, nb, z, x, y, clamp((t - tc) / d), dark); camAt(z, x, y);
-  return S;
-}
-
-// ---------- 人物 ----------
-// 画面の座標（左上が 0,0。1080×1920）で置く。h は人の背の高さ（px）、clip はそれより下を描かない線（机の向こうに立つとき）
-const POOL = [];
-let used = 0;
-function newSprite() {
-  const g = new THREE.Group();
-  const mat = new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, clippingPlanes: [new THREE.Plane(new THREE.Vector3(0, 1, 0), 9999)] });
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
-  g.add(m); S.add(g);
-  return { g, m, mat };
-}
-function chr(name, o) {
-  if (used >= POOL.length) POOL.push(newSprite());
-  const s = POOL[used++];
-  const meta = SPM.sprites[name];
-  // 人物ごとの背の補正（元の人物は背の低い子もいるので、大人の役は少し大きく）
-  const CS = {};
-  const cs = CS[name.split('_')[0]] || 1;
-  const k = (o.h || 600) * cs / SPM.standH; // 画面px / 画像px
-  const w = SPM.w * k, h = SPM.h * k;
-  s.mat.map = TEX[name]; s.mat.needsUpdate = true;
-  s.mat.opacity = o.op == null ? 1 : o.op;
-  s.mat.color.setScalar(o.dark == null ? 1 : o.dark);
-  if (o.tint) s.mat.color.set(o.tint);
-  s.m.scale.set(w * (o.flip ? -1 : 1), h, 1);
-  // 足もと（ax, ay）が group の原点になるように
-  const ax = (meta.ax != null ? meta.ax : SPM.ax), ay = (meta.ay != null ? meta.ay : SPM.ay);
-  s.m.position.set((SPM.w / 2 - ax) * k * (o.flip ? -1 : 1), (ay - SPM.h / 2) * k, 0);
-  // カメラの寄りに合わせる
-  const Z = view.z, mx = (Z - 1) * 540, my = (Z - 1) * 960;
-  const wx = (o.x - 540) * Z - view.x * mx, wy = (960 - o.y) * Z - view.y * my;
-  s.g.position.set(wx, wy + (o.lift || 0) * Z, 2 + used * 0.01 + (o.zo || 0));
-  s.g.scale.set(Z * (o.sx || 1), Z * (o.sy || 1), 1);
-  s.g.rotation.z = o.rot || 0;
-  const cy = o.clip != null ? (960 - o.clip) * Z - view.y * my : -99999;
-  s.mat.clippingPlanes[0].constant = -cy;
-  s.g.visible = s.mat.opacity > 0.001;
-  return s;
-}
-function beginFrame() { used = 0; }
-function endFrame() { for (let i = used; i < POOL.length; i++) POOL[i].g.visible = false; }
-
-// 動きの部品
-const bob = (t, f = 1.6, a = 6) => -Math.abs(Math.sin(t * Math.PI * f)) * a;     // 小さく弾む
-const breathe = (t, f = 0.9) => 1 + 0.012 * Math.sin(t * Math.PI * 2 * f);
-const pop = (t, t0 = 0, d = 0.35) => easeBack(clamp((t - t0) / d));              // ぽんと出る
-const talkOpen = (t, rate = 7.5) => (Math.sin(t * Math.PI * 2 * rate) + Math.sin(t * 17.3)) > 0.2; // 口パク
-function hop(t, t0, d = 0.45, hgt = 60) { // ぴょん（着地でつぶれる）
-  const u = (t - t0) / d;
-  if (u < 0 || u > 1.25) return { lift: 0, sx: 1, sy: 1 };
-  if (u > 1) { const q = (u - 1) / 0.25; const sq = Math.sin(q * Math.PI) * 0.1; return { lift: 0, sx: 1 + sq, sy: 1 - sq }; }
-  return { lift: Math.sin(u * Math.PI) * hgt, sx: 0.96, sy: 1.05 };
-}
-const shake = (t, a = 6, f = 38) => Math.sin(t * f) * a + Math.sin(t * f * 1.7) * a * 0.5;
-
-
-// ---------- 吹き出し・図解（HTML） ----------
-const css = document.createElement('style');
-css.textContent = `
-#gfx{position:absolute;inset:0;pointer-events:none;font-family:"Noto Sans CJK JP","Noto Sans JP",sans-serif}
-#gfx .bub{position:absolute;padding:16px 34px;border-radius:26px;font-size:46px;font-weight:900;white-space:nowrap;opacity:0;
-  box-shadow:0 12px 30px rgba(0,0,0,.3);transform-origin:50% 100%}
-#gfx .bub:after{content:"";position:absolute;left:50%;bottom:-18px;margin-left:-16px;border:16px solid transparent;border-top-color:inherit;border-bottom:0}
-#gfx .door{position:absolute;opacity:0;background:rgba(70,74,84,.78);border-radius:6px}
-#gfx .stamp{position:absolute;width:300px;height:300px;margin:-150px 0 0 -150px;opacity:0;background:url(../assets/real0692r/mark.png) center/contain no-repeat}
+// ---------- 吹き出し・図解 ----------
+makeGfx({
+  bubs: { dogeza: ['土下座し…', '#d01c28', '#fff'], fuman: ['客なら 何を言ってもいい？', '#2a1a00', '#ffd27a'], yawara: ['ありがとうございます♪', '#2a6a3a', '#fff'],
+    oi: ['おい！', '#d01c28', '#fff'], futo: ['…ふと止まる', '#fff', '#464c5c'], gaman: ['ずっと 我慢していた', '#fff', '#3c8c5a'], kami: ['お客様は 神様', '#2a1a00', '#fff'],
+    oukan: ['紙の 王冠', '#2a1a00', '#ffd27a'], ichibu: ['一部の店 だけ？', '#fff', '#464c5c'] },
+  css: `
 #gfx .map{position:absolute;left:90px;right:90px;top:330px;height:760px;border-radius:40px;background:#9ab88a;opacity:0;overflow:hidden;
   box-shadow:0 24px 60px rgba(0,0,0,.45)}
 #gfx .map .rd{position:absolute;background:#d8d4c8}
@@ -120,39 +27,13 @@ css.textContent = `
 #gfx .crowd .w{height:120px;position:relative}
 #gfx .crowd .w:before{content:"";position:absolute;left:50%;top:0;width:44px;height:44px;margin-left:-22px;border-radius:12px;background:#f1c9a5}
 #gfx .crowd .w:after{content:"";position:absolute;left:50%;top:50px;width:64px;height:66px;margin-left:-32px;border-radius:12px;background:var(--c)}
-#gfx .heart{position:absolute;font-size:46px;color:#ff8fb8;opacity:0;text-shadow:0 4px 10px rgba(0,0,0,.2)}
-`;
-document.head.appendChild(css);
-const gfx = document.createElement('div'); gfx.id = 'gfx';
-const BUBS = { dogeza: ['土下座し…', '#d01c28', '#fff'], fuman: ['客なら 何を言ってもいい？', '#2a1a00', '#ffd27a'], yawara: ['ありがとうございます♪', '#2a6a3a', '#fff'],
-  oi: ['おい！', '#d01c28', '#fff'], futo: ['…ふと止まる', '#fff', '#464c5c'], gaman: ['ずっと 我慢していた', '#fff', '#3c8c5a'], kami: ['お客様は 神様', '#2a1a00', '#fff'],
-  oukan: ['紙の 王冠', '#2a1a00', '#ffd27a'], ichibu: ['一部の店 だけ？', '#fff', '#464c5c'] };
-let html = '';
-for (const [k, [t, c, b]] of Object.entries(BUBS)) html += `<div class="bub" id="b_${k}" style="color:${c};background:${b};border-color:${b}">${t}</div>`;
-html += `<div class="door" id="door"></div><div class="stamp" id="stamp"></div>`;
-html += `<div class="map" id="map"><div class="rd" style="left:0;right:0;top:46%;height:8%"></div><div class="rd" style="top:0;bottom:0;left:46%;width:8%"></div><div class="pin" id="pin"></div></div>`;
-html += `<div class="crowd" id="crowd"></div>`;
-for (let i = 0; i < 14; i++) html += `<div class="heart" id="h${i}">♥</div>`;
-gfx.innerHTML = html;
-document.getElementById('stage').insertBefore(gfx, document.getElementById('sub'));
-const $g = id => document.getElementById(id);
+`,
+  html: `<div class="map" id="map"><div class="rd" style="left:0;right:0;top:46%;height:8%"></div><div class="rd" style="top:0;bottom:0;left:46%;width:8%"></div><div class="pin" id="pin"></div></div><div class="crowd" id="crowd"></div>`,
+  ids: ['map', 'crowd'],
+});
 const ICONC = ['#7a5ab0', '#dc7828', '#286eb4', '#3a9a5a', '#c84a6a', '#d8b23a', '#5a8ac8', '#9a6a4a'];
 const ICONS = ICONC.map((c, i) => { const d = document.createElement('div'); d.className = 'ic'; const a = i / 8 * Math.PI * 2 + 0.4; d.style.left = (50 + Math.cos(a) * 33) + '%'; d.style.top = (50 + Math.sin(a) * 33) + '%'; d.style.background = c; $g('map').appendChild(d); return d; });
 const CROWD = []; for (let i = 0; i < 30; i++) { const d = document.createElement('div'); d.className = 'w'; d.style.setProperty('--c', i < 3 ? '#e0262f' : '#7a7f8c'); $g('crowd').appendChild(d); CROWD.push(d); }
-function gfxOff() {
-  for (const k in BUBS) $g('b_' + k).style.opacity = 0;
-  for (const id of ['door', 'stamp', 'map', 'crowd']) $g(id).style.opacity = 0;
-  for (let i = 0; i < 14; i++) $g('h' + i).style.opacity = 0;
-}
-function bub(k, x, y, t, t0, t1 = 99) {
-  const e = $g('b_' + k), u = pop(t, t0, 0.3);
-  e.style.opacity = t >= t0 ? fade(t, t0, t1, 0.15) : 0; e.style.left = x + 'px'; e.style.top = y + 'px';
-  e.style.transform = `translate(-50%,-100%) scale(${0.5 + 0.5 * u})`;
-}
-function hearts(t, k, cx, cy) {
-  for (let i = 0; i < 14; i++) { const e = $g('h' + i); const ph = (t * 0.45 + i / 14) % 1; e.style.opacity = k * (ph < 0.8 ? 1 : (1 - ph) * 5) * 0.9;
-    e.style.left = (cx + Math.sin(i * 2.3 + t) * 140) + 'px'; e.style.top = (cy - ph * 300) + 'px'; e.style.transform = `scale(${0.6 + (i % 3) * 0.25})`; }
-}
 
 // ---------- 場面 ----------
 const TP = 0.4;
@@ -187,14 +68,8 @@ function sFuman(t) { // 8.6〜15.0
 const SHOPS = ['shop_mart', 'shop_super', 'shop_kippu'];
 const DOOR = [[280, 760, 540, 540], [280, 760, 540, 540], [400, 895, 290, 215]];
 // 出禁になった入口：灰色の板と出禁のマーク（人物より奥に描く）
-const DOORM = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: '#464a54', transparent: true, opacity: 0, depthTest: false }));
-const STAMPM = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthTest: false }));
-DOORM.position.z = 1.5; STAMPM.position.z = 1.6; S.add(DOORM); S.add(STAMPM);
-function screenRect(m, x, y, w, h) { // 画面の座標（左上原点）の四角を、今のカメラの寄りに合わせて置く
-  const Z = view.z, mx = (Z - 1) * 540, my = (Z - 1) * 960;
-  m.position.x = (x + w / 2 - 540) * Z - view.x * mx; m.position.y = (960 - (y + h / 2)) * Z - view.y * my;
-  m.scale.set(w * Z, h * Z, 1);
-}
+const DOORM = plate('#464a54', 1.5); const STAMPM = plate('#fff', 1.6);
+onFrame(() => { DOORM.material.opacity = 0; STAMPM.material.opacity = 0; });
 function sShop(i, d) { return t => {
   shot(SHOPS[i], t, d, 1.0, 1.05, 0, 0, 0, 0.05);
   const t0 = d * 0.45; const k = clamp(t / (d * 0.4));
@@ -255,7 +130,6 @@ function sOukan(t) { // 51.6〜58.8
   return S;
 }
 function sAsk(t) { shot('storeF', t, 2.8, 1.0, 1.02); ojiFront(t, true); return S; }
-function wrap(f) { return t => { beginFrame(); gfxOff(); DOORM.material.opacity = 0; STAMPM.material.opacity = 0; const r = f(t); endFrame(); return r; }; }
 
 const SUBS = [[3.4, 5.9, "土下座しろと言いかけた<br>おじさんが、"], [6, 8.5, "口を開けたまま固まる。"], [8.6, 11.1, "店員たちの不満から。"], [11.2, 14.9, "客だからって、何を<br>言ってもいいわけじゃない。"], [15, 18, "1日目。おじさん、<br>コンビニを出禁。"], [18.1, 20.6, "2日目。スーパーも出禁。"], [20.7, 23.2, "3日目。駅の窓口も出禁。"], [23.3, 26.8, "行ける店が、町から<br>1軒ずつ消えていく。"], [26.9, 30, "でもこれは、一部の店<br>だけの話じゃない。"], [30.1, 35.7, "働く人の10.8%が、客からの<br>ハラスメントを受けていた。"], [35.8, 40.8, "一方、レジの列は静かになって、<br>店員の声がやわらかくなる。"], [40.9, 45.2, "おじさんは家に帰って、妻に<br>怒鳴ろうとして、ふと止まる。"], [45.3, 48.2, "結果：客が偉かったんじゃない。"], [48.3, 51.5, "店員が、ずっと<br>我慢していただけだった。"], [51.6, 56, "お客様は神様 は、怒鳴る人が<br>自分でかぶっていた、"], [56.1, 58.7, "紙の王冠<br>だったのかもしれない。"], [58.8, 61.6, "店で怒鳴る客、<br>見たことある？"]];
 const shots = [
@@ -264,16 +138,10 @@ const shots = [
   { a: 23.3, b: 26.9, f: sMap }, { a: 26.9, b: 30.1, f: sIchibu }, { a: 30.1, b: 35.8, f: sStat }, { a: 35.8, b: 40.9, f: sYawara },
   { a: 40.9, b: 45.3, f: sTsuma }, { a: 45.3, b: 51.6, f: sKekka }, { a: 51.6, b: 58.8, f: sOukan }, { a: 58.8, b: 61.6, f: sAsk },
 ].map(s => ({ ...s, f: wrap(s.f) }));
-shots.push({ a: 61.6, b: 65.0, f: t => { beginFrame(); gfxOff(); endFrame(); return endCard(t); } });
+shots.push({ a: 61.6, b: 65.0, f: wrap(t => endCard(t)) });
 
-const loader = new THREE.TextureLoader();
-const load = (key, file) => new Promise((res, rej) => loader.load(new URL(DIR + file, import.meta.url).href, tx => {
-  tx.colorSpace = THREE.SRGBColorSpace; tx.minFilter = THREE.LinearMipmapLinearFilter; tx.anisotropy = 8; TEX[key] = tx; res();
-}, undefined, rej));
-fetch(new URL(DIR + 'sprites/meta.json', import.meta.url).href).then(r => r.json()).then(m => { SPM = m; return Promise.all([
-  ...BG.map(n => load(n, n + '.jpg')),
-  ...SP.map(n => load(n, 'sprites/' + n + '.png')), load('mark', 'mark.png').then(() => { STAMPM.material.map = TEX.mark; STAMPM.material.needsUpdate = true; }),
-]); }).then(() => {
+loadReal(DIR, BG, SP, { mark: 'mark.png' }).then(() => {
+  STAMPM.material.map = TEX.mark; STAMPM.material.needsUpdate = true;
 runStory({
   shots, subs: SUBS, duration: 65.0, camera: cam,
   meta: {
