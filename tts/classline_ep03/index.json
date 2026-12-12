@@ -210,13 +210,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "d3": {
-  "dur": 3.268,
+  "dur": 4.629,
   "voice": "Sulafat",
-  "text": "わらいのスタンプ。おしたのは、ほんもののわたし。",
+  "text": "わらいのスタンプ。……おしたのは、ほんもののわたし。",
   "model": "gemini-3.8-flash-tts"
  },
  "d4": {
-  "dur": 2.845,
+  "dur": 2.517,
   "voice": "Sulafat",
   "text": "きどくが、ひとつずつ、ふえていく。",
   "model": "gemini-3.8-flash-tts"
