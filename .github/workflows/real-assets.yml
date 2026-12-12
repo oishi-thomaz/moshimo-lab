@@ -1,0 +1,71 @@
+name: real-assets
+
+# リアル版（2026/12/12〜）の素材を、台本の回が push された時点で先に Blender で作って cache に入れておく。
+# 書き出し（daily-render）は同じ cache の鍵を見るので、ここで作れていれば Blender を待たずに済む。
+# 手で動かすときは workflow_dispatch（ids に番号をカンマ区切り）。できた素材は artifact でも落とせる（確認用）
+on:
+  push:
+    branches: [main]
+    paths: ['engine/real/**']
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: '番号（カンマ区切り。空なら直近の push で変わった回）'
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: real-assets-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.ls.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: ls
+        run: |
+          IDS="${{ github.event.inputs.ids }}"
+          if [ -z "$IDS" ]; then
+            IDS=$(git diff --name-only HEAD~1 HEAD -- engine/real | awk -F/ '$3!="lib"{print $3}' | sort -u | paste -sd, -)
+          fi
+          echo "ids=$(node -e "console.log(JSON.stringify(process.argv[1].split(',').filter(Boolean)))" "$IDS")" >> "$GITHUB_OUTPUT"
+  build:
+    needs: list
+    if: needs.list.outputs.ids != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        id: ${{ fromJSON(needs.list.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null
+      - name: Real assets cache
+        id: realcache
+        uses: actions/cache@v4
+        with:
+          path: engine/assets/real${{ matrix.id }}
+          key: real-${{ matrix.id }}-${{ hashFiles(format('engine/real/{0}/**', matrix.id), 'engine/real/lib/**') }}
+      - uses: astral-sh/setup-uv@v6
+        if: steps.realcache.outputs.cache-hit != 'true'
+      - name: Build
+        if: steps.realcache.outputs.cache-hit != 'true'
+        run: |
+          [ -d "engine/real/${{ matrix.id }}" ] || { echo "engine/real/${{ matrix.id }} がない"; exit 0; }
+          uv venv -q -p 3.13 .venv-bpy && uv pip install -q -p .venv-bpy/bin/python bpy==5.3.1 pillow numpy
+          BPY=.venv-bpy/bin/python bash tools/real-assets.sh "${{ matrix.id }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real${{ matrix.id }}
+          path: engine/assets/real${{ matrix.id }}
+          retention-days: 3

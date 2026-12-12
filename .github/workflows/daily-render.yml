@@ -69,6 +69,31 @@ jobs:
           key: narr-${{ github.run_id }}
           restore-keys: narr-
 
+      # 2026/12/12〜 リアル版（Blender の背景＋いつもの人物）。engine/real/<番号>/ がある回だけ、素材を Blender で作る（git には入れていない）
+      - name: Real assets check
+        id: real
+        if: steps.pick.outputs.id != ''
+        run: |
+          ID="${{ steps.pick.outputs.id }}"
+          if [ -d "engine/real/$ID" ]; then echo "on=1" >> "$GITHUB_OUTPUT"; else echo "on=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Real assets cache
+        if: steps.real.outputs.on == '1'
+        id: realcache
+        uses: actions/cache@v4
+        with:
+          path: engine/assets/real${{ steps.pick.outputs.id }}
+          key: real-${{ steps.pick.outputs.id }}-${{ hashFiles(format('engine/real/{0}/**', steps.pick.outputs.id), 'engine/real/lib/**') }}
+      - name: Blender (bpy)
+        if: steps.real.outputs.on == '1' && steps.realcache.outputs.cache-hit != 'true'
+        uses: astral-sh/setup-uv@v6
+      - name: Real assets (Blender)
+        if: steps.real.outputs.on == '1' && steps.realcache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null
+          uv venv -q -p 3.13 .venv-bpy && uv pip install -q -p .venv-bpy/bin/python bpy==5.3.1 pillow numpy
+          ID="${{ steps.pick.outputs.id }}"
+          if ! BPY=.venv-bpy/bin/python bash tools/real-assets.sh "$ID" 2>&1 | tee /tmp/real.log; then echo "失敗：リアル版の素材（Blender）が作れなかった $(tail -3 /tmp/real.log | tr '\n' ' ')" | tee /tmp/build.log; exit 1; fi
+
       - name: Flicker check
         if: steps.pick.outputs.id != ''
         env:

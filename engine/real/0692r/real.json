@@ -1,0 +1,5 @@
+{
+  "scenes": ["storeF", "storeC", "shop_mart", "shop_super", "shop_kippu", "home"],
+  "ref": "oji_kekka",
+  "copy": ["mark.png"]
+}
