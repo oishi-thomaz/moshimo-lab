@@ -72,7 +72,7 @@ export function sunflower(p, w, h, { a = 1 } = {}) {
 }
 
 // ---------- 遠足の写真：公園のベンチで、ひとりでお弁当を食べる男の子（ソラ）。withHina＝隣にひな（第3話） ----------
-export function soraPhoto(p, w, h, { withHina = 0 } = {}) {
+export function soraPhoto(p, w, h, { withHina = 0, egg = 0, date = '2026.11.20' } = {}) {
   vgrad(p, 0, 0, w, h, [[0, '#bfe0f4'], [0.55, '#e8f2e0'], [1, '#9cc47a']]);
   // 奥の木と、遠くの子どもたちの群れ（右上）
   for (const [x, y, r] of [[w * 0.1, h * 0.36, 90], [w * 0.3, h * 0.3, 110], [w * 0.9, h * 0.34, 100]]) circ(p, x, y, r, '#7fb064');
@@ -86,6 +86,7 @@ export function soraPhoto(p, w, h, { withHina = 0 } = {}) {
   p.beginPath(); p.ellipse(sx, sy - 44, 32, 24, 0, Math.PI, 0); p.fillStyle = '#2a1c16'; p.fill();
   line(p, sx - 8, sy - 30, sx - 2, sy - 30, 3, '#2a2020'); line(p, sx + 6, sy - 30, sx + 12, sy - 30, 3, '#2a2020');
   fillRR(p, sx - 26, sy + 48, 52, 30, 6, '#5a8ad0'); fillRR(p, sx - 22, sy + 44, 44, 10, 4, '#fff'); // お弁当
+  if (egg > 0) { p.save(); p.globalAlpha = egg; fillRR(p, sx - 14, sy + 40, 28, 16, 5, '#ffd84a'); line(p, sx - 8, sy + 44, sx - 8, sy + 54, 2, '#e8b020'); line(p, sx + 2, sy + 44, sx + 2, sy + 54, 2, '#e8b020'); p.restore(); } // ひなの卵焼き（第3話）
   if (withHina > 0) {
     p.save(); p.globalAlpha = withHina; const hx = w * 0.48;
     fillRR(p, hx - 32, sy - 8, 64, 68, 20, KL.sun); circ(p, hx, sy - 32, 28, '#f4d4b8');
@@ -94,7 +95,7 @@ export function soraPhoto(p, w, h, { withHina = 0 } = {}) {
     fillRR(p, hx - 24, sy + 48, 48, 28, 6, '#f08aa0'); p.restore();
   }
   // 写真の白いふち（スマホの写真なのでなし）・日付
-  text(p, '2026.11.20', w - 20, h - 26, { size: 24, color: 'rgba(255,255,255,.9)', align: 'right', weight: 700 });
+  text(p, date, w - 20, h - 26, { size: 24, color: 'rgba(255,255,255,.9)', align: 'right', weight: 700 });
 }
 
 // ---------- 笑 のスタンプ（四角いシール） ----------
@@ -310,4 +311,25 @@ export function aptDoor(g, { t = 0, boxes = 1, open = 0, dusk = 0.4 } = {}) {
     for (const [x, y, s] of [[140, 1660, 0.62], [160, 1520, 0.55], [900, 1690, 0.6], [930, 1550, 0.5]]) text(g, '割れもの', x, y - 80 * s, { size: 44 * s, color: 'rgba(150,40,40,.75)', weight: 900 });
     g.restore();
   }
+}
+
+// ---------- 第3話：予約したメッセージの一覧（ユキのスマホ・もう1人のミホのアカウント）。hi 0..1＝1通を光らせる、cancel 0..1＝取り消し線 ----------
+export function schedList(p, w, h, { t = 9, hi = 0, rows = null } = {}) {
+  vgrad(p, 0, 0, w, h, [[0, '#f6f7f9'], [1, '#eceef2']]);
+  fillRR(p, 0, 0, w, 140, 0, '#fff'); line(p, 0, 140, w, 140, 2, '#e3e5ea');
+  text(p, '‹', 36, 72, { size: 64, color: '#333', weight: 500 }); text(p, '予約したメッセージ', w / 2, 72, { size: 36, color: KL.text, weight: 900 });
+  // 送る人（アカウント）
+  avatar(p, 'miho', 80, 210, 38); text(p, '佐伯ミホ', 136, 196, { size: 32, color: KL.text, align: 'left', weight: 900 }); text(p, '送り先：ひまわり組 保護者', 136, 234, { size: 24, color: KL.sub, align: 'left', weight: 700 });
+  const R = rows || [{ date: '12月19日（土）', time: '9:00', body: '本物の私が、\nここに書きます。' }];
+  R.forEach((r, i) => {
+    const y = 300 + i * 330, a = clamp((t - i * 0.1) / 0.25); if (a <= 0) return;
+    p.save(); p.globalAlpha = a;
+    if (hi > 0 && i === 0) { p.save(); p.globalAlpha *= clamp(hi) * (0.5 + 0.3 * Math.sin(t * 6)); fillRR(p, 18, y - 12, w - 36, 304, 30, 'rgba(255,75,85,.3)'); p.restore(); }
+    fillRR(p, 30, y, w - 60, 280, 24, '#fff');
+    fillRR(p, 60, y + 30, 300, 56, 28, KL.sun); text(p, '予約 ' + r.date, 210, y + 59, { size: 26, color: '#14120a', weight: 900 });
+    text(p, r.time, w - 70, y + 60, { size: 54, color: KL.text, align: 'right', weight: 900 });
+    String(r.body).split('\n').forEach((s2, k) => text(p, s2, 64, y + 140 + k * 50, { size: 38, color: KL.text, align: 'left', weight: 800 }));
+    text(p, '送信待ち', w - 70, y + 248, { size: 24, color: KL.sub, align: 'right', weight: 700 });
+    p.restore();
+  });
 }
