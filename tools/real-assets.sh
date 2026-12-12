@@ -17,6 +17,7 @@ BPY="${BPY:-}"
 for c in "$BPY" /home/claude/bvenv/bin/python "$ROOT/.venv-bpy/bin/python"; do
   if [ -n "$c" ] && [ -x "$c" ] && "$c" -c 'import bpy' 2>/dev/null; then BPY="$c"; break; fi
 done
+[ -n "$BPY" ] && [ -x "$BPY" ] && BPY=$(cd "$(dirname "$BPY")" && pwd)/$(basename "$BPY")
 "$BPY" -c 'import bpy' 2>/dev/null || { echo "bpy が見つからない（python3.13 -m venv /home/claude/bvenv && /home/claude/bvenv/bin/pip install bpy==5.3.1 pillow numpy）"; exit 2; }
 if [ $MODE = preview ]; then BGS=8; BGSC=0.35; SPS=8; SPSC=0.4; else BGS=40; BGSC=1.1; SPS=48; SPSC=1.0; fi
 WORK="$ROOT/out/real/$ID"; DST="$ROOT/engine/assets/real$ID"
