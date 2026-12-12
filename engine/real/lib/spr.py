@@ -50,6 +50,7 @@ def stage(warm=False):
         pass
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
     sc.cycles.samples = SAMPLES
+    sc.render.use_persistent_data = True  # 同じ舞台でポーズだけ変えて何枚も撮るので、毎回の準備を省く
     sc.render.resolution_x = 1080; sc.render.resolution_y = 1620; sc.render.resolution_percentage = int(100 * SCALE)
     return sc
 
