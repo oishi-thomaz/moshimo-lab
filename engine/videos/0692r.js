@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { clamp, lerp, easeOut, fade } from '../lib.js';
+import { clamp, lerp, ease, easeOut, easeBack, fade } from '../lib.js';
 import { runStory, endCard, setTop, setHud, el } from '../story.js';
 import { S, cam, view, shot, chr, screenRect, plate, bob, breathe, pop, frames, makeGfx, onFrame, $g, bub, hearts, wrap, loadReal, TEX } from '../real.js';
 
