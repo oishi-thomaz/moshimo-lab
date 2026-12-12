@@ -1,0 +1,230 @@
+{
+ "k1": {
+  "dur": 3.578,
+  "voice": "Sulafat",
+  "text": "クラスラインに、わたしの、にせものがいる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 4.976,
+  "voice": "Sulafat",
+  "text": "じゅういちがつはつかの、えんそく。レイカさんがはった、いちまいのしゃしん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 3.397,
+  "voice": "Sulafat",
+  "text": "ベンチで、ソラくんが、ひとりで、おべんとうをたべている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 5.793,
+  "voice": "Sulafat",
+  "text": "みんなが、わらった。わたしは、なにも、いわなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 4.082,
+  "voice": "Sulafat",
+  "text": "ユキさん、わたし…ごめんなさい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 3.625,
+  "voice": "Despina",
+  "text": "あやまらないで。あのしゃしんには、つづきがあるの。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 5.16,
+  "voice": "Sulafat",
+  "text": "せんせいが、ユキさんにおくった、おなじベンチの、さんぷんごのしゃしん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 5.211,
+  "voice": "Sulafat",
+  "text": "ソラくんのとなりに、きいろいぼうしの、おんなのこ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 3.589,
+  "voice": "Puck",
+  "text": "ひなちゃんがね、たまごやき、くれたの。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 3.84,
+  "voice": "Sulafat",
+  "text": "ソラくんの、おべんとうばこに、ひなの、たまごやき。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a11": {
+  "dur": 4.246,
+  "voice": "Sulafat",
+  "text": "ソラくんのとなりにいたのは、わたしのむすめだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 4.014,
+  "voice": "Sulafat",
+  "text": "えんそくのひ、ソラくんのとなりには、ひながいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 4.447,
+  "voice": "Despina",
+  "text": "ひなちゃん、まいにち、アルバムに、ふたりのしゃしんを、いれてくれた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 3.958,
+  "voice": "Despina",
+  "text": "じゅうにがつようかのよる、あのがめんが、とどいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 4.642,
+  "voice": "Despina",
+  "text": "ソラが、わらわれてるのを、あそこで、はじめてみた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 4.264,
+  "voice": "Sulafat",
+  "text": "ユキさんのてのなかのスマホ。ひらいていたのは、クラスライン。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 6.748,
+  "voice": "Sulafat",
+  "text": "わたし、ずっと、だまっていました。そのふきだしが、みぎがわにある。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 3.719,
+  "voice": "Sulafat",
+  "text": "みぎにでるのは、じぶんでおくった、メッセージ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 5.168,
+  "voice": "Sulafat",
+  "text": "アカウントのなまえは、さえきミホ。アイコンは、うんどうかいの、ひなとわたし。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 3.281,
+  "voice": "Sulafat",
+  "text": "ユキさん…あなただったの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 3.784,
+  "voice": "Despina",
+  "text": "しょうたいのキューアールは、しがつのプリントに、のってた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b10": {
+  "dur": 4.932,
+  "voice": "Sulafat",
+  "text": "よなかのクラスラインの、もうひとりのわたしは、ユキさんだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 2.988,
+  "voice": "Sulafat",
+  "text": "もうひとりのわたしは、ソラくんのママ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 2.808,
+  "voice": "Sulafat",
+  "text": "しかえし、なの…？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 3.872,
+  "voice": "Despina",
+  "text": "ちがう。わたしのなまえでかいても、だれも、よまない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 4.75,
+  "voice": "Despina",
+  "text": "あれは、ミホさんが、かくはずだった、ことば。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 2.509,
+  "voice": "Sulafat",
+  "text": "ユキさんが、スマホを、わたしにむけた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 2.797,
+  "voice": "Sulafat",
+  "text": "もうひとりのわたしが、よやくした、メッセージ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 3.862,
+  "voice": "Sulafat",
+  "text": "じゅうにがつ、じゅうくにち、あさの、くじ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 2.941,
+  "voice": "Sulafat",
+  "text": "ほんもののわたしが、ここに、かきます。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 3.035,
+  "voice": "Despina",
+  "text": "じゅうくにちのあさ、わたしは、このまちをでる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 1.965,
+  "voice": "Despina",
+  "text": "それまでに、ミホさんが、きめて。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c10": {
+  "dur": 3.77,
+  "voice": "Sulafat",
+  "text": "ほんもののわたしが、かくか。かかないか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 3.096,
+  "voice": "Sulafat",
+  "text": "そのよる、クラスラインに、レイカさん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 4.303,
+  "voice": "Aoede",
+  "text": "みなさん。ほんもののミホさんが、おしたのは、これです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 3.268,
+  "voice": "Sulafat",
+  "text": "わらいのスタンプ。おしたのは、ほんもののわたし。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 2.845,
+  "voice": "Sulafat",
+  "text": "きどくが、ひとつずつ、ふえていく。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.547,
+  "voice": "Schedar",
+  "text": "じかい。スタンプ。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
