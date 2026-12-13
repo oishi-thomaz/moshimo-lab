@@ -36,9 +36,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a6": {
-  "dur": 4.064,
+  "dur": 3.607,
   "voice": "Sulafat",
-  "text": "スタンプを、ながおしすると、おくったひと、じかん。",
+  "text": "スタンプを、ながおしすると、おくった、ひにちと、じかん。",
   "model": "gemini-3.8-flash-tts"
  },
  "a7": {
@@ -54,7 +54,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a9": {
-  "dur": 3.927,
+  "dur": 4.445,
   "voice": "Sulafat",
   "text": "みんなにあわせて、わたしのゆびが、おした。",
   "model": "gemini-3.8-flash-tts"
@@ -84,7 +84,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b4": {
-  "dur": 3.769,
+  "dur": 3.775,
   "voice": "Sulafat",
   "text": "あさの、ようちえんのもんで、レイカさんを、まった。",
   "model": "gemini-3.8-flash-tts"
@@ -114,9 +114,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b9": {
-  "dur": 3.838,
+  "dur": 3.703,
   "voice": "Sulafat",
-  "text": "グループのなまえは、ばらぐみ、きりしまさんぬき。",
+  "text": "グループのなまえは、ももぐみ、きりしまさんぬき。",
   "model": "gemini-3.8-flash-tts"
  },
  "b10": {
