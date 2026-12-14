@@ -185,7 +185,7 @@ const SHOTS = [
     else wphone(g, lt, D0, chat(lt - cut, [...BEFORE, mine(0)], { scroll: 330 }), { y: 800, z0: 1.1, z1: 1.14 });
     tag(g, '8:59　送信', 540, 110, { size: 44, bg: KL.green, color: '#fff', alpha: inv(cut, cut + 0.3, lt) }); } },
   { at: 'a8', finish: { vignette: 0.6 }, draw(g, lt, D0) { wphone(g, lt, D0, readChat(2), { y: lerp(800, 900, E(lt / D0)), z0: 1.1, z1: 1.2 }); subBand(g, 0.5); tag(g, '9:00', 540, 110, { size: 56, bg: '#0b0d12', color: '#fff', alpha: inv(0.1, 0.4, lt) }); mood(g, { desat: 0.15 }); } },
-  { at: 'a9', finish: { vignette: 0.65 }, draw(g, lt, D0) { wphone(g, lt, D0, dmChat(lt, [{ t: 0.2, who: 'miho', name: '佐伯ミホ', text: 'あの予約は、\nゆうべ取り消しました', time: '9:00' }]), { y: lerp(760, 700, E(lt / D0)), z0: 1.1, z1: 1.25 }); subBand(g, 0.55); tag(g, 'もう1人の私', 540, 130, { size: 40, bg: KL.red, color: '#fff', alpha: inv(0.1, 0.4, lt) }); } },
+  { at: 'a9', finish: { vignette: 0.65 }, draw(g, lt, D0) { wphone(g, lt, D0, dmChat(lt, [{ t: 0.2, who: 'miho', name: '佐伯ミホ', text: 'あの予約は、\n昨日の夜、取り消しました', time: '9:00' }]), { y: lerp(760, 700, E(lt / D0)), z0: 1.1, z1: 1.25 }); subBand(g, 0.55); tag(g, 'もう1人の私', 540, 130, { size: 40, bg: KL.red, color: '#fff', alpha: inv(0.1, 0.4, lt) }); } },
   { at: 'a10', finish: { vignette: 0.7 }, draw(g, lt, D0, S) {
     const cut = D0 * 0.4;
     if (lt < cut) wphone(g, lt, D0, schedShot(inv(0, cut * 0.7, lt)), { y: 760, z0: 1.15, z1: 1.2 });
@@ -205,12 +205,12 @@ const SHOTS = [
   { at: 'b3', finish: { vignette: 0.6 }, draw(g, lt, D0, S) { mihoS(g, lt, D0, S, [], { ...kitchenO, eyes: 'narrow', brow: 0.4, mouth: 'frown', look: -0.2, lookY: 0.3, phoneLight: true, z0: 1.05, z1: 1.15 }); mood(g, { dark: 0.15 * E(lt / D0) }); } },
   { at: 'b4', finish: { vignette: 0.45 }, draw(g, lt, D0, S) { hinaS(g, lt, D0, S, ['b4'], { ...kitchenO, mouth: 'smile', look: 0.3 }); } },
   { at: 'b5', finish: { vignette: 0.55 }, draw(g, lt, D0) { wphone(g, lt, D0, (p, w, h) => memberList(p, w, h, { t: lt + 9, hi: [1], k: inv(0.2, 0.5, lt) }), { y: lerp(760, 700, E(lt / D0)), z0: 1.05, z1: 1.15 }); subBand(g, 0.5); } },
-  { at: 'b6', finish: { vignette: 0.6 }, draw(g, lt, D0) { wphone(g, lt, D0, (p, w, h) => { const pos = readChat(13)(p, w, h); const q = pos[3]; typingDots(p, w, h, { t: lt, on: Math.sin(lt * 2.4) > -0.2 ? 1 : 0, y: q ? q.y + q.h + 60 : h * 0.6 }); }, { y: lerp(820, 900, E(lt / D0)), z0: 1.1, z1: 1.25 }); subBand(g, 0.5); } },
+  { at: 'b6', finish: { vignette: 0.6 }, draw(g, lt, D0) { wphone(g, lt, D0, (p, w, h) => { const pos = readChat(13)(p, w, h); const q = pos[3]; typingDots(p, w, h, { t: lt, on: Math.sin(lt * 2.4) > -0.2 ? 1 : 0, y: q ? q.y + q.h + 60 : h * 0.6 }); }, { y: lerp(1000, 1040, E(lt / D0)), z0: 1.15, z1: 1.25 }); subBand(g, 0.5); } },
   { at: 'b7', finish: { vignette: 0.6 }, draw(g, lt, D0) { firstReply(g, lt, D0, { show: inv(D0 * 0.4, D0 * 0.6, lt) }); tag(g, '9:11　最初の返事', 540, 200, { size: 44, bg: '#0b0d12', color: '#fff', alpha: inv(0.1, 0.4, lt) }); } },
   { at: 'b8', finish: { vignette: 0.6 }, draw(g, lt, D0) { g.save(); cam(g, { x: 540, y: 760, z: slow(lt, D0, 1.0, 1.1) }); firstReply(g, 9, D0); g.restore(); subBand(g, 0.5); } },
   { at: 'b9', finish: { vignette: 0.7 }, draw(g, lt, D0) {
     wphone(g, lt, D0, (p, w, h) => { const pos = groupChat(p, w, h, { t: 9, count: 15, scroll: 560, msgs: [...BEFORE, mine(-9, 13), { t: -9, ...REIKA_ME }] }); const q = pos[4]; if (q) { ring(p, 58, q.y - 2, 50, 50, inv(D0 * 0.2, D0 * 0.5, lt)); ring(p, 190, q.y - 22, 100, 30, inv(D0 * 0.3, D0 * 0.6, lt)); } }, { x: lerp(540, 420, E(lt / D0)), y: lerp(820, 760, E(lt / D0)), z0: 1.1, z1: 1.4 });
-    subBand(g, 0.6); tag(g, '桐島レイカ', 540, 200, { size: 52, bg: KL.red, color: '#fff', alpha: inv(D0 * 0.5, D0 * 0.7, lt) }); } },
+    subBand(g, 0.6); tag(g, '桐島レイカ', 540, 1090, { size: 52, bg: KL.red, color: '#fff', alpha: inv(D0 * 0.5, D0 * 0.7, lt) }); } },
 
   // ── 後編の頭：いきなり本題。レイカさんのあとに、私もが続く
   { at: 'c0', finish: { vignette: 0.55 }, draw(g, lt, D0) { wphone(g, lt, D0, chat(lt, [...BEFORE, mine(-9, 13), { t: -9, ...REIKA_ME }, ...METOO.map((m, i) => ({ ...m, t: 0.2 + i * D0 * 0.2 }))], { scroll: lerp(560, 1100, E(lt / D0)) }), { y: 800, z0: 1.05, z1: 1.12 }); subBand(g, 0.5); tag(g, '私も', 540, 200, { size: 52, bg: KL.sun, color: '#14120a', alpha: inv(0.2, 0.5, lt) }); } },
@@ -220,7 +220,7 @@ const SHOTS = [
   { at: 'c4', finish: { vignette: 0.6 }, draw(g, lt, D0) {
     const sw = inv(D0 * 0.35, D0 * 0.55, lt);
     const rows = MEMBERS.filter(r => r[0] !== '桐島レイカ').map((r, i) => i === 2 ? [r[0], sw >= 0.5 ? 'kids' : 'miho'] : r);
-    wphone(g, lt, D0, (p, w, h) => memberList(p, w, h, { t: 9, rows, count: 14, hi: [2], k: inv(0.2, 0.5, lt) }), { x: lerp(540, 420, E(lt / D0)), y: lerp(760, 520, E(lt / D0)), z0: 1.05, z1: 1.5 });
+    wphone(g, lt, D0, (p, w, h) => memberList(p, w, h, { t: 9, rows, count: 14, hi: [2], k: inv(0.2, 0.5, lt) }), { x: lerp(540, 430, E(lt / D0)), y: lerp(760, 650, E(lt / D0)), z0: 1.05, z1: 1.7 });
     subBand(g, 0.55); if (sw > 0 && sw < 1) { g.save(); g.globalAlpha = 1 - Math.abs(sw - 0.5) * 2; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.restore(); } } },
   { at: 'c5', finish: { vignette: 0.65 }, draw(g, lt, D0) { wphone(g, lt, D0, chat(lt, [...METOO.map(m => ({ ...m, t: -9 })), { t: -9, ...REIKA_BYE }, { t: -9, sys: '桐島レイカが退出しました' }, { t: 0.2, sys: '佐伯ミホが退会しました' }], { scroll: 330, hi: 6, hiK: inv(0.4, 0.7, lt), count: 13 }), { y: lerp(860, 900, E(lt / D0)), z0: 1.15, z1: 1.35 }); subBand(g, 0.55); mood(g, { dark: 0.15 * E(lt / D0) }); } },
 
@@ -245,7 +245,7 @@ const SHOTS = [
   { at: 'e2', finish: { vignette: 0.6 }, draw(g, lt, D0) { nphone(g, lt, D0, (p, w, h) => friendReq(p, w, h, { hiName: inv(D0 * 0.4, D0 * 0.7, lt) }), { y: lerp(800, 700, E(lt / D0)), z0: 1.05, z1: 1.25 }); subBand(g, 0.55); } },
   { at: 'e3', finish: { vignette: 0.75 }, draw(g, lt, D0) {
     nphone(g, lt, D0, (p, w, h) => friendReq(p, w, h, { hiName: 1, hiIcon: inv(D0 * 0.2, D0 * 0.5, lt) }), { y: lerp(700, 520, E(lt / D0)), z0: 1.25, z1: 1.7 });
-    subBand(g, 0.6); tag(g, 'ひなと私の写真', 540, 1090, { size: 48, bg: KL.red, color: '#fff', alpha: inv(D0 * 0.4, D0 * 0.6, lt) });
+    subBand(g, 0.6);
     mood(g, { dark: inv(D0 + 0.2, D0 + 0.9, lt) }); } },
   { at: 'end', noSubs: true, draw(g, lt) { endCard(g, lt, { SERIES, EPISODE }); } },
 ];
