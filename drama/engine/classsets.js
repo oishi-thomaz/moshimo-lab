@@ -35,6 +35,17 @@ export function avatar(g, who, x, y, r) {
     vgrad(g, x - r, y - r, r * 2, r * 2, [[0, '#9cc4e8'], [1, '#f4c8a8']]);
     poly(g, [[x - r * 0.55, y + r * 0.1], [x + r * 0.55, y - r * 0.35], [x - r * 0.05, y + r * 0.25]], '#fff');
     poly(g, [[x - r * 0.05, y + r * 0.25], [x + r * 0.55, y - r * 0.35], [x + r * 0.05, y + r * 0.5]], '#dfe6ee');
+  } else if (who === 'kids') {
+    // ひなとソラ（最終話：もう1人の私のアイコンが変わる）
+    vgrad(g, x - r, y - r, r * 2, r * 2, [[0, '#bfe0f4'], [1, '#d8ecd0']]);
+    for (const [dx, hc, pony] of [[-0.36, '#241a16', 1], [0.36, '#2a1c16', 0]]) {
+      const cx = x + dx * r;
+      ell(g, cx, y + r * 0.78, r * 0.36, r * 0.34, KL.sun); ell(g, cx, y + r * 0.12, r * 0.3, r * 0.32, '#f4d4b8');
+      g.beginPath(); g.ellipse(cx, y - r * 0.02, r * 0.32, r * 0.24, 0, Math.PI, 0); g.fillStyle = hc; g.fill();
+      if (pony) circ(g, cx + r * 0.28, y - r * 0.12, r * 0.1, hc);
+      circ(g, cx - r * 0.1, y + r * 0.12, r * 0.035, '#2a2020'); circ(g, cx + r * 0.1, y + r * 0.12, r * 0.035, '#2a2020');
+      g.beginPath(); g.arc(cx, y + r * 0.2, r * 0.09, 0.2, Math.PI - 0.2); g.lineWidth = Math.max(1, r * 0.03); g.strokeStyle = '#2a2020'; g.stroke();
+    }
   } else {
     const k = [...String(who)].reduce((a, c) => a + c.charCodeAt(0), 0);
     circ(g, x, y, r, AVC[k % AVC.length]); text(g, String(who).slice(0, 1), x, y + 2, { size: r * 0.95, color: '#fff', weight: 800 });
