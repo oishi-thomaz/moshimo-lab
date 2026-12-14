@@ -153,7 +153,7 @@ function twoKids(g, lt, D0, S, { talkId = null } = {}) {
 export function cover(g, lt = 9) {
   coverBase(g, lt, {
     no: 5, title: 'クラスLINE',
-    back: g2 => { kitchen(g2); },
+    back: g2 => { vgrad(g2, -300, -300, W + 600, H + 600, [[0, '#4a3e32'], [1, '#14100c']]); glow(g2, 540, 1500, 900, 'rgba(255,230,180,1)', 0.18); },
     face: g2 => {
       fillRR(g2, 140, 1260, 800, 84, 42, 'rgba(0,0,0,.7)'); circ(g2, 190, 1302, 16, KL.sun); text(g2, '本物の私が、ここに書きます', 220, 1304, { size: 38, color: '#fff', align: 'left', weight: 800 });
       g2.save(); g2.shadowColor = 'rgba(0,0,0,.6)'; g2.shadowBlur = 30; fillRR(g2, 150, 1376, 780, 330, 18, '#fff'); g2.restore();
@@ -205,7 +205,7 @@ const SHOTS = [
   { at: 'b3', finish: { vignette: 0.6 }, draw(g, lt, D0, S) { mihoS(g, lt, D0, S, [], { ...kitchenO, eyes: 'narrow', brow: 0.4, mouth: 'frown', look: -0.2, lookY: 0.3, phoneLight: true, z0: 1.05, z1: 1.15 }); mood(g, { dark: 0.15 * E(lt / D0) }); } },
   { at: 'b4', finish: { vignette: 0.45 }, draw(g, lt, D0, S) { hinaS(g, lt, D0, S, ['b4'], { ...kitchenO, mouth: 'smile', look: 0.3 }); } },
   { at: 'b5', finish: { vignette: 0.55 }, draw(g, lt, D0) { wphone(g, lt, D0, (p, w, h) => memberList(p, w, h, { t: lt + 9, hi: [1], k: inv(0.2, 0.5, lt) }), { y: lerp(760, 700, E(lt / D0)), z0: 1.05, z1: 1.15 }); subBand(g, 0.5); } },
-  { at: 'b6', finish: { vignette: 0.6 }, draw(g, lt, D0) { wphone(g, lt, D0, (p, w, h) => { const pos = readChat(13)(p, w, h); const q = pos[3]; typingDots(p, w, h, { t: lt, on: Math.sin(lt * 2.4) > -0.2 ? 1 : 0, y: q ? q.y + q.h + 60 : h * 0.6 }); }, { y: lerp(1000, 1040, E(lt / D0)), z0: 1.15, z1: 1.25 }); subBand(g, 0.5); } },
+  { at: 'b6', finish: { vignette: 0.6 }, draw(g, lt, D0) { wphone(g, lt, D0, (p, w, h) => { const pos = readChat(13)(p, w, h); const q = pos[3]; typingDots(p, w, h, { t: lt, on: (lt % 1.5) < 1.1 ? 1 : 0, y: q ? q.y + q.h + 60 : h * 0.6 }); }, { y: lerp(1000, 1040, E(lt / D0)), z0: 1.15, z1: 1.25 }); subBand(g, 0.5); } },
   { at: 'b7', finish: { vignette: 0.6 }, draw(g, lt, D0) { firstReply(g, lt, D0, { show: inv(D0 * 0.4, D0 * 0.6, lt) }); tag(g, '9:11　最初の返事', 540, 200, { size: 44, bg: '#0b0d12', color: '#fff', alpha: inv(0.1, 0.4, lt) }); } },
   { at: 'b8', finish: { vignette: 0.6 }, draw(g, lt, D0) { g.save(); cam(g, { x: 540, y: 760, z: slow(lt, D0, 1.0, 1.1) }); firstReply(g, 9, D0); g.restore(); subBand(g, 0.5); } },
   { at: 'b9', finish: { vignette: 0.7 }, draw(g, lt, D0) {
