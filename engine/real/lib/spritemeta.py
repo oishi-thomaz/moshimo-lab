@@ -27,7 +27,7 @@ foot = ys > ys.max() - 25
 meta['ax'] = float(xs[foot].mean()); meta['ay'] = float(ys.max())
 for n in names:
     m = {}
-    if n.startswith('phone_'):
+    if n.startswith('phone_') or n.startswith('prop_'):
         xs, ys = body(n); m = {'ax': float(xs.mean()), 'ay': float(ys.max())}
     meta['sprites'][n] = m
     ims[n].crop((x0, y0, x1, y1)).save(DST + n + '.png')

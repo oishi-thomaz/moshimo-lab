@@ -32,12 +32,14 @@
 1. 台本から場面を割る：0秒目（サムネ）・異変・各段・結果・最後の質問。背景は3〜6枚に収める（同じ背景を寄りと引き・暗くして図解の下地に使い回す）。人物はポーズ15〜30枚。
 2. `cp -r engine/real/0692r engine/real/<番号>`。real.json の scenes と ref を書き換える。
 3. 背景（scenes.py）：場所ごとに関数を1つ。使える部屋は 0692r の store（コンビニの中・F＝店員側から客側を見る／C＝客側からレジを見る）・storefront（店の外観）・home（和室・こたつ・夕方の窓）。新しい場所はこれを手本に作る。
+   - 2026/12/14 に足した部屋（engine/real/lib/rooms.py。from rooms import *）：dining(light=morning/night, table_props=rice/nabe/none, cam=wide/table/fridge/low)（ダイニングキッチンと食卓）・open_fridge(n)（開いた冷蔵庫の中）・bedroom()（和室に布団・障子の朝の光）・office(mode=window/floor/dim)（島の机とモニター・左に窓）・street(green, k)（ビルの谷間の歩道。green で木と芝生）・park(season, view=bench/path)（公園のベンチ）・station(mode=gate/platform)（改札・ホーム）・onsen(mode=noren/bath/lounge, sign_tex)（温泉ののれん・内湯・休憩所）・site()（工事現場の鉄骨と足場）・new_room(lit)（家具のない新しい部屋）・party()（座敷の宴会）。小物 rice_bowl・soup_bowl・donabe。窓や障子の枠は _bars（光る面の手前に四辺だけ。面全体の板を前に置くと光が隠れる）。kit の cube は頂点に位置が焼き込まれるので、回すときは作ったあとに rotation_euler を触らず rot= で渡す。
    - カメラの高さは 1.4〜1.6m、レンズ 28〜32mm（人物の撮り方とそろえる。人物は高さ1.2mから見下ろさずに撮っている）。人物が立つ床が画面の下 1/3 に入るように。
    - 光は明るすぎない：天井の照明 emission 8、area は 160 と 60 くらい、外の光 1.6、world 0.3〜0.6。AgX。白飛び・真っ黒がないか確かめる。
    - ガラスは window_glass（屈折のガラスは黒くなる）。店の中に見せる商品は emit_img の画像を壁より手前に貼る。
    - 看板や店名は架空（もしもマート など）。実在の店・会社・ブランドのロゴや色の組み合わせを使わない。
 4. 人物（sprites.py）：Person(名前, skin, shirt, pants, hair, long, skirt, bald, tie, belly, apron, mustache, mouth, scale)。話の中身に合わせて、服・髪・年齢の見た目を毎回決める（例：会社員はシャツ＋ネクタイ・中年は belly と白髪・子どもは scale 0.7・店員は apron）。足りない見た目（メガネ・帽子・スーツの上着・制服など）は blocky.py に足してよい（前の回の素材は作り直されないので、今までの形は変えないこと）。
    - 小物：add_crown（王冠）・add_mark（おでこのマーク画像）・add_sweat（汗）・show(名前, True/False)。
+   - 2026/12/14 に足した：eyes_closed(True)（目をつぶる）・add_item(キー, [(w,h,d,'#色',(x,y,z)),...], arm=0/1 か head=True)（手に持つ物・頭の物を箱で組む。'shoe:#色' のように質感も指定可）・add_helmet(色)（工事のヘルメット）・add_tattoo(画像, arm)（腕のタトゥー）。名前が prop_ で始まる撮影は小物あつかいで、足もとの基準がその絵の下のまん中になる（spritemeta）。小物は大きく作って撮り、chr の h で小さく出す。
    - pose(arms, legs, head, yaw, mouth)：three.js のラジアンのまま。arms[0] が画面の左側（キャラの右手）。腕の x がマイナスで前・上、arms[1] の z がプラスで外へ開く。yaw は体の向き（0 が正面、π×0.88 で後ろ姿）。歩きは walk(位相) で4枚。口パクは mouth True/False の2枚。
    - 1本のファイルの中で stage() → Person を作る → pose → shoot('名前') をくり返す。名前は 役_ポーズ（oji_yell1 など）。ref には基準の立ち姿を1つ。
 5. 素材を荒く作る：`bash tools/real-assets.sh <番号> --preview`（2コアで7〜8分）。場面を1つ直すときは `--only storeC,oji_yell1`。

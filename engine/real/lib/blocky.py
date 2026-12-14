@@ -120,9 +120,10 @@ class Person:
             self.arms.append(p)
         head = empty('head', g, (0, 1.5, 0)); self.head = head
         box(0.4, 0.42, 0.38, skin, head, (0, 0.24, 0), 0.035)
+        self.eyes = []
         for s in (-1, 1):
-            box(0.055, 0.08, 0.02, black, head, (s * 0.085, 0.27, 0.195), 0.008)
-            box(0.022, 0.026, 0.01, white, head, (s * 0.085 + 0.012, 0.295, 0.206), 0.004)
+            self.eyes.append(box(0.055, 0.08, 0.02, black, head, (s * 0.085, 0.27, 0.195), 0.008))
+            self.eyes.append(box(0.022, 0.026, 0.01, white, head, (s * 0.085 + 0.012, 0.295, 0.206), 0.004))
         if opt.get('mustache'):
             box(0.17, 0.045, 0.02, M('hair', '#2a2220'), head, (0, 0.14, 0.196), 0.008)
         self.mouth = box(0.09, 0.02, 0.012, M('eye', '#5a2a2a'), head, (0, 0.12, 0.196), 0.005)
@@ -204,3 +205,54 @@ class Person:
         if mouth is not None:
             self.mouth.hide_render = not mouth
         bpy.context.view_layer.update()
+
+    # ---- 2026/12/14 に足した小物（0821〜）。今までの形は変えていない ----
+    def eyes_closed(self, on):
+        """目をつぶる（黒目を細い線に、白い点を消す）"""
+        for i, o in enumerate(self.eyes):
+            if i % 2 == 0:
+                o.scale = (1.15, 0.25 if on else 1, 1)
+            else:
+                o.hide_render = bool(on)
+
+    def add_item(self, key, parts, arm=None, head=False, body=False):
+        """手に持つ物・頭にかぶる物。parts＝[(w, h, d, '#色', (x, y, z)), ...]（three.js の向き：Y が上・Z が前）。
+        arm＝0（画面の左側の手）/ 1 のとき手先が原点、head のとき頭の付け根、body のとき体の原点"""
+        par = self.arms[arm] if arm is not None else (self.head if head else self.g)
+        g = empty(key, par, (0, -0.66, 0.0) if arm is not None else (0, 0, 0))
+        for w, h, d, col, loc in parts:
+            kind = col.split(':')[0] if ':' in col else 'plain'
+            c = col.split(':')[-1]
+            box(w, h, d, M(kind, c), g, loc, min(0.012, w / 4, h / 4, d / 4))
+        self.extra[key] = g
+        return g
+
+    def add_helmet(self, col='#f2f2f0'):
+        """工事のヘルメット（つば付き）"""
+        g = empty('helmet', self.head, (0, 0.47, 0))
+        m = M('shoe', col)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=0.25)
+        b = bpy.context.object; b.data.materials.append(m); b.parent = g; b.location = (0, 0, 0); b.scale = (1.0, 0.75, 1.0)
+        for p in b.data.polygons:
+            p.use_smooth = True
+        box(0.5, 0.025, 0.52, m, g, (0, -0.04, 0.03), 0.01)
+        box(0.36, 0.02, 0.14, m, g, (0, -0.045, 0.3), 0.008)
+        self.extra['helmet'] = g
+        return g
+
+    def add_tattoo(self, path, arm=0, size=0.12):
+        """腕の外側にタトゥー（透過PNG を貼る）"""
+        me = bpy.data.meshes.new('tat'); s = size
+        me.from_pydata([(-s / 2, -s / 2, 0), (s / 2, -s / 2, 0), (s / 2, s / 2, 0), (-s / 2, s / 2, 0)], [], [(0, 1, 2, 3)])
+        me.uv_layers.new()
+        for i, uv in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
+            me.uv_layers[0].data[i].uv = uv
+        o = bpy.data.objects.new('tattoo', me); link(o)
+        m = bpy.data.materials.new('tatm'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+        t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(path)
+        nt.links.new(t.outputs['Color'], b.inputs['Base Color']); nt.links.new(t.outputs['Alpha'], b.inputs['Alpha'])
+        b.inputs['Roughness'].default_value = 0.5
+        o.data.materials.append(m)
+        o.parent = self.arms[arm]; o.location = (0, -0.3, 0.088)
+        self.extra['tattoo'] = o
+        return o
