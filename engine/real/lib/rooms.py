@@ -13,6 +13,18 @@ def _wall(col, s=25):
     return noisy(mat('wall', col, 0.75), s, 0.03, 0.02)
 
 
+def _nodisc(w, strength=0.35):
+    """空の中の太陽の円盤を消す（明るすぎて白っぽくなるので。光は SUN で足す）"""
+    for n in w.node_tree.nodes:
+        if n.type == 'TEX_SKY':
+            try:
+                n.sun_disc = False
+            except Exception:
+                pass
+    w.node_tree.nodes['Background'].inputs['Strength'].default_value = strength
+    return w
+
+
 def _bars(cx, y, cz, w, h, m, t=0.05):
     """窓・障子の枠（四辺だけ。中の光る面を隠さない）。y の面に立てる"""
     cube((cx, y, cz + h / 2), (w + t, t, t), m); cube((cx, y, cz - h / 2), (w + t, t, t), m)
@@ -272,8 +284,8 @@ def street(green=False, k=1.0):
 
 def park(season='winter', view='bench'):
     """公園（ベンチ・木・芝生・遠くのビル）。view＝bench（ベンチを正面から）/ path（並木道）"""
-    world((0.7, 0.78, 0.9), 0.12, sky=True, elev=22 if season == 'winter' else 40, rot=200)
-    grass_col = (0.3, 0.42, 0.16) if season == 'winter' else (0.18, 0.42, 0.12)
+    _nodisc(world((0.7, 0.78, 0.9), 0.07, sky=True, elev=22 if season == 'winter' else 40, rot=200), 0.18)
+    grass_col = (0.22, 0.3, 0.1) if season == 'winter' else (0.14, 0.32, 0.08)
     grass = noisy(mat('grass', grass_col, 0.9, sheen=0.4), 300, 0.3, 0.3)
     plane((0, 0, 0), (60, 60), grass)
     path = noisy(mat('path', (0.72, 0.64, 0.5), 0.9), 40, 0.12, 0.08)
@@ -304,7 +316,7 @@ def park(season='winter', view='bench'):
     # 街灯
     cyl((2.2, 2.9, 1.6), 0.05, 3.2, ir, 16)
     sphere((2.2, 2.9, 3.25), 0.16, mat('lampg', (0.95, 0.95, 0.9), 0.3))
-    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 2.0 if season == 'winter' else 2.4; sun.color = (1, 0.93, 0.8); sun.angle = R(2)
+    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 4.5 if season == 'winter' else 5.0; sun.color = (1, 0.93, 0.8); sun.angle = R(2)
     so = bpy.data.objects.new('sun', sun); bpy.context.scene.collection.objects.link(so); so.rotation_euler = (R(62), 0, R(150))
     if view == 'bench':
         camera((0.3, -1.6, 1.5), (0.0, 3.6, 0.95), lens=30, fstop=5.6, focus=4.4)
@@ -454,7 +466,7 @@ def onsen(mode='noren', sign=None, sign_tex=None):
 
 def site(mode='frame'):
     """工事の現場（鉄骨の骨組み・足場・フェンス・資材）。mode＝frame（骨組みを正面から）"""
-    world((0.7, 0.78, 0.9), 0.12, sky=True, elev=25, rot=110)
+    _nodisc(world((0.7, 0.78, 0.9), 0.12, sky=True, elev=25, rot=110), 0.18)
     dirt = noisy(mat('dirt', (0.5, 0.42, 0.33), 0.95), 25, 0.2, 0.3)
     plane((0, 0, 0), (60, 60), dirt)
     steel = mat('steel', (0.55, 0.3, 0.2), 0.5, 0.6)
@@ -481,7 +493,7 @@ def site(mode='frame'):
     cube((3.4, 1.6, 0.4), (0.5, 0.5, 0.8), mat('cone', (0.95, 0.4, 0.1), 0.5))
     for x in (-6, 6):
         cube((x, 9, 1.0), (0.1, 16, 2.0), mat('fence', (0.9, 0.9, 0.88), 0.5))
-    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 2.2; sun.color = (1, 0.93, 0.82); sun.angle = R(1.5)
+    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 4.5; sun.color = (1, 0.93, 0.82); sun.angle = R(1.5)
     so = bpy.data.objects.new('sun', sun); bpy.context.scene.collection.objects.link(so); so.rotation_euler = (R(50), 0, R(140))
     camera((0.4, -3.2, 1.5), (0.0, 6.0, 2.6), lens=28, fstop=5.6, focus=5.0)
 

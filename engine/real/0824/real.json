@@ -1,0 +1,5 @@
+{
+  "scenes": ["officeW", "officeD", "park", "dinM"],
+  "ref": "w_stand",
+  "copy": []
+}
