@@ -1,0 +1,5 @@
+{
+  "scenes": ["gate", "street", "storeF", "dinN"],
+  "ref": "a_stand",
+  "copy": []
+}
