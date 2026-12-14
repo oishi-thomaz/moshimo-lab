@@ -1,0 +1,5 @@
+{
+  "scenes": ["street0", "street1", "bench", "path"],
+  "ref": "k_stand",
+  "copy": []
+}
