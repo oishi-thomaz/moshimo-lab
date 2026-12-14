@@ -30,9 +30,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a7": {
-  "dur": 2.363,
+  "dur": 2.729,
   "voice": "Sulafat",
-  "text": "はちじ、ごじゅうきゅうふん。そうしん。",
+  "text": "はちじ、ごじゅうきゅうふん。……そうしん。",
   "model": "gemini-3.8-flash-tts"
  },
  "a8": {
@@ -42,9 +42,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a9": {
-  "dur": 3.813,
+  "dur": 3.34,
   "voice": "Sulafat",
-  "text": "あのよやくは、ゆうべ、とりけしました。",
+  "text": "あのよやくは、きのうのよる、とりけしました。",
   "model": "gemini-3.8-flash-tts"
  },
  "a10": {
@@ -78,9 +78,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b4": {
-  "dur": 2.801,
+  "dur": 3.263,
   "voice": "Leda",
-  "text": "ママ、ソラくんに、バイバイしに、いこう？",
+  "text": "ねえ、ママ。ソラくんに、バイバイしに、いこう？",
   "model": "gemini-3.8-flash-tts"
  },
  "b5": {
