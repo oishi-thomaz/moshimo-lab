@@ -1,0 +1,212 @@
+{
+ "k2": {
+  "dur": 4.128,
+  "voice": "Sulafat",
+  "text": "ようちえんの、クラスラインで、わたしの、にせものが、よやくした、いっつう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 2.971,
+  "voice": "Achird",
+  "text": "ミホが、きめたことなら、おれは、それでいい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 4.55,
+  "voice": "Sulafat",
+  "text": "わたしは、あのグループを、ぜんぶ、よんでいました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 3.037,
+  "voice": "Sulafat",
+  "text": "わらいのスタンプを、おしたのも、わたしです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 4.368,
+  "voice": "Sulafat",
+  "text": "ユキさん、ソラくん、ごめんなさい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 2.363,
+  "voice": "Sulafat",
+  "text": "はちじ、ごじゅうきゅうふん。そうしん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 6.304,
+  "voice": "Sulafat",
+  "text": "くじ。にせものの、いっつうは、とどかなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 3.813,
+  "voice": "Sulafat",
+  "text": "あのよやくは、ゆうべ、とりけしました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 4.392,
+  "voice": "Sulafat",
+  "text": "ユキさんは、わたしが、じぶんでかくのを、まっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 6.274,
+  "voice": "Sulafat",
+  "text": "にせもののよやくは、とりけされていた。かいたのは、ほんもののわたし。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 5.157,
+  "voice": "Sulafat",
+  "text": "クラスラインは、しずかだった。きどくだけが、ふえていく。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 4.794,
+  "voice": "Sulafat",
+  "text": "きどく、ご。じゅう。じゅうさん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 6.506,
+  "voice": "Sulafat",
+  "text": "あのよると、おなじ。みんな、よんで、だまっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 2.801,
+  "voice": "Leda",
+  "text": "ママ、ソラくんに、バイバイしに、いこう？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 3.357,
+  "voice": "Sulafat",
+  "text": "いつも、さいしょに、へんじをくれるのは、ナツミさん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 2.817,
+  "voice": "Sulafat",
+  "text": "にゅうりょくちゅうの、もじが、でては、きえる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 3.589,
+  "voice": "Sulafat",
+  "text": "じゅっぷんご。さいしょの、へんじ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 4.45,
+  "voice": "Aoede",
+  "text": "わたしも。あのグループを、つくったのは、わたしです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 4.125,
+  "voice": "Sulafat",
+  "text": "さいしょに、わたしもと、かいたのは、レイカさんだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 2.763,
+  "voice": "Sulafat",
+  "text": "レイカさんのあとに、わたしもが、つづいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 2.466,
+  "voice": "Erinome",
+  "text": "わたしも、ぜんぶ、よんでて、だまってた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 2.394,
+  "voice": "Aoede",
+  "text": "ソラくん、ごめんね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 2.788,
+  "voice": "Schedar",
+  "text": "きりしまレイカが、たいしゅつしました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 5.185,
+  "voice": "Sulafat",
+  "text": "もうひとりのわたしの、アイコンが、ひなとソラくんに、かわった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 2.347,
+  "voice": "Schedar",
+  "text": "さえきミホが、たいかいしました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 1.69,
+  "voice": "Leda",
+  "text": "ソラくん、またね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 2.141,
+  "voice": "Puck",
+  "text": "ひなちゃん、またね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 6.806,
+  "voice": "Sulafat",
+  "text": "そのよる、ユキさんから、さいごのいっつう。えんそくのひの、もういちまいの、しゃしん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 6.894,
+  "voice": "Sulafat",
+  "text": "ひなと、ソラくんのあいだに、ちいさな、おべんとうの、ふた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d5": {
+  "dur": 5.763,
+  "voice": "Despina",
+  "text": "ひなちゃん、たまごやきを、ひとつ、ママのぶんって、とっておいたの。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d6": {
+  "dur": 5.925,
+  "voice": "Sulafat",
+  "text": "あのひ、ふたりのあいだに、わたしの、せきがあった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e1": {
+  "dur": 4.905,
+  "voice": "Sulafat",
+  "text": "はる。ひなは、ねんちょう。あたらしい、クラスラインに、ともだちしんせい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e2": {
+  "dur": 1.512,
+  "voice": "Sulafat",
+  "text": "なまえは、おのユキ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "e3": {
+  "dur": 2.842,
+  "voice": "Sulafat",
+  "text": "アイコンは、ひなと、わたしの、しゃしん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.793,
+  "voice": "Schedar",
+  "text": "クラスライン。かん。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
