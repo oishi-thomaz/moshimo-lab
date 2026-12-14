@@ -1,0 +1,5 @@
+{
+  "scenes": ["low0", "low1", "wide", "fridge", "store"],
+  "ref": "k_stand",
+  "copy": []
+}
