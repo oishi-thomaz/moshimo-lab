@@ -36,9 +36,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a4": {
-  "dur": 4.16,
+  "dur": 5.111,
   "voice": "Kore",
-  "text": "ろくじは、こはるは、まだねている。わたしの、となりで。",
+  "text": "あさのろくじ。こはるは、まだねている。わたしの、となりで。",
   "model": "gemini-3.8-flash-tts"
  },
  "a5": {
@@ -57,12 +57,6 @@
   "dur": 5.186,
   "voice": "Kore",
   "text": "まいあさ、ろくじちょうど、いちにちもかかさず。けさで、ろっかいめ。",
-  "model": "gemini-3.8-flash-tts"
- },
- "a8": {
-  "dur": 1.835,
-  "voice": "Kore",
-  "text": "けさのしゃしんを、おおきくした。",
   "model": "gemini-3.8-flash-tts"
  },
  "a9": {
@@ -90,7 +84,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b1": {
-  "dur": 5.242,
+  "dur": 7.701,
   "voice": "Kore",
   "text": "ろくまいのしゃしんを、ならべた。こうえん。おふろ。ごはん。",
   "model": "gemini-3.8-flash-tts"
@@ -144,7 +138,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b10": {
-  "dur": 4.638,
+  "dur": 3.629,
   "voice": "Kore",
   "text": "わたしのみみのしたにも、ほくろが、ある。",
   "model": "gemini-3.8-flash-tts"
@@ -159,12 +153,6 @@
   "dur": 5.205,
   "voice": "Kore",
   "text": "まいあさとどいていたのは、さんじゅうさんねんまえの、わたし。",
-  "model": "gemini-3.8-flash-tts"
- },
- "c1": {
-  "dur": 1.414,
-  "voice": "Kore",
-  "text": "きろくしたひとを、ひらいた。",
   "model": "gemini-3.8-flash-tts"
  },
  "c2": {
@@ -192,15 +180,15 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c6": {
-  "dur": 3.809,
+  "dur": 3.183,
   "voice": "Kore",
   "text": "はちねん、あっていない、はは。",
   "model": "gemini-3.8-flash-tts"
  },
  "c7": {
-  "dur": 1.934,
+  "dur": 2.914,
   "voice": "Kore",
-  "text": "リョウ、おかあさんに、あったの？",
+  "text": "リョウ。おかあさんに、あったの？",
   "model": "gemini-3.8-flash-tts"
  },
  "c8": {
