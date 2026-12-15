@@ -1,0 +1,248 @@
+{
+ "k1": {
+  "dur": 5.688,
+  "voice": "Kore",
+  "text": "まいあさろくじ、むすめの、ぼしてちょうアプリに、わたしがかいていない、きろく。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 5.358,
+  "voice": "Gacrux",
+  "text": "たいおん、さんじゅうろくてんはちど。けさは、ごきげん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 3.239,
+  "voice": "Kore",
+  "text": "しゃしんのむすめは、しらないへやに、いた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 4.694,
+  "voice": "Kore",
+  "text": "はやかわナオ、さんじゅうろくさい。むすめのこはるは、さんさい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 4.872,
+  "voice": "Kore",
+  "text": "ぼしてちょうのアプリで、おっとと、ふたりで、せいちょうを、きろくしている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 5.702,
+  "voice": "Kore",
+  "text": "さいしょは、いつかまえ。じゅうにがつとおか、あさの、ろくじ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 4.16,
+  "voice": "Kore",
+  "text": "ろくじは、こはるは、まだねている。わたしの、となりで。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 2.596,
+  "voice": "Kore",
+  "text": "リョウ、これ、かいた？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 4.988,
+  "voice": "Iapetus",
+  "text": "おれじゃないよ。ろくじなんて、ねてるって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 5.186,
+  "voice": "Kore",
+  "text": "まいあさ、ろくじちょうど、いちにちもかかさず。けさで、ろっかいめ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 1.835,
+  "voice": "Kore",
+  "text": "けさのしゃしんを、おおきくした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 5.674,
+  "voice": "Kore",
+  "text": "たたみのへや。ふるいテレビ。うちには、たたみが、ない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 3.895,
+  "voice": "Kore",
+  "text": "きているのは、あかいセーター。こはるのふくじゃ、ない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a11": {
+  "dur": 2.753,
+  "voice": "Kore",
+  "text": "こはるが、しらないへやに、いる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 4.05,
+  "voice": "Kore",
+  "text": "まいあさろくじにとどく、しらないへやの、こはる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 5.242,
+  "voice": "Kore",
+  "text": "ろくまいのしゃしんを、ならべた。こうえん。おふろ。ごはん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 3.378,
+  "voice": "Gacrux",
+  "text": "おふろで、はじめて、じゅうまで、かぞえた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 6.297,
+  "voice": "Leda",
+  "text": "いーち、にーい、さーん…",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 4.114,
+  "voice": "Kore",
+  "text": "こはるは、じゅうまで、かぞえられる。でも、わたしは、とっていない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 5.71,
+  "voice": "Kore",
+  "text": "こはると、おなじかお。でも、みみのしたに、ちいさな、ほくろ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 2.509,
+  "voice": "Kore",
+  "text": "こはるのみみに、ほくろは、ない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 5.049,
+  "voice": "Kore",
+  "text": "しゃしんに、しろいふち。かみのしゃしんを、とったもの。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 8.075,
+  "voice": "Kore",
+  "text": "みぎしたに、オレンジいろのすうじ。きゅうさん、じゅうに、じゅうご。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 7.405,
+  "voice": "Kore",
+  "text": "せんきゅうひゃく、きゅうじゅうさんねんの、きょうのひづけ。さんじゅうさんねんまえの、しゃしん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b10": {
+  "dur": 4.638,
+  "voice": "Kore",
+  "text": "わたしのみみのしたにも、ほくろが、ある。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b11": {
+  "dur": 4.542,
+  "voice": "Kore",
+  "text": "しゃしんのこは、さんさいの、わたしだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 5.205,
+  "voice": "Kore",
+  "text": "まいあさとどいていたのは、さんじゅうさんねんまえの、わたし。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 1.414,
+  "voice": "Kore",
+  "text": "きろくしたひとを、ひらいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 2.474,
+  "voice": "Schedar",
+  "text": "きろくしたひと、ばあば。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 4.544,
+  "voice": "Kore",
+  "text": "きょうゆうメンバー、さんにん。ばあばを、しょうたいしたのは、おっと。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 3.425,
+  "voice": "Kore",
+  "text": "おっとのははは、じゅうねんまえに、なくなった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 2.877,
+  "voice": "Kore",
+  "text": "わたしのむかしのしゃしんを、もっているのは、ひとりだけ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 3.809,
+  "voice": "Kore",
+  "text": "はちねん、あっていない、はは。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 1.934,
+  "voice": "Kore",
+  "text": "リョウ、おかあさんに、あったの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 5.021,
+  "voice": "Iapetus",
+  "text": "…ごめん。ナオには、いわないでって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 2.418,
+  "voice": "Kore",
+  "text": "おっとは、ははと、あっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 3.753,
+  "voice": "Kore",
+  "text": "つぎのあさ、ろくじ。ななかいめの、きろく。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 6.109,
+  "voice": "Gacrux",
+  "text": "じゅうにがつ、じゅうはちにちの、よる。このこを、ひとりに、しないで。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 3.833,
+  "voice": "Kore",
+  "text": "しゃしんは、きのうの、こはる。ほいくえんの、かえりみち。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 3.587,
+  "voice": "Kore",
+  "text": "とったのは、わたしでも、おっとでも、ない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.667,
+  "voice": "Schedar",
+  "text": "じかい。しょうたい。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
