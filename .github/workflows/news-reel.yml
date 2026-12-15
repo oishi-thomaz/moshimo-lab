@@ -45,9 +45,10 @@ jobs:
           NEWS_VOICE: ${{ github.event.inputs.voice }}
         run: for d in out/news/n*/; do node tools/news/reel.mjs "$d"; done
       - uses: actions/upload-artifact@v4
+        continue-on-error: true # Actions の保存容量（月0.5GB）を超えても本体の処理を止めない（2026/12/16）
         with:
           name: news-reel-${{ github.run_id }}
           path: |
             out/news/*/*_reel.mp4
             out/news/*/*.jpg
-          retention-days: 7
+          retention-days: 1

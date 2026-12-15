@@ -65,7 +65,8 @@ jobs:
           uv venv -q -p 3.13 .venv-bpy && uv pip install -q -p .venv-bpy/bin/python bpy==5.3.1 pillow numpy
           BPY=.venv-bpy/bin/python bash tools/real-assets.sh "${{ matrix.id }}"
       - uses: actions/upload-artifact@v4
+        continue-on-error: true # Actions の保存容量（月0.5GB）を超えても本体の処理を止めない（2026/12/16）
         with:
           name: real${{ matrix.id }}
           path: engine/assets/real${{ matrix.id }}
-          retention-days: 3
+          retention-days: 1

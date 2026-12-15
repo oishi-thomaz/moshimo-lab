@@ -45,10 +45,11 @@ jobs:
             python3 tools/carousel_meta.py "plan/carousel/$V.json" "out/$V.json" "out/carousel/$V"
           done
       - uses: actions/upload-artifact@v4
+        continue-on-error: true # Actions の保存容量（月0.5GB）を超えても本体の処理を止めない（2026/12/16）
         with:
           name: carousel-${{ github.run_id }}
           path: out/carousel/*/*.jpg
-          retention-days: 7
+          retention-days: 1
       - name: Send
         if: github.event.inputs.send == 'true'
         run: |
