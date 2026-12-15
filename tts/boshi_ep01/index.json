@@ -84,7 +84,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b1": {
-  "dur": 7.701,
+  "dur": 4.975,
   "voice": "Kore",
   "text": "ろくまいのしゃしんを、ならべた。こうえん。おふろ。ごはん。",
   "model": "gemini-3.8-flash-tts"
@@ -180,9 +180,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c6": {
-  "dur": 3.183,
+  "dur": 3.664,
   "voice": "Kore",
-  "text": "はちねん、あっていない、はは。",
+  "text": "はちねん、あっていない、わたしのはは。",
   "model": "gemini-3.8-flash-tts"
  },
  "c7": {
