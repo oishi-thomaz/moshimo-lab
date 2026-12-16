@@ -111,11 +111,20 @@ const SHOTS = [
   { at: 'b4', finish: { vignette: 0.65 }, draw(g, lt, D0, S) { yoshieS(g, lt, D0, S, ['b4'], { back: doorBack, eyes: 'normal', brow: 0.5, look: 0.1, z0: 1.15, z1: 1.25 }); card(g, lt, '白石ヨシエ（62）', 'ナオの母'); } },
   { at: 'b5', finish: { vignette: 0.7 }, draw(g, lt, D0, S) { naoS(g, lt, D0, S, [], { ...dusk, eyes: 'wide', brow: -0.6, mouth: 'open', look: 0.2, z0: 1.05, z1: 1.18 }); mood(g, { dark: 0.15 * ease(clamp(lt / D0)) }); } },
   { at: 'b6', finish: { vignette: 0.6 }, draw(g, lt, D0) { g.save(); cam(g, { x: 540, y: 960, z: slow(lt, D0, 1.0, 1.06) }); tatamiNow(g, { dark: 0.15, book: 1 }); figure(g, P.yoshie, { x: 760, y: 1560, s: 1.7, lightFrom: 'left', look: -0.3 }); g.restore(); } },
+  { at: 'b6b', finish: { vignette: 0.6 }, draw(g, lt, D0, S) { yoshieS(g, lt, D0, S, ['b6b'], { back: roomBack, ...room, eyes: 'narrow', brow: -0.1, mouth: 'smile', look: -0.3, z0: 1.0, z1: 1.06 }); } },
   { at: 'b7', finish: { vignette: 0.6 }, draw(g, lt, D0) {
     g.save(); cam(g, { x: 540, y: 960, z: slow(lt, D0, 1.0, 1.05) }); tatamiNow(g, { dark: 0.15, desk: false }); g.restore();
     const a = easeOut(inv(D0 * 0.3, D0 * 0.5, lt));
     g.save(); g.globalAlpha = a; g.translate(500, 170); g.rotate(0.04); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 30; fillRR(g, 0, 0, 520, 440, 4, '#000'); g.shadowColor = 'transparent'; ph('tatami', 15)(g, 520, 440); g.restore();
     tag(g, '33年前の写真', 760, 660, { size: 36, bg: BS.red, color: '#fff', alpha: a });
+  } },
+  { at: 'b7b', finish: { vignette: 0.65 }, draw(g, lt, D0) {
+    const z = slow(lt, D0, 1.3, 1.9);
+    g.save(); cam(g, { x: lerp(400, 220, ease(inv(0, D0 * 0.6, lt))), y: lerp(800, 640, ease(inv(0, D0 * 0.6, lt))), z }); tatamiNow(g, { dark: 0.2, desk: false });
+    // 使い捨てのカメラ（テレビの上）
+    g.save(); g.translate(170, 560); g.rotate(-0.05); fillRR(g, 0, 0, 150, 84, 10, '#2f8a4a'); fillRR(g, 0, 0, 150, 26, 8, '#f2c230'); circ(g, 92, 52, 24, '#1a1a1a'); circ(g, 92, 52, 14, '#4a5a6a'); fillRR(g, 16, 36, 34, 22, 4, '#dfe8ee'); fillRR(g, 116, -10, 22, 12, 3, '#222'); g.restore();
+    g.restore();
+    const r = inv(D0 * 0.35, D0 * 0.6, lt); if (r > 0) { g.save(); g.globalAlpha = clamp(r); g.lineWidth = 8; g.strokeStyle = BS.red; g.beginPath(); g.ellipse(540, 640, 220 * z / 1.9, 150 * z / 1.9, 0, 0, Math.PI * 2 * clamp(r * 1.2)); g.stroke(); g.restore(); }
   } },
   { at: 'b8', finish: { vignette: 0.55 }, draw(g, lt, D0) { nphone(g, lt, D0, feed(lt, [MINE[0]]), room); } },
   { at: 'b9', finish: { vignette: 0.6 }, draw(g, lt, D0, S) { yoshieS(g, lt, D0, S, ['b9'], { back: roomBack, ...room, eyes: 'narrow', brow: -0.2, mouth: 'smile', look: 0.5, phoneLight: true, z0: 1.05, z1: 1.15 }); } },
