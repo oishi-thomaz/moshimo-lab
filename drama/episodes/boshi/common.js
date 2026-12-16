@@ -10,6 +10,7 @@ const AC = seriesColor('boshi');
 export const P = {
   nao: { hair: 'tied', hairC: '#2a1c14', top: '#c8beb0', top2: '#b4aa9c', bottom: '#4a4a52', shoes: '#ddd', tall: 0.95, female: true },
   ryo: { hair: 'messy', hairC: '#1e1814', top: '#4a5a6a', top2: '#3a4a5a', bottom: '#3a3a44', shoes: '#2a2018', tall: 1.0, glasses: true },
+  yoshie: { hair: 'tied', hairC: '#9a948c', top: '#8a6e5a', top2: '#76604e', bottom: '#4a4440', shoes: '#3a3028', tall: 0.92, female: true },
   koharu: KIDS.koharu, nao3: KIDS.nao3,
 };
 
@@ -43,6 +44,23 @@ export const faceS = (g, lt, D0, S, who, ids = [], o = {}) => {
   bg(g, o.bgA || '#2a2a30', o.bgB || '#121216');
   if (o.back) o.back(g);
   g.save(); cam(g, { x: 540, y: 820, z: slow(lt, D0, o.z0 ?? 1.0, o.z1 ?? 1.05) }); close(g, P[who], { y: 720, s: 3.6, eyes: 'normal', brow: 0, mouth: 'line', talk: tk * 0.6, lightFrom: 'right', ...o }); g.restore();
+};
+
+// 母ヨシエ（62）の顔のアップ（白髪まじり・目じりと口もとのしわ）
+export const yoshieS = (g, lt, D0, S, ids = [], o = {}) => {
+  const tk = ids.length ? talking(lt, S, ids) : 0;
+  bg(g, o.bgA || '#4a3e30', o.bgB || '#1a1410');
+  if (o.back) o.back(g);
+  g.save(); cam(g, { x: 540, y: 820, z: slow(lt, D0, o.z0 ?? 1.0, o.z1 ?? 1.05) });
+  close(g, P.yoshie, { y: 720, s: 3.6, eyes: 'normal', brow: 0.1, mouth: 'line', talk: tk * 0.6, lightFrom: 'left', ...o });
+  const r = 66 * 3.6, x = 540, y = 720, wc = 'rgba(110,70,60,.45)';
+  for (const sd of [-1, 1]) {
+    line(g, x + sd * r * 0.28, y + r * 0.38, x + sd * r * 0.4, y + r * 0.66, r * 0.022, wc);
+    line(g, x + sd * r * 0.62, y + r * 0.02, x + sd * r * 0.74, y - r * 0.04, r * 0.018, wc);
+    line(g, x + sd * r * 0.6, y + r * 0.1, x + sd * r * 0.72, y + r * 0.12, r * 0.018, wc);
+  }
+  line(g, x - r * 0.3, y - r * 0.52, x + r * 0.3, y - r * 0.52, r * 0.014, 'rgba(110,70,60,.3)');
+  g.restore();
 };
 
 // 作品タイトル「母子手帳」（前に緑の双葉）

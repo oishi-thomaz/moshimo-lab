@@ -233,3 +233,110 @@ export function kitchen(g, { dawn = 0.5 } = {}) {
   fillRR(g, 0, 980, W, 60, 0, '#6a5a4a'); fillRR(g, 0, 1040, W, 900, 0, '#3a3430');
   for (let i = 0; i < 4; i++) fillRR(g, 600 + i * 110, 300, 90, 30, 6, '#8a7a6a');
 }
+
+// ---------- 第2話〜：母のアパート・今の畳の部屋・古い母子手帳・育児日記・手紙・雪 ----------
+// 駅の裏の古い2階建てのアパート（午後。外の廊下に並ぶドア）。hiDoor＝光らせるドアの番号（0..3、2階）
+export function aptOutside(g, { t = 0, dusk = 0.4, hiDoor = -1, hiK = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, mix('#9ab0c4', '#e0a070', dusk)], [0.55, mix('#c8c4b8', '#b88868', dusk)], [1, '#2a2a2e']]);
+  // 建物
+  fillRR(g, 40, 420, 1000, 900, 6, '#c8c0ae'); toneRect(g, 40, 420, 1000, 900, 'rgba(60,50,40,.18)', 10, 2);
+  poly(g, [[10, 430], [1070, 430], [1040, 380], [40, 380]], '#5a4a44');
+  for (const fy of [560, 960]) {
+    fillRR(g, 40, fy + 220, 1000, 26, 2, '#7a7064');
+    for (let x = 60; x < 1040; x += 34) line(g, x, fy + 130, x, fy + 220, 5, '#8a8274');
+    line(g, 40, fy + 130, 1040, fy + 130, 8, '#8a8274');
+    for (let i = 0; i < 4; i++) {
+      const dx = 110 + i * 240;
+      fillRR(g, dx, fy - 60, 130, 270, 4, '#6a6050'); fillRR(g, dx + 10, fy - 50, 110, 250, 3, '#8c8270');
+      circ(g, dx + 100, fy + 80, 7, '#d8c890');
+      fillRR(g, dx + 20, fy - 40, 90, 34, 3, '#e8e2d0'); text(g, `${fy < 700 ? 2 : 1}0${i + 1}`, dx + 65, fy - 22, { size: 24, color: '#333', weight: 800 });
+      if (fy < 700 && i === hiDoor && hiK > 0) { g.save(); g.globalAlpha = clamp(hiK) * (0.6 + 0.3 * Math.sin(t * 6)); g.lineWidth = 8; g.strokeStyle = BS.red; rr(g, dx - 8, fy - 68, 146, 286, 8); g.stroke(); g.restore(); }
+    }
+  }
+  // 外の階段
+  for (let i = 0; i < 10; i++) fillRR(g, 960 - i * 30, 1180 - i * 40, 90, 14, 2, '#6a6258');
+  vgrad(g, 0, 1320, W, 600, [[0, '#4a4844'], [1, '#1e1e20']]);
+  vgrad(g, 0, 0, W, H, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(10,8,6,.35)']]);
+}
+// 今の母の部屋（33年前の写真と同じ畳の部屋。ブラウン管のテレビ・カレンダー・低い机）。全面に描く
+export function tatamiNow(g, { dark = 0.3, desk = true, book = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, 1360, [[0, '#b8a888'], [1, '#a08c68']]);
+  for (let i = 1; i < 5; i++) line(g, i * 216, -300, i * 216, 1060, 4, 'rgba(90,70,40,.25)');
+  vgrad(g, -300, 1060, W + 600, 1200, [[0, '#a8a060'], [1, '#6a6638']]);
+  for (let i = 0; i < 8; i++) line(g, -300, 1060 + i * 90, W + 300, 1060 + i * 90, 3, 'rgba(60,50,20,.3)');
+  line(g, 540, 1060, 540, H + 300, 14, '#3a3a28');
+  // ブラウン管のテレビ
+  fillRR(g, 40, 640, 360, 300, 20, '#6a5a48'); fillRR(g, 62, 662, 250, 230, 30, '#232a2a');
+  vgrad(g, 72, 672, 230, 210, [[0, 'rgba(160,190,200,.25)'], [1, 'rgba(40,60,70,.15)']]);
+  for (let k = 0; k < 3; k++) circ(g, 360, 700 + k * 60, 12, '#2a2420');
+  line(g, 150, 640, 90, 500, 5, '#444'); line(g, 250, 640, 330, 510, 5, '#444');
+  fillRR(g, 0, 940, 440, 120, 4, '#5a4430');
+  // カレンダー
+  fillRR(g, 760, 160, 220, 300, 4, '#fbf8f0'); fillRR(g, 760, 160, 220, 70, 4, '#c8323a'); text(g, '12', 870, 300, { size: 80, color: '#333', weight: 900 });
+  for (let r2 = 0; r2 < 4; r2++) for (let c = 0; c < 6; c++) circ(g, 790 + c * 32, 360 + r2 * 26, 4, '#888');
+  // 低い机
+  if (desk) {
+    fillRR(g, 470, 1180, 560, 40, 6, '#6a4a30'); fillRR(g, 490, 1220, 30, 120, 4, '#4a3020'); fillRR(g, 980, 1220, 30, 120, 4, '#4a3020');
+    if (book > 0) { g.save(); g.globalAlpha = clamp(book); fillRR(g, 560, 1130, 170, 56, 4, '#d8b0a0'); fillRR(g, 760, 1136, 210, 48, 4, '#e8e0c8'); g.restore(); }
+  }
+  // 窓からの西日
+  glow(g, 900, 600, 700, 'rgba(255,190,120,1)', 0.18);
+  if (dark > 0) { g.fillStyle = `rgba(20,14,8,${dark})`; g.fillRect(-300, -300, W + 600, H + 600); }
+}
+// 古い母子手帳（表紙）。w×h に描く
+export function boshiBook(p, w, h, { name = '白石 ナオ', hiName = 0 } = {}) {
+  p.save();
+  p.shadowColor = 'rgba(0,0,0,.5)'; p.shadowBlur = w * 0.05; fillRR(p, 0, 0, w, h, w * 0.03, '#e2b4a6'); p.shadowColor = 'transparent';
+  p.save(); p.globalCompositeOperation = 'multiply'; vgrad(p, 0, 0, w, h, [[0, 'rgba(240,200,150,.5)'], [1, 'rgba(160,110,80,.5)']]); p.restore();
+  text(p, '母子健康手帳', w / 2, h * 0.2, { size: w * 0.11, color: '#5a2a2a', weight: 900, font: SERIF });
+  // 親子の絵（丸）
+  circ(p, w / 2, h * 0.47, w * 0.2, '#f4e8d8'); circ(p, w / 2 - w * 0.05, h * 0.44, w * 0.07, '#d89880'); circ(p, w / 2 + w * 0.07, h * 0.5, w * 0.045, '#e8b098');
+  fillRR(p, w * 0.15, h * 0.7, w * 0.7, h * 0.12, 4, 'rgba(255,255,255,.75)');
+  text(p, '子の氏名', w * 0.2, h * 0.73, { size: w * 0.045, color: '#7a5a5a', align: 'left', weight: 700 });
+  text(p, name, w / 2, h * 0.78, { size: w * 0.08, color: '#2a2a3a', weight: 700, font: SERIF });
+  if (hiName > 0) { p.save(); p.globalAlpha = clamp(hiName); p.lineWidth = Math.max(4, w * 0.015); p.strokeStyle = BS.red; p.beginPath(); p.ellipse(w / 2, h * 0.775, w * 0.36, h * 0.075, 0, 0, Math.PI * 2 * clamp(hiName * 1.2)); p.stroke(); p.restore(); }
+  text(p, '平成2年', w / 2, h * 0.9, { size: w * 0.045, color: '#7a5a5a', weight: 700 });
+  p.restore();
+}
+// 育児日記（大学ノートの見開き）。entries＝[{date, temp, text}]。torn＝右のページが破られている。hi＝光らせる行
+export function diaryPage(g, { x = 60, y = 300, w = 960, h = 760, entries = [], torn = false, tornK = 1, hi = -1, hiK = 0, t = 0, left = null } = {}) {
+  g.save(); g.translate(x, y);
+  g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 40; fillRR(g, 0, 0, w, h, 8, '#f2ead6'); g.shadowColor = 'transparent';
+  g.save(); g.globalCompositeOperation = 'multiply'; vgrad(g, 0, 0, w, h, [[0, 'rgba(235,215,170,.6)'], [1, 'rgba(200,170,120,.6)']]); g.restore();
+  const half = w / 2;
+  line(g, half, 0, half, h, 4, 'rgba(120,100,70,.5)');
+  for (let ly = 70; ly < h - 20; ly += 52) { line(g, 20, ly, half - 20, ly, 2, 'rgba(100,130,170,.35)'); if (!torn) line(g, half + 20, ly, w - 20, ly, 2, 'rgba(100,130,170,.35)'); }
+  const hand = { color: '#2a2a40', weight: 500, font: SERIF, align: 'left' };
+  const page = (ox, list) => list.forEach((e, i) => {
+    const yy = 64 + i * 156;
+    if (i === hi && hiK > 0) { g.save(); g.globalAlpha = clamp(hiK) * (0.5 + 0.25 * Math.sin(t * 6)); fillRR(g, ox + 10, yy - 14, half - 40, 148, 10, 'rgba(255,75,85,.25)'); g.restore(); }
+    text(g, e.date, ox + 30, yy + 18, { ...hand, size: 30, color: '#5a3a2a', weight: 800 });
+    text(g, `${e.temp}度`, ox + half - 60, yy + 18, { ...hand, size: 30, align: 'right' });
+    String(e.text).split('\n').forEach((s, k) => text(g, s, ox + 30, yy + 70 + k * 46, { ...hand, size: 34 }));
+  });
+  page(0, left || entries.slice(0, 4));
+  if (torn) {
+    // 破られたページの切れ端（ぎざぎざ）
+    g.save(); g.globalAlpha = clamp(tornK);
+    g.fillStyle = '#1a1612'; g.fillRect(half + 4, -4, half + 8, h + 8);
+    g.beginPath(); g.moveTo(half, 0); for (let yy = 0; yy <= h; yy += 22) g.lineTo(half + 22 + ((yy / 22) % 2 ? 16 : -6) + Math.sin(yy) * 6, yy); g.lineTo(half, h); g.closePath(); g.fillStyle = '#ece2cc'; g.fill();
+    g.restore();
+  } else page(half, entries.slice(4, 8));
+  g.restore();
+}
+// 手紙（封筒の裏。差出人）
+export function letterEnv(g, { x = 140, y = 380, w = 800, h = 520, from = '白石ヨシエ', addr = '市内　駅裏　コーポ松葉 203', hiFrom = 0, t = 0 } = {}) {
+  g.save(); g.translate(x, y);
+  g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 40; fillRR(g, 0, 0, w, h, 6, '#f4ecdc'); g.shadowColor = 'transparent';
+  poly(g, [[0, 0], [w, 0], [w / 2, h * 0.42]], '#e8dec8'); line(g, 0, 0, w / 2, h * 0.42, 3, 'rgba(120,100,70,.4)'); line(g, w, 0, w / 2, h * 0.42, 3, 'rgba(120,100,70,.4)');
+  text(g, addr, w * 0.5, h * 0.62, { size: 30, color: '#3a3a4a', weight: 500, font: SERIF });
+  text(g, from, w * 0.5, h * 0.8, { size: 64, color: '#1a1a2a', weight: 700, font: SERIF, spacing: 6 });
+  if (hiFrom > 0) { g.save(); g.globalAlpha = clamp(hiFrom); g.lineWidth = 8; g.strokeStyle = BS.red; g.beginPath(); g.ellipse(w * 0.5, h * 0.8, w * 0.3, h * 0.11, 0, 0, Math.PI * 2 * clamp(hiFrom * 1.2)); g.stroke(); g.restore(); }
+  g.restore();
+}
+// 雪（画面全体に降る）
+export function snow(g, t, { n = 90, a = 1, seed = 7 } = {}) {
+  if (a <= 0) return; const R = rng(seed); g.save(); g.globalAlpha = a;
+  for (let i = 0; i < n; i++) { const x0 = R() * W, sp = 60 + R() * 120, r = 3 + R() * 7, ph = R() * 10; const y = ((R() * H + t * sp) % (H + 40)) - 20, x = x0 + Math.sin(t * 0.8 + ph) * 30; circ(g, x, y, r, 'rgba(255,255,255,.8)'); }
+  g.restore();
+}
