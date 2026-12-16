@@ -1,0 +1,218 @@
+{
+ "k1": {
+  "dur": 6.213,
+  "voice": "Kore",
+  "text": "はちねんぶりに、あった、はは。わたしが、わからなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 1.043,
+  "voice": "Gacrux",
+  "text": "どちらさま？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 5.068,
+  "voice": "Kore",
+  "text": "むすめの、ぼしてちょうアプリに、まいあさ、きろくを、かいていたのは、この、はは。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 5.118,
+  "voice": "Kore",
+  "text": "はやかわナオ、さんじゅうろくさい。ははとは、はちねん、あっていない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 5.992,
+  "voice": "Kore",
+  "text": "じゅうにがつ、じゅうろくにちの、あさ。おっとが、ほんとうのことを、はなした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 5.04,
+  "voice": "Iapetus",
+  "text": "じゅういちがつのはじめ、かいしゃに、てがみが、とどいたんだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 5.479,
+  "voice": "Kore",
+  "text": "さしだしにん、しらいしヨシエ。わたしの、はは。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 6.646,
+  "voice": "Iapetus",
+  "text": "ナオに、わたしたいものが、あるって。じゅうしょも、でんわも、しらないからって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 4.33,
+  "voice": "Iapetus",
+  "text": "あったのは、さんかい。こはるの、しゃしんを、みせたくて。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 2.715,
+  "voice": "Kore",
+  "text": "ばあばの、しょうたいは、じゅういちがつ、はつか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 3.125,
+  "voice": "Iapetus",
+  "text": "ナオには、いわないでって、たのまれたんだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 3.118,
+  "voice": "Kore",
+  "text": "あのひから、まいにち、こはるを、ははが、みていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 5.166,
+  "voice": "Kore",
+  "text": "ほいくえんの、かえりみちの、しゃしんも、ははが、とっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 3.677,
+  "voice": "Kore",
+  "text": "むすめを、みていたのは、はちねん、あっていない、はは。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 3.872,
+  "voice": "Kore",
+  "text": "そのひの、ごご、はちねんぶりに、ははの、アパートへ、いった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 4.49,
+  "voice": "Kore",
+  "text": "えきのうらの、ふるいアパート。にいまるさん、ごうしつ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 2.74,
+  "voice": "Kore",
+  "text": "おかあさん。…ナオだよ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 3.294,
+  "voice": "Kore",
+  "text": "わたしのことが、わからなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 3.252,
+  "voice": "Kore",
+  "text": "へやに、あげてくれた。しらないひと、として。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 7.096,
+  "voice": "Kore",
+  "text": "たたみのへや。ふるいテレビ。しゃしんの、へやだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 2.773,
+  "voice": "Kore",
+  "text": "スマホの、こはるの、しゃしんを、みせた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 2.715,
+  "voice": "Gacrux",
+  "text": "あら、ナオ。けさも、ごきげんね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b10": {
+  "dur": 5.129,
+  "voice": "Kore",
+  "text": "こはるをみて、母は、ナオと、よんだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 4.323,
+  "voice": "Kore",
+  "text": "こはるを、さんさいの、わたしだと、母は、おもっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 5.565,
+  "voice": "Kore",
+  "text": "つくえのうえに、ふるい、ぼしてちょう。なまえは、しらいしナオ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 4.607,
+  "voice": "Kore",
+  "text": "はさんであったのは、だいがくノートの、いくじにっき。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 8.422,
+  "voice": "Gacrux",
+  "text": "じゅうにがつ、じゅうごにち。さんじゅうろくてんはちど。けさは、ごきげん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 6.49,
+  "voice": "Kore",
+  "text": "せんきゅうひゃく、きゅうじゅうさんねんの、にっき。アプリのきろくと、いちじいっく、おなじ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 6.034,
+  "voice": "Kore",
+  "text": "母は、まいあさ、さんじゅうさんねんまえの、おなじひを、かきうつしていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 5.116,
+  "voice": "Kore",
+  "text": "ページを、めくる。じゅうろくにち。じゅうしちにち。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 4.037,
+  "voice": "Kore",
+  "text": "じゅうにがつ、じゅうはちにちの、ページが、ない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 4.416,
+  "voice": "Kore",
+  "text": "やぶられている。そのひ、だけ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 3.13,
+  "voice": "Kore",
+  "text": "ははが、わたしのてを、つかんだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c10": {
+  "dur": 5.18,
+  "voice": "Gacrux",
+  "text": "あのこを、もういっかい、ゆきのなかに、つれていかないで。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c11": {
+  "dur": 3.526,
+  "voice": "Kore",
+  "text": "じゅうにがつ、じゅうはちにちは、あさって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.731,
+  "voice": "Schedar",
+  "text": "じかい。にっき。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
