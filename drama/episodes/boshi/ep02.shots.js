@@ -139,7 +139,7 @@ const SHOTS = [
     fillRR(g, 0, 0, 400, 340, 26, '#fff'); fillRR(g, 0, 0, 400, 70, 26, BS.app); text(g, 'すくすく手帳', 200, 36, { size: 28, color: '#fff', weight: 900 });
     text(g, '12月15日（火）6:00', 26, 112, { size: 24, color: BS.sub, align: 'left', weight: 800 }); text(g, '体温 36.8℃', 26, 170, { size: 40, color: BS.text, align: 'left', weight: 900 }); text(g, '今朝は、ごきげん。', 26, 236, { size: 32, color: BS.text, align: 'left', weight: 700 });
     text(g, '記録した人：ばあば', 26, 300, { size: 24, color: BS.red, align: 'left', weight: 800 }); g.restore();
-    tag(g, '一字一句 同じ', 540, 200, { size: 40, bg: BS.red, color: '#fff', alpha: inv(D0 * 0.5, D0 * 0.7, lt) });
+    tag(g, 'まったく同じ', 540, 200, { size: 40, bg: BS.red, color: '#fff', alpha: inv(D0 * 0.5, D0 * 0.7, lt) });
   } },
   { at: 'c5', finish: { vignette: 0.7 }, draw(g, lt, D0, S) { yoshieS(g, lt, D0, S, [], { back: g2 => tatamiNow(g2, { dark: 0.75, desk: false }), bgA: '#1a2030', bgB: '#06080c', eyes: 'narrow', brow: 0, mouth: 'line', look: 0.6, phoneLight: true, z0: 1.05, z1: 1.12 }); tag(g, '毎朝 6:00', 540, 230, { size: 42, bg: BS.app, color: '#0a1a10', alpha: inv(0.3, 0.6, lt) }); } },
   { at: 'c6', finish: { vignette: 0.6 }, draw(g, lt, D0) { diaryShot(g, lt, D0, { left: DIARY2, entries: DIARY, torn: true, tornK: inv(D0 * 0.6, D0 * 0.9, lt) }, { z0: 1.0, z1: 1.06 }); } },
