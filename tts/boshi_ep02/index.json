@@ -113,10 +113,22 @@
   "text": "へやに、あげてくれた。しらないひと、として。",
   "model": "gemini-3.8-flash-tts"
  },
+ "b6b": {
+  "dur": 1.847,
+  "voice": "Gacrux",
+  "text": "おちゃ、いれましょうね。",
+  "model": "gemini-3.8-flash-tts"
+ },
  "b7": {
   "dur": 4.756,
   "voice": "Kore",
   "text": "たたみのへや、ふるいテレビ、しゃしんの、へやだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7b": {
+  "dur": 4.692,
+  "voice": "Kore",
+  "text": "テレビのうえに、つかいすての、カメラ。いまも、ここに、ある。",
   "model": "gemini-3.8-flash-tts"
  },
  "b8": {
