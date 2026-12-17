@@ -1,0 +1,5 @@
+{
+  "scenes": ["mess", "clean", "bath", "kitchen"],
+  "ref": "p_stand",
+  "copy": []
+}
