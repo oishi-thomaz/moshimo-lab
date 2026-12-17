@@ -1,0 +1,5 @@
+{
+  "scenes": ["town1", "town0", "bed", "overtime", "meeting", "car"],
+  "ref": "o_stand",
+  "copy": []
+}
