@@ -1,0 +1,5 @@
+{
+  "scenes": ["noon", "morning", "night", "gate"],
+  "ref": "m_stand",
+  "copy": []
+}
