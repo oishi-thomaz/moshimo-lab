@@ -1,0 +1,248 @@
+{
+ "k1": {
+  "dur": 5.422,
+  "voice": "Kore",
+  "text": "はちねん、あっていない、ははの、いくじにっき。わたしの、しらない、ははが、いた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 8.154,
+  "voice": "Gacrux",
+  "text": "あさろくじ、かえる。さんじゅうろくてんはちど。ナオ、けさも、ごきげん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 4.622,
+  "voice": "Kore",
+  "text": "まいあさ、ろくじ。そのじこくには、わけが、あった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 6.155,
+  "voice": "Kore",
+  "text": "はやかわナオ、さんじゅうろくさい。さんさいの、むすめ、こはるの、ははおや。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 6.459,
+  "voice": "Kore",
+  "text": "むすめの、ぼしてちょうアプリに、まいあさろくじ、わたしの、ははが、きろくを、かいていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 5.623,
+  "voice": "Kore",
+  "text": "さんじゅうさんねんまえの、わたしの、いくじにっきを、いちにちずつ、かきうつして。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 4.656,
+  "voice": "Kore",
+  "text": "じゅうにがつ、じゅうろくにちの、よる。ははの、にっきを、ろくさつ、かりて、かえった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 3.4,
+  "voice": "Kore",
+  "text": "わたしが、おぼえている、ははは、よる、いないひと。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 0.941,
+  "voice": "Leda",
+  "text": "おかあさん…？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 3.885,
+  "voice": "Kore",
+  "text": "めをさますと、くらいへやに、わたし、ひとりだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 3.635,
+  "voice": "Kore",
+  "text": "だから、はちねんまえ、ははを、けっこんしきに、よばなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 10.018,
+  "voice": "Gacrux",
+  "text": "しがつ、ついたち。きょうから、えきまえの、こうじょう。よる、じゅうじから、あさ、ろくじまで。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 5.867,
+  "voice": "Gacrux",
+  "text": "ナオが、ねむってから、いえを、でる。ごめんね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a11": {
+  "dur": 3.939,
+  "voice": "Kore",
+  "text": "まいあさ、ろくじは、ははが、こうじょうから、かえってきた、じこく。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 5.047,
+  "voice": "Kore",
+  "text": "わたしが、ねむっている、よる、ははは、こうじょうで、はたらいていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 4.101,
+  "voice": "Kore",
+  "text": "にっきには、ほとんど、まいにち、おなじ、いちぎょうが、あった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 4.415,
+  "voice": "Gacrux",
+  "text": "みみのしたの、ほくろを、なでると、すぐ、ねむる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 3.416,
+  "voice": "Kore",
+  "text": "わたしの、みみのしたにも、ほくろが、ある。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 5.421,
+  "voice": "Kore",
+  "text": "ははは、まいばん、ここを、なでてから、こうじょうへ、いっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 3.016,
+  "voice": "Kore",
+  "text": "でも、ははは、うんどうかいに、こなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 4.864,
+  "voice": "Kore",
+  "text": "ごさいの、うんどうかい。おかあさんの、せきだけ、あいていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 6.762,
+  "voice": "Kore",
+  "text": "そのひの、ページを、さがした。せんきゅうひゃく、きゅうじゅうごねん、じゅうがつ、ようか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 2.773,
+  "voice": "Gacrux",
+  "text": "うんどうかい。いけなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 4.404,
+  "voice": "Gacrux",
+  "text": "こうじょうで、ナオの、しゃしんを、ずっと、みていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b10": {
+  "dur": 4.794,
+  "voice": "Gacrux",
+  "text": "かけっこ、いっとう、だったって。みたかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b11": {
+  "dur": 6.589,
+  "voice": "Kore",
+  "text": "ページに、しわくちゃの、しゃしん。たいそうふくの、ごさいの、わたし。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b12": {
+  "dur": 6.198,
+  "voice": "Kore",
+  "text": "こなかった、ははは、こうじょうで、わたしの、しゃしんを、みていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 3.292,
+  "voice": "Kore",
+  "text": "ははは、わたしを、すてて、いなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 3.503,
+  "voice": "Kore",
+  "text": "そのよる、おっとが、しろい、ふうとうを、だした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 4.719,
+  "voice": "Iapetus",
+  "text": "おかあさんから、あずかってた。にっきを、よんだら、わたしてって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 7.137,
+  "voice": "Gacrux",
+  "text": "ナオへ。おかあさんは、これから、いろんなことを、わすれていきます。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 3.853,
+  "voice": "Gacrux",
+  "text": "わすれるまえに、このにっきを、わたしたかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 5.816,
+  "voice": "Gacrux",
+  "text": "じゅうにがつ、じゅうはちにちの、ページは、おかあさんが、やぶりました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 7.336,
+  "voice": "Gacrux",
+  "text": "おもいだしたくない、よるでした。でも、あなたに、はなさないと、いけない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 2.878,
+  "voice": "Kore",
+  "text": "てがみは、そこで、おわっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 2.859,
+  "voice": "Kore",
+  "text": "つぎのひ、じゅうにがつ、じゅうしちにちの、よる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 2.619,
+  "voice": "Leda",
+  "text": "ママ…あつい…",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c10": {
+  "dur": 4.586,
+  "voice": "Kore",
+  "text": "こはるの、からだが、あつい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c11": {
+  "dur": 3.704,
+  "voice": "Kore",
+  "text": "たいおんけい。さんじゅうはってんきゅうど。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c12": {
+  "dur": 5.4,
+  "voice": "Kore",
+  "text": "あしたは、じゅうにがつ、じゅうはちにち。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 3.195,
+  "voice": "Schedar",
+  "text": "じかい。じゅうにがつ、じゅうはちにち。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
