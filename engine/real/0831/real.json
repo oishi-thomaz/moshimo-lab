@@ -1,0 +1,5 @@
+{
+  "scenes": ["car", "platform", "home"],
+  "ref": "m_stand",
+  "copy": []
+}
