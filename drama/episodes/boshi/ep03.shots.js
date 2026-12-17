@@ -220,7 +220,6 @@ const SHOTS = [
   // ── 1. 母のいない夜
   { at: 'a1', draw(g, lt, D0, S) { naoS(g, lt, D0, S, [], { back: nightBack, ...night, eyes: 'normal', brow: -0.2, mouth: 'line', look: 0.3 }); card(g, lt, '早川ナオ（36）', '3歳の娘の母親'); } },
   { at: 'a2', finish: { vignette: 0.55 }, draw(g, lt, D0) { nphone(g, lt, D0, feed(lt, FEED, { showAuthor: true, hiAuthor: inv(D0 * 0.4, D0 * 0.6, lt) })); tag(g, '記録した人：私の母', 540, 1110, { size: 36, bg: BS.red, color: '#fff', alpha: inv(D0 * 0.5, D0 * 0.7, lt) }); } },
-  { at: 'a3', finish: { vignette: 0.6 }, draw(g, lt, D0) { diaryShot(g, lt, D0, { entries: DIARY_APR }, { z0: 1.0, z1: 1.06 }); tag(g, '33年前の育児日記', 540, 200, { size: 40, bg: '#0b0d12', color: '#fff', alpha: inv(0.3, 0.6, lt) }); } },
   { at: 'a4', finish: { vignette: 0.6 }, draw(g, lt, D0) { notebooks(g, lt, D0); } },
   { at: 'a5', finish: { vignette: 0.65 }, draw(g, lt, D0, S) { naoS(g, lt, D0, S, [], { back: nightBack, ...night, eyes: 'narrow', brow: 0.3, mouth: 'line', look: -0.4, z0: 1.05, z1: 1.12 }); } },
   { at: 'a6', finish: { vignette: 0.75 }, draw(g, lt, D0) { aloneKid(g, lt, D0); tag(g, '33年前', 540, 200, { size: 38, bg: '#0b0d12', color: '#fff', alpha: inv(0.2, 0.5, lt) }); } },
