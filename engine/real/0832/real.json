@@ -1,0 +1,5 @@
+{
+  "scenes": ["juku1", "juku0", "dining", "park"],
+  "ref": "p_stand",
+  "copy": []
+}
