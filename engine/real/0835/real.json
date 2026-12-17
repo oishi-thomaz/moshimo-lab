@@ -1,0 +1,5 @@
+{
+  "scenes": ["house1", "house0", "city", "bus"],
+  "ref": "m_stand",
+  "copy": []
+}
