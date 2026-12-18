@@ -1,4 +1,4 @@
-"""0900t の人物（スーツの会社員の男・キャリーケースの女の人）。usage: sprites.py -- <samples> <scale> [only...]"""
+"""0840 の人物（スーツの会社員の男・キャリーケースの女の人）。usage: sprites.py -- <samples> <scale> [only...]"""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
 from spr import *

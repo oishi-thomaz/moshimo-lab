@@ -3,13 +3,13 @@ import { runStory, endCard, setTop, setHud, el } from '../story.js';
 import { S, cam, shot, chr, bob, breathe, pop, frames, makeGfx, $g, bub, wrap, loadReal } from '../real.js';
 import { planTimes } from '../scenes/fitness.js';
 
-// テスト（2026/12/18 ゆうと：儲かる系の路線を一回テストで）：もしも新大阪→品川ののぞみが満席だったら、1本でいくら儲かる？
-// 背景 engine/real/0900t/scenes.py（新幹線のホーム・満席の普通車）、人物 sprites.py（出張の会社員・旅行の女の人）
+// 2026/12/18 ゆうと：儲かる系の路線を一回テストで（もとは 0900t。予約のため 0840 に）：もしも新大阪→品川ののぞみが満席だったら、1本でいくら儲かる？
+// 背景 engine/real/0840/scenes.py（新幹線のホーム・満席の普通車）、人物 sprites.py（出張の会社員・旅行の女の人）
 // 数字：通常期・おとなの正規の値段（指定席 14,720円・自由席 13,870円・グリーン車 19,590円）、1,323席の編成（自由席 1・2号車 165席・グリーン車 200席）
 //       儲けは JR東海 2025年度（2026年3月期）連結の営業利益率 41.4% をあてはめた目安
 
 const GOLD = '#ffd27a', BLUE = '#8ac4ff', GREEN = '#7ff0a0', GRAY = '#c8ccd6';
-const DIR = '../assets/real0900t/';
+const DIR = '../assets/real0840/';
 const BG = ['platform', 'cabin'];
 const SP = ['m_stand', 'm_walk1', 'm_walk2', 'm_walk3', 'm_walk4', 'm_wow', 'm_point', 'm_think', 'm_happy', 'm_back',
   'w_walk1', 'w_walk2', 'w_walk3', 'w_walk4', 'w_stand', 'w_wow'];
@@ -217,7 +217,7 @@ const shots = P.shots.map(s => ({ ...s, f: wrap(s.f) }));
 loadReal(DIR, BG, SP).then(() => runStory({
   shots, subs: P.subs, duration: 65.0, camera: cam,
   meta: {
-    id: '0900t',
+    id: '0840',
     v2: true,
     hookLine: '新大阪のホーム。満席ののぞみの横で、売上の数字が回り出す。',
     series: 'お金のもしも',
