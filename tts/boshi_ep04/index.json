@@ -162,9 +162,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c4": {
-  "dur": 2.452,
+  "dur": 2.022,
   "voice": "Kore",
-  "text": "ちずアプリで、さがした。でてこない。",
+  "text": "けんさく、した。でてこない。",
   "model": "gemini-3.8-flash-tts"
  },
  "c5": {
