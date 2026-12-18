@@ -18,7 +18,7 @@ permissions:
 jobs:
   preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,6 +37,26 @@ jobs:
           path: cache/narr
           key: narr-preview-${{ github.run_id }}
           restore-keys: narr-
+      # リアル版の回（engine/real/<番号>/ がある回）は、素材を Blender で作る（real-assets の cache があればそれを使う）
+      - name: Real assets check
+        id: real
+        run: |
+          if [ -d "engine/real/${{ github.event.inputs.id }}" ]; then echo "on=1" >> "$GITHUB_OUTPUT"; else echo "on=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Real assets cache
+        if: steps.real.outputs.on == '1'
+        id: realcache
+        uses: actions/cache@v4
+        with:
+          path: engine/assets/real${{ github.event.inputs.id }}
+          key: real-${{ github.event.inputs.id }}-${{ hashFiles(format('engine/real/{0}/**', github.event.inputs.id)) }}
+      - uses: astral-sh/setup-uv@v6
+        if: steps.real.outputs.on == '1' && steps.realcache.outputs.cache-hit != 'true'
+      - name: Real assets (Blender)
+        if: steps.real.outputs.on == '1' && steps.realcache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null
+          uv venv -q -p 3.13 .venv-bpy && uv pip install -q -p .venv-bpy/bin/python bpy==5.3.1 pillow numpy
+          BPY=.venv-bpy/bin/python bash tools/real-assets.sh "${{ github.event.inputs.id }}"
       - name: Build video
         env:
           CHROME_PATH: /usr/bin/google-chrome

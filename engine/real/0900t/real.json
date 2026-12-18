@@ -1,0 +1,5 @@
+{
+  "scenes": ["platform", "cabin"],
+  "ref": "m_stand",
+  "copy": []
+}
