@@ -1,0 +1,5 @@
+{
+  "scenes": ["mess", "neat", "house", "train"],
+  "ref": "d_stand",
+  "copy": []
+}
