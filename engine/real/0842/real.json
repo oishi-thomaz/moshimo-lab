@@ -1,0 +1,5 @@
+{
+  "scenes": ["hall", "room", "dining"],
+  "ref": "p_stand",
+  "copy": []
+}
