@@ -1,0 +1,5 @@
+{
+  "scenes": ["gym", "gymE", "living"],
+  "ref": "m_stand",
+  "copy": []
+}

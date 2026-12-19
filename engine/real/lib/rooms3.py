@@ -92,13 +92,14 @@ def gym(light='morning'):
     # ネットとポール
     pole = mat('pole', (0.2, 0.3, 0.6), 0.3, 0.5)
     for x in (-3.15, 3.15):
-        cyl((x, 4.0, 0.78), 0.03, 1.55, pole, 16)
+        cyl((x, 4.0, 0.78), 0.035, 1.56, pole, 16)
         cyl((x, 4.0, 0.04), 0.16, 0.08, pole, 24)
-    cube((0, 4.0, 1.3), (6.3, 0.01, 0.04), mat('tape', (0.97, 0.97, 0.95), 0.6))
+    net = mat('net', (0.12, 0.12, 0.13), 0.7)
+    cube((0, 4.0, 1.52), (6.3, 0.02, 0.07), mat('tape', (0.97, 0.97, 0.95), 0.6))
     for i in range(32):
-        cube((-3.1 + i * 0.2, 4.0, 0.97), (0.008, 0.008, 0.66), net)
+        cube((-3.1 + i * 0.2, 4.0, 1.17), (0.012, 0.012, 0.7), net)
     for k in range(9):
-        cube((0, 4.0, 0.66 + k * 0.08), (6.3, 0.006, 0.006), net)
+        cube((0, 4.0, 0.82 + k * 0.08), (6.3, 0.01, 0.01), net)
     # 壁（下は木の腰壁・上は白）と高い窓
     wm = _wall((0.9, 0.89, 0.85))
     cube((0, 13.0, 4.0), (24, 0.2, 8), wm)
@@ -123,4 +124,4 @@ def gym(light='morning'):
     sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 2.2; sun.color = (1, 0.93, 0.8) if light == 'morning' else (1, 0.7, 0.45); sun.angle = R(2)
     so = bpy.data.objects.new('sun', sun); bpy.context.scene.collection.objects.link(so); so.rotation_euler = (R(60), 0, R(-120))
     area((0, -3, 2.0), 4, 60, (0.95, 0.97, 1.0), rot=(R(-80), 0, 0))
-    camera((0.6, -3.6, 1.5), (0.0, 6.0, 1.0), lens=28, fstop=6.0, focus=6.0)
+    camera((0.6, -2.4, 1.6), (0.0, 6.0, 0.55), lens=28, fstop=6.0, focus=6.0)
