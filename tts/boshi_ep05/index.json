@@ -24,15 +24,15 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a3": {
-  "dur": 3.785,
+  "dur": 4.883,
   "voice": "Kore",
-  "text": "そのページの、うらに、じが、すけていた。",
+  "text": "そのページの、うらに、もじが、すけていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "a4": {
-  "dur": 5.726,
+  "dur": 4.41,
   "voice": "Kore",
-  "text": "インクが、あたらしい。いまの、ははの、じ。",
+  "text": "インクが、あたらしい。いまの、ははが、かいた、もじ。",
   "model": "gemini-3.8-flash-tts"
  },
  "a5": {
@@ -60,9 +60,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a9": {
-  "dur": 2.046,
+  "dur": 2.716,
   "voice": "Iapetus",
-  "text": "よんだ。れいじ、ごじゅうにふん。",
+  "text": "きゅうきゅうしゃ、よんだ。れいじ、ごじゅうにふん。",
   "model": "gemini-3.8-flash-tts"
  },
  "a10": {
@@ -126,9 +126,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b7": {
-  "dur": 6.385,
+  "dur": 4.652,
   "voice": "Kore",
-  "text": "ははは、いまも、さんじゅうさんねんまえの、よるに、いる。",
+  "text": "ははが、いるのは、いまも、さんじゅうさんねんまえの、よる。",
   "model": "gemini-3.8-flash-tts"
  },
  "b8": {
@@ -156,9 +156,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c0": {
-  "dur": 4.838,
+  "dur": 5.005,
   "voice": "Kore",
-  "text": "はははさんじゅうさんねんかん、このもうふを、すてなかった。",
+  "text": "ははが、さんじゅうさんねんかん、すてられなかった、もうふ。",
   "model": "gemini-3.8-flash-tts"
  },
  "c1": {
@@ -192,9 +192,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c6": {
-  "dur": 0.408,
+  "dur": 1.895,
   "voice": "Gacrux",
-  "text": "ナオ？",
+  "text": "ナオ、なの？",
   "model": "gemini-3.8-flash-tts"
  },
  "c7": {
@@ -216,7 +216,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c10": {
-  "dur": 4.403,
+  "dur": 4.598,
   "voice": "Kore",
   "text": "さいごの、きろくを、かいたのは、ばあば、じゃない。わたし。",
   "model": "gemini-3.8-flash-tts"
@@ -234,9 +234,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c13": {
-  "dur": 2.307,
+  "dur": 2.7,
   "voice": "Leda",
-  "text": "ばあば、じゅうまで、かぞえられるよ！",
+  "text": "ばあば！ じゅうまで、かぞえられるよ！",
   "model": "gemini-3.8-flash-tts"
  },
  "x1": {
