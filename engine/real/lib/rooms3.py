@@ -129,7 +129,7 @@ def gym(light='morning'):
 
 def jikka(mode='mess'):
     """お正月の実家の和室（こたつ・みかん・左にふすまの押し入れ・奥に障子の昼の光）。
-    mode＝mess（押し入れが開いて 荷物があふれている）/ neat（荷物が段ボールに詰められて 押し入れの前にきちんと積んである）"""
+    mode＝mess（押し入れが開いて 荷物があふれている）/ neat（荷物が段ボールに詰められて 押し入れの前にきちんと積んである）/ plain（ふすまを閉めた ふつうの和室）"""
     world((0.5, 0.48, 0.45), 0.35)
     plane((0, 0, 0), (10, 10), noisy(mat('tatami', (0.62, 0.56, 0.36), 0.8), 80, 0.06, 0.05))
     for i in range(-5, 6):
@@ -151,7 +151,7 @@ def jikka(mode='mess'):
     fus = noisy(mat('fusuma', (0.88, 0.84, 0.74), 0.7), 30, 0.03, 0.02)
     cube((-2.33, 1.0, 1.0), (0.03, 2.0, 2.0), mat('oshi_in', (0.25, 0.2, 0.15), 0.8))
     cube((-2.3, 0.5, 1.0), (0.03, 0.98, 1.95), fus)
-    if mode == 'neat':
+    if mode in ('neat', 'plain'):
         cube((-2.3, 1.5, 1.0), (0.03, 0.98, 1.95), fus)
     cube((-2.31, 1.0, 1.0), (0.04, 2.02, 0.03), shf)   # 中段
     cube((-2.31, 1.0, 2.0), (0.04, 2.04, 0.06), shf)
@@ -163,7 +163,7 @@ def jikka(mode='mess'):
             x = -2.1 + random.uniform(0, 0.9); y = 0.9 + random.uniform(-0.4, 0.9); z = random.uniform(0.1, 0.9) if x < -1.8 else random.uniform(0.08, 0.35)
             s = (random.uniform(0.2, 0.5), random.uniform(0.2, 0.5), random.uniform(0.12, 0.35))
             cube((x, y, z), s, fabric('stuff%d' % (i % 6), cols[i % 6], 0.8, 200), bev=0.03, rot=(0, 0, random.uniform(-0.6, 0.6)))
-    else:
+    elif mode == 'neat':
         for i in range(6):    # 段ボールにきちんと詰めて積む
             x = -1.95 + (i % 2) * 0.48; y = 1.1 + (i // 4) * 0.5; z = 0.2 + ((i // 2) % 2) * 0.4
             cube((x, y, z), (0.45, 0.45, 0.38), box_m[i % 3], bev=0.01)
