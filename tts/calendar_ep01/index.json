@@ -6,7 +6,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "k2": {
-  "dur": 4.192,
+  "dur": 5.145,
   "voice": "Leda",
   "text": "ママ、じゅうにがつ、さんじゅうにちに、いなくなるの？",
   "model": "gemini-3.8-flash-tts"
@@ -84,7 +84,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a12": {
-  "dur": 4.845,
+  "dur": 5.824,
   "voice": "Aoede",
   "text": "おっとの、アカウントで、おっとじゃない、だれかが、かいている。",
   "model": "gemini-3.8-flash-tts"
@@ -144,9 +144,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b9": {
-  "dur": 2.66,
+  "dur": 1.88,
   "voice": "Umbriel",
-  "text": "え？だから、うったって。",
+  "text": "え？ だから、うった、って。",
   "model": "gemini-3.8-flash-tts"
  },
  "b10": {
@@ -180,9 +180,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c2": {
-  "dur": 3.054,
+  "dur": 3.473,
   "voice": "Aoede",
-  "text": "どようび。レンを、ははに、あずけて、どうぶつえんへ。",
+  "text": "どようび。レンを、じっかに、あずけて、どうぶつえんへ。",
   "model": "gemini-3.8-flash-tts"
  },
  "c3": {
@@ -216,7 +216,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c8": {
-  "dur": 3.769,
+  "dur": 4.927,
   "voice": "Aoede",
   "text": "おっとは、しらない、おんなのこの、パパ、だった。",
   "model": "gemini-3.8-flash-tts"
