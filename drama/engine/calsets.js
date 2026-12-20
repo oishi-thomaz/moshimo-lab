@@ -1,0 +1,186 @@
+// 「家族カレンダー」の場面：架空の家族カレンダーアプリ「いえごよみ」（実在のアプリのロゴ・色に似せない）の月の画面・予定の詳しい画面・
+//   予定の一覧・ログイン中の端末、夜のリビング、動物園の入口（大きな時計）
+import { W, H, clamp, lerp, inv, ease, easeOut, rng, rr, fillRR, circ, ell, poly, line, vgrad, glow, rgba, mix, text, FONT, SERIF } from './core.js';
+import { toneRect } from './noir.js';
+
+export const CL = {
+  app: '#4aa8ff', app2: '#2a86e0', soft: '#e7f2fd', bg: '#f3f5f8', text: '#17181c', sub: '#70747e', red: '#ff4b55', line: '#e3e6eb',
+  mama: '#ff8fb1', papa: '#3fbf9f', fam: '#4aa8ff', ren: '#f2b33d', night: '#0b1220',
+};
+// 子ども（レン・5歳）。アオイ（12）は大人の close を小さめに使う
+export const KIDS = {
+  ren: { hair: 'messy', hairC: '#2a1c16', top: '#f2b33d', top2: '#d89a28', bottom: '#3a4a6a', shoes: '#eee', tall: 0.62, cheek: 0.35 },
+};
+
+// ---------- アプリのアイコン（青い角丸に白いカレンダー。上に家の屋根） ----------
+export function appIcon(g, x, y, r) {
+  fillRR(g, x - r, y - r, r * 2, r * 2, r * 0.45, CL.app);
+  fillRR(g, x - r * 0.55, y - r * 0.32, r * 1.1, r * 0.9, r * 0.12, '#fff');
+  poly(g, [[x - r * 0.68, y - r * 0.3], [x, y - r * 0.78], [x + r * 0.68, y - r * 0.3]], '#fff');
+  for (let i = 0; i < 3; i++) for (let k = 0; k < 2; k++) fillRR(g, x - r * 0.4 + i * r * 0.3, y - r * 0.08 + k * r * 0.3, r * 0.2, r * 0.18, r * 0.04, i === 2 && k === 1 ? CL.red : rgba(CL.app, 0.55));
+}
+// アプリの上の帯
+function header(p, w, title, { back = true, sub = null } = {}) {
+  fillRR(p, 0, 0, w, 140, 0, CL.app);
+  if (back) text(p, '‹', 36, 72, { size: 64, color: '#fff', weight: 500 });
+  text(p, title, w / 2, sub ? 56 : 72, { size: 36, color: '#fff', weight: 900 });
+  if (sub) text(p, sub, w / 2, 104, { size: 24, color: 'rgba(255,255,255,.85)', weight: 700 });
+}
+const ringP = (p, x, y, rx, ry, k, lw = 6) => { if (k <= 0) return; p.save(); p.globalAlpha = clamp(k); p.lineWidth = lw; p.strokeStyle = CL.red; p.beginPath(); p.ellipse(x, y, rx, ry, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(k * 1.2)); p.stroke(); p.restore(); };
+
+// ---------- 月の画面（2026年12月。1日は火曜）。events＝{日: [{s, c}]}。hi＝赤く囲む日、sel＝下に出す日の予定 ----------
+export function monthView(p, w, h, { t = 9, events = {}, hi = -1, hiK = 0, sel = null, selRows = [], newDay = -1, newK = 1 } = {}) {
+  p.fillStyle = '#fff'; p.fillRect(0, 0, w, h);
+  header(p, w, 'いえごよみ', { back: false, sub: '松井家' });
+  text(p, '2026年 12月', 40, 196, { size: 40, color: CL.text, align: 'left', weight: 900 });
+  // メンバーの色
+  [['ママ', CL.mama], ['パパ', CL.papa], ['家族', CL.fam]].forEach(([s, c], i) => { circ(p, w - 300 + i * 100, 196, 11, c); text(p, s, w - 284 + i * 100, 197, { size: 22, color: CL.sub, align: 'left', weight: 800 }); });
+  const cw = w / 7, top = 250, chh = 90;
+  '日月火水木金土'.split('').forEach((d, i) => text(p, d, cw * i + cw / 2, top, { size: 24, color: i === 0 ? CL.red : i === 6 ? CL.app2 : CL.sub, weight: 800 }));
+  line(p, 0, top + 24, w, top + 24, 2, CL.line);
+  for (let i = 0; i < 35; i++) {
+    const day = i - 1, col = i % 7, row = Math.floor(i / 7); // 12月1日＝火（i=2）
+    const x = col * cw, y = top + 30 + row * chh;
+    if (row > 0) line(p, 0, y, w, y, 1.5, CL.line);
+    if (day < 1 || day > 31) { text(p, String(day < 1 ? 29 + i : day - 31), x + 18, y + 22, { size: 22, color: '#c8ccd3', align: 'left', weight: 700 }); continue; }
+    const today = day === 17;
+    if (today) circ(p, x + 30, y + 22, 18, CL.app);
+    text(p, String(day), x + 30, y + 23, { size: 22, color: today ? '#fff' : col === 0 ? CL.red : CL.text, weight: 800 });
+    const ev = events[day] || [];
+    ev.forEach((e, k) => {
+      const a = e.t != null ? clamp((t - e.t) / 0.3) : 1; if (a <= 0) return;
+      p.save(); p.globalAlpha = a; const ey = y + 38 + k * 26;
+      fillRR(p, x + 4, ey, cw - 8, 22, 6, e.c || CL.fam);
+      p.save(); p.beginPath(); p.rect(x + 6, ey, cw - 12, 22); p.clip(); text(p, e.s, x + 8, ey + 12, { size: 16, color: '#fff', align: 'left', weight: 800 }); p.restore();
+      p.restore();
+    });
+    if (day === newDay && newK > 0) { p.save(); p.globalAlpha = clamp(newK) * (0.5 + 0.4 * Math.sin(t * 7)); fillRR(p, x + 2, y + 2, cw - 4, chh - 4, 10, 'rgba(255,75,85,.16)'); p.restore(); }
+    if (day === hi) ringP(p, x + cw / 2, y + chh / 2, cw * 0.62, chh * 0.56, hiK, 6);
+  }
+  // 下：選んだ日の予定
+  if (sel) {
+    const y0 = top + 30 + 5 * chh + 12; fillRR(p, 0, y0, w, h - y0, 0, CL.bg);
+    text(p, sel, 36, y0 + 28, { size: 26, color: CL.sub, align: 'left', weight: 800 });
+    selRows.forEach((r, k) => {
+      const a = r.t != null ? clamp((t - r.t) / 0.3) : 1; if (a <= 0) return;
+      p.save(); p.globalAlpha = a; const yy = y0 + 52 + k * 88;
+      fillRR(p, 24, yy, w - 48, 80, 18, '#fff'); fillRR(p, 24, yy, 14, 80, 7, r.c || CL.fam);
+      text(p, r.s, 60, yy + 30, { size: 32, color: r.red ? CL.red : CL.text, align: 'left', weight: 900 });
+      text(p, r.sub || '', 60, yy + 64, { size: 22, color: CL.sub, align: 'left', weight: 700 });
+      p.restore();
+    });
+  }
+}
+
+// ---------- 予定の詳しい画面（下に 入れた人・入れた時間） ----------
+export function eventDetail(p, w, h, { e = {}, authorK = 0, timeK = 0, t = 9 } = {}) {
+  p.fillStyle = CL.bg; p.fillRect(0, 0, w, h);
+  header(p, w, '予定');
+  fillRR(p, 24, 170, w - 48, 360, 24, '#fff');
+  fillRR(p, 24, 170, 16, 360, 8, e.c || CL.papa);
+  text(p, e.date || '12月30日（水）', 64, 222, { size: 30, color: CL.sub, align: 'left', weight: 800 });
+  text(p, e.when || '終日', w - 60, 222, { size: 28, color: CL.sub, align: 'right', weight: 800 });
+  const lines = String(e.title || '').split('\n');
+  lines.forEach((s, k) => text(p, s, 64, 300 + k * 72, { size: lines.length > 1 ? 54 : 58, color: e.red ? CL.red : CL.text, align: 'left', weight: 900 }));
+  text(p, e.memo || 'メモなし', 64, 480, { size: 26, color: '#a0a4ad', align: 'left', weight: 700 });
+  // 入れた人・入れた時間
+  const row = (y, label, val, k, vc) => {
+    fillRR(p, 24, y, w - 48, 110, 22, '#fff');
+    if (k > 0) { p.save(); p.globalAlpha = clamp(k) * (0.6 + 0.25 * Math.sin(t * 6)); fillRR(p, 24, y, w - 48, 110, 22, 'rgba(255,75,85,.14)'); p.lineWidth = 4; p.strokeStyle = CL.red; rr(p, 24, y, w - 48, 110, 22); p.stroke(); p.restore(); }
+    text(p, label, 56, y + 56, { size: 30, color: CL.sub, align: 'left', weight: 800 });
+    text(p, val, w - 56, y + 56, { size: 38, color: k > 0 ? CL.red : vc || CL.text, align: 'right', weight: 900 });
+  };
+  row(560, '入れた人', e.author || 'パパ', authorK);
+  if (e.author !== 'ママ') { circ(p, w - 56 - 36 * (e.author || 'パパ').length - 46, 615, 26, CL.papa); text(p, 'パ', w - 56 - 36 * (e.author || 'パパ').length - 46, 617, { size: 26, color: '#fff', weight: 900 }); }
+  row(690, '入れた時間', e.created || '12月17日 午前2:14', timeK);
+}
+
+// ---------- 予定の一覧（入れた人と時間つき）。rows＝[{date, s, who, at, c, t}]。hi＝光らせる行 ----------
+export function eventList(p, w, h, { t = 9, rows = [], hi = -1, hiK = 1, scroll = 0, title = 'パパが入れた予定', sub = null } = {}) {
+  p.fillStyle = CL.bg; p.fillRect(0, 0, w, h);
+  let y = 170 - scroll;
+  rows.forEach((r, i) => {
+    const a = r.t != null ? clamp((t - r.t) / 0.25) : 1; if (a <= 0) { y += 140; return; }
+    p.save(); p.globalAlpha = a; p.translate(0, (1 - a) * 20);
+    if (i === hi && hiK > 0) { p.save(); p.globalAlpha *= clamp(hiK) * (0.45 + 0.3 * Math.sin(t * 6)); fillRR(p, 12, y - 10, w - 24, 144, 26, CL.red); p.restore(); }
+    fillRR(p, 24, y, w - 48, 124, 22, '#fff'); fillRR(p, 24, y, 14, 124, 7, r.c || CL.papa);
+    text(p, r.date, 62, y + 36, { size: 26, color: CL.sub, align: 'left', weight: 800 });
+    text(p, r.s, 62, y + 84, { size: 38, color: r.red ? CL.red : CL.text, align: 'left', weight: 900 });
+    text(p, `${r.who || 'パパ'}・${r.at || '午前2:14'}`, w - 50, y + 36, { size: 24, color: (r.at || '').startsWith('午前') ? CL.red : CL.sub, align: 'right', weight: 800 });
+    p.restore(); y += 140;
+  });
+  header(p, w, title, { sub });
+}
+
+// ---------- ログイン中の端末。hi＝光らせる行 ----------
+export function deviceList(p, w, h, { t = 9, hi = -1, hiK = 0, last = '今日 午前2:14' } = {}) {
+  p.fillStyle = CL.bg; p.fillRect(0, 0, w, h);
+  header(p, w, 'ログイン中の端末');
+  text(p, 'パパ（松井ダイスケ）のアカウント', 40, 200, { size: 28, color: CL.sub, align: 'left', weight: 800 });
+  const rows = [['ダイスケのスマホ', '今日 午前7:02', false], ['古いスマホ', `最後の利用　${last}`, true]];
+  rows.forEach(([nm, sub, old], i) => {
+    const y = 240 + i * 170; const a = clamp((t - i * 0.25) / 0.3); if (a <= 0) return;
+    p.save(); p.globalAlpha = a;
+    fillRR(p, 24, y, w - 48, 150, 24, '#fff');
+    if (i === hi && hiK > 0) { p.save(); p.globalAlpha *= clamp(hiK) * (0.6 + 0.25 * Math.sin(t * 6)); fillRR(p, 24, y, w - 48, 150, 24, 'rgba(255,75,85,.12)'); p.lineWidth = 5; p.strokeStyle = CL.red; rr(p, 24, y, w - 48, 150, 24); p.stroke(); p.restore(); }
+    // スマホの絵
+    fillRR(p, 60, y + 30, 54, 92, 10, old ? '#8a8e96' : '#2a2e36'); fillRR(p, 66, y + 38, 42, 72, 6, old ? '#c8ccd2' : '#6aa8e8');
+    if (old) line(p, 70, y + 50, 100, y + 96, 3, 'rgba(60,60,60,.6)');
+    text(p, nm, 140, y + 56, { size: 38, color: CL.text, align: 'left', weight: 900 });
+    text(p, sub, 140, y + 106, { size: 28, color: old && i === hi && hiK > 0 ? CL.red : CL.sub, align: 'left', weight: 800 });
+    p.restore();
+  });
+}
+
+// ---------- 夜のリビング（スマホの充電・カウンター。時計 2:14） ----------
+export function livingNight(g, { t = 0, clock = '2:14', glowA = 1, chargeK = 1 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#121a2a'], [1, '#05070c']]);
+  // 窓（街灯の青）
+  fillRR(g, 90, 160, 420, 560, 8, '#0f1828'); vgrad(g, 100, 170, 400, 540, [[0, 'rgba(120,150,210,.22)'], [1, 'rgba(60,80,120,.05)']]);
+  line(g, 300, 160, 300, 720, 8, '#1c2436'); line(g, 90, 440, 510, 440, 8, '#1c2436');
+  // 壁の時計（デジタル）
+  fillRR(g, 640, 260, 320, 130, 16, '#0a0d14'); g.save(); g.shadowColor = 'rgba(120,180,255,.8)'; g.shadowBlur = 20; text(g, clock, 800, 328, { size: 84, color: '#9cc8ff', weight: 700, font: '"DejaVu Sans Mono", monospace' }); g.restore();
+  // カウンター
+  fillRR(g, -40, 960, W + 80, 60, 6, '#2a2a30'); vgrad(g, -40, 1020, W + 80, 960, [[0, '#1a1a20'], [1, '#08080c']]);
+  // 充電中のスマホ
+  if (chargeK > 0) {
+    g.save(); g.globalAlpha = chargeK; fillRR(g, 560, 910, 150, 60, 10, '#0c0e14'); circ(g, 690, 940, 6, '#3fdc7a'); line(g, 710, 940, 900, 990, 5, '#e8e8ea'); g.restore();
+  }
+  if (glowA > 0) glow(g, 640, 940, 300, 'rgba(110,160,255,1)', 0.12 * glowA);
+}
+
+// ---------- 動物園の入口（昼。大きな時計の柱・アーチ・木） ----------
+export function zooGate(g, { t = 0, dim = 0, clock = 10 } = {}) {
+  vgrad(g, -300, -300, W + 600, 1300, [[0, mix('#9cc8ec', '#4a5a70', dim)], [1, mix('#dfeef6', '#6a7480', dim)]]);
+  // 遠くの木
+  for (let i = 0; i < 9; i++) { const x = i * 140 - 40, y = 820 + (i % 3) * 20; ell(g, x, y, 120, 110, mix(i % 2 ? '#6a9a5a' : '#5a8a4c', '#2a3a2a', dim)); }
+  // アーチ
+  const ac = mix('#e8dcc4', '#5a5448', dim);
+  fillRR(g, 60, 520, 80, 520, 10, ac); fillRR(g, 940, 520, 80, 520, 10, ac);
+  fillRR(g, 40, 440, 1000, 120, 20, mix('#3a7a5a', '#1a3020', dim));
+  text(g, 'みどりが丘 動物公園', 540, 500, { size: 58, color: mix('#fff8e8', '#999', dim), weight: 900 });
+  // 動物の飾り（ゾウ・キリンの影絵）
+  ell(g, 200, 420, 70, 46, ac); circ(g, 140, 410, 34, ac); line(g, 112, 420, 100, 470, 14, ac);
+  line(g, 880, 440, 900, 330, 18, ac); ell(g, 905, 320, 30, 18, ac); ell(g, 860, 430, 50, 34, ac);
+  // 地面
+  vgrad(g, -300, 1040, W + 600, 1200, [[0, mix('#d8ccb4', '#4a463e', dim)], [1, mix('#b8aa90', '#2a2824', dim)]]);
+  for (let i = 0; i < 7; i++) line(g, -100 + i * 200, 1040, -400 + i * 300, H + 300, 3, 'rgba(120,100,70,.18)');
+  // 大きな時計の柱（右手前。看板にかからない高さ）
+  const cx = 915, cy = 760, cr = 92;
+  fillRR(g, cx - 15, cy, 30, 1120 - cy, 6, mix('#4a4a50', '#222', dim));
+  circ(g, cx, cy, cr, mix('#f4f0e6', '#666', dim)); g.lineWidth = 10; g.strokeStyle = mix('#3a3a40', '#222', dim); g.beginPath(); g.arc(cx, cy, cr, 0, Math.PI * 2); g.stroke();
+  for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; line(g, cx + Math.sin(a) * cr * 0.8, cy - Math.cos(a) * cr * 0.8, cx + Math.sin(a) * cr * 0.9, cy - Math.cos(a) * cr * 0.9, 5, '#3a3a40'); }
+  const ha = (clock % 12) / 12 * Math.PI * 2, ma = (clock % 1) * Math.PI * 2;
+  line(g, cx, cy, cx + Math.sin(ha) * cr * 0.5, cy - Math.cos(ha) * cr * 0.5, 9, '#222'); line(g, cx, cy, cx + Math.sin(ma) * cr * 0.76, cy - Math.cos(ma) * cr * 0.76, 6, '#222');
+  if (dim > 0) { g.fillStyle = `rgba(10,12,20,${dim * 0.35})`; g.fillRect(-300, -300, W + 600, H + 600); }
+}
+
+// ---------- 遠くの人ごみ（入口の前を行き交う影） ----------
+export function crowd(g, t, { n = 10, y = 1120, a = 0.55, seed = 3 } = {}) {
+  const R = rng(seed); g.save(); g.globalAlpha = a;
+  for (let i = 0; i < n; i++) {
+    const sp = (R() - 0.5) * 60, x = ((R() * 1300 + t * sp) % 1300 + 1300) % 1300 - 110, s = 0.55 + R() * 0.25, c = mix('#5a5a68', '#8a8070', R());
+    fillRR(g, x - 30 * s, y - 230 * s, 60 * s, 150 * s, 24 * s, c); circ(g, x, y - 260 * s, 30 * s, c); fillRR(g, x - 22 * s, y - 90 * s, 44 * s, 90 * s, 10 * s, mix(c, '#222', 0.4));
+  }
+  g.restore();
+}
