@@ -1,0 +1,260 @@
+{
+ "k1": {
+  "dur": 5.897,
+  "voice": "Aoede",
+  "text": "おっとと、きょうゆうしている、かぞくカレンダーに、わたしが、いれていない、よてい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 4.192,
+  "voice": "Leda",
+  "text": "ママ、じゅうにがつ、さんじゅうにちに、いなくなるの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 6.416,
+  "voice": "Aoede",
+  "text": "じゅうにがつ、さんじゅうにち。ママが、いなくなる、ひ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 3.522,
+  "voice": "Aoede",
+  "text": "まついチカ、さんじゅうよんさい。むすこのレンは、ごさい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 3.945,
+  "voice": "Aoede",
+  "text": "かぞくのよていは、ぜんぶ、このアプリ。おっとと、ふたりで、いれている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 6.911,
+  "voice": "Aoede",
+  "text": "ほいくえんの、はっぴょうかい。おっとの、しゅっちょう。じゅうにがつ、さんじゅうにちは、かぞくで、おんせん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 2.866,
+  "voice": "Aoede",
+  "text": "そのひに、もうひとつ、よていが、ふえていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 2.31,
+  "voice": "Aoede",
+  "text": "ダイスケ、これ、いれた？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 3.115,
+  "voice": "Umbriel",
+  "text": "おれじゃないよ。なにそれ、こわっ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 4.53,
+  "voice": "Aoede",
+  "text": "レンは、ひらがなが、よめる。ずっと、わたしのてを、はなさない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 3.211,
+  "voice": "Aoede",
+  "text": "よていを、いれたひとは、パパ。おっとの、アカウント。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 5.11,
+  "voice": "Aoede",
+  "text": "いれたじかんは、よなかの、にじ、じゅうよんぷん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 3.439,
+  "voice": "Aoede",
+  "text": "そのじかん、おっとは、わたしのとなりで、ねていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a11": {
+  "dur": 3.564,
+  "voice": "Aoede",
+  "text": "おっとのスマホは、あさまで、リビングで、じゅうでんしていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a12": {
+  "dur": 4.845,
+  "voice": "Aoede",
+  "text": "おっとの、アカウントで、おっとじゃない、だれかが、かいている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 5.326,
+  "voice": "Aoede",
+  "text": "よなかのにじ、おっとの、アカウントで、だれかが、かいた、よてい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 4.35,
+  "voice": "Aoede",
+  "text": "さかのぼると、じゅういちがつから。どれも、よなかに、はいっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 5.766,
+  "voice": "Schedar",
+  "text": "さんしゃめんだん。ピアノの、はっぴょうかい。せいふくの、さいすん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 3.657,
+  "voice": "Aoede",
+  "text": "レンは、ごさい。どれも、レンの、よていじゃ、ない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 6.505,
+  "voice": "Aoede",
+  "text": "ちゅうがくの、せいふく。しょうがく、ろくねんせい、くらいの、こどもの、よてい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 3.458,
+  "voice": "Aoede",
+  "text": "ログインちゅうの、たんまつ。おっとのスマホと、もう、いちだい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 5.875,
+  "voice": "Schedar",
+  "text": "ふるいスマホ。さいごのりよう、ごぜん、にじ、じゅうよんぷん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 3.972,
+  "voice": "Aoede",
+  "text": "にねんまえ、おっとは、いった。ふるいスマホは、うったって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 2.256,
+  "voice": "Aoede",
+  "text": "まえのスマホって、どうした？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 2.66,
+  "voice": "Umbriel",
+  "text": "え？だから、うったって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b10": {
+  "dur": 3.191,
+  "voice": "Aoede",
+  "text": "そして、じゅうにがつ、じゅうくにち、どようび。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b11": {
+  "dur": 1.615,
+  "voice": "Schedar",
+  "text": "パパと、どうぶつえん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b12": {
+  "dur": 4.942,
+  "voice": "Aoede",
+  "text": "このこは、おっとを、パパと、よんでいる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 2.952,
+  "voice": "Aoede",
+  "text": "おっとを、パパとよぶ、しらない、こども。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 2.773,
+  "voice": "Umbriel",
+  "text": "ごめん、どよう、きゅうじつ、しゅっきんに、なった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 3.054,
+  "voice": "Aoede",
+  "text": "どようび。レンを、ははに、あずけて、どうぶつえんへ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 3.477,
+  "voice": "Aoede",
+  "text": "あさ、じゅうじ。いりぐちの、おおきな、とけいの、まえ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 5.796,
+  "voice": "Aoede",
+  "text": "おっとが、いた。きゅうじつ、しゅっきんの、はずの、おっとが。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 5.064,
+  "voice": "Aoede",
+  "text": "となりに、あかいコートの、おんなのこ。しょうがく、ろくねんせい、くらい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 2.746,
+  "voice": "Achernar",
+  "text": "パパ、はやく！ペンギン、おわっちゃう！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 2.266,
+  "voice": "Aoede",
+  "text": "おっとは、みたことのない、かおで、わらった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 3.769,
+  "voice": "Aoede",
+  "text": "おっとは、しらない、おんなのこの、パパ、だった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 3.21,
+  "voice": "Aoede",
+  "text": "おっとが、はなれたとき、おんなのこが、こっちを、みた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 5.295,
+  "voice": "Aoede",
+  "text": "てに、スマホ。おっとの、ふるい、スマホ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 1.735,
+  "voice": "Achernar",
+  "text": "…チカさん、ですよね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 2.011,
+  "voice": "Achernar",
+  "text": "カレンダー、みてくれたんだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d5": {
+  "dur": 2.292,
+  "voice": "Aoede",
+  "text": "このこは、わたしを、しっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.391,
+  "voice": "Schedar",
+  "text": "じかい。パパ。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
