@@ -42,7 +42,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a5": {
-  "dur": 4.256,
+  "dur": 2.641,
   "voice": "Aoede",
   "text": "ダイスケ。このこ、だれ？",
   "model": "gemini-3.8-flash-tts"
@@ -180,9 +180,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c5": {
-  "dur": 7.986,
+  "dur": 5.965,
   "voice": "Aoede",
-  "text": "じゅうにがつ、さんじゅうにちに、いなくなるのは、このこの、ママ。",
+  "text": "じゅうにがつ、さんじゅうにち。いなくなるのは、このこの、ママ。",
   "model": "gemini-3.8-flash-tts"
  },
  "c6": {
@@ -192,9 +192,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c7": {
-  "dur": 7.917,
+  "dur": 5.022,
   "voice": "Achernar",
-  "text": "ママ、じゅうにがつ、さんじゅうにちに、わたしを、おいて、いなくなるの。",
+  "text": "ママ、さんじゅうにちに、わたしを、おいて、いなくなるの。",
   "model": "gemini-3.8-flash-tts"
  },
  "c8": {
