@@ -116,7 +116,7 @@ const SHOTS = [
   { at: 'title', noSubs: true, finish: { vignette: 0.55, grainA: 0.1 }, draw(g, lt) { bg(g, '#030405', '#08090c'); cover(g, lt); } },
 
   // ── 1. エリカのアパート
-  { at: 'a1', finish: { vignette: 0.5 }, draw(g, lt, D0) { deskBg(g); g.save(); cam(g, { x: 540, y: 760, z: slow(lt, D0, 1.0, 1.08) }); coatPhoto(g, 540, 690, 560, 720, 12, -0.03); g.restore(); label(g, lt, '夫の娘　アオイ（12）', { bg: '#b02a32', t0: D0 * 0.5 }); } },
+  { at: 'a1', finish: { vignette: 0.5 }, draw(g, lt, D0) { deskBg(g); g.save(); cam(g, { x: 540, y: 760, z: slow(lt, D0, 1.0, 1.08) }); coatPhoto(g, 540, 640, 500, 640, 12, -0.03); g.restore(); label(g, lt, '夫の娘　アオイ（12）', { bg: '#b02a32', t0: D0 * 0.5 }); } },
   { at: 'a2', finish: { vignette: 0.6 }, draw(g, lt, D0) { nphone(g, lt, D0, (p, w, h) => eventDetail(p, w, h, { e: MAMA, authorK: 0, t: lt }), { y: lerp(960, 860, ease(clamp(lt / D0))), z0: 1.0, z1: 1.16 }); } },
   { at: 'a3', finish: { vignette: 0.45 }, draw(g, lt, D0) { g.save(); cam(g, { x: lerp(540, 470, ease(clamp(lt / D0))), y: 900, z: slow(lt, D0, 1.0, 1.2) }); aptOutside(g, { t: lt, dusk: 0.05 }); figure(g, P.chika, { x: 420, y: 1420, s: 0.95, turn: 0.2, lightFrom: 'right' }); g.restore(); label(g, lt, '次の日', { t0: 0.2 }); } },
   { at: 'a4', finish: { vignette: 0.45 }, draw(g, lt, D0, S) { faceS(g, lt, D0, S, 'erika', ['a4'], { back: doorBack, ...door, eyes: 'normal', brow: 0, look: 0, mouth: 'line', lightFrom: 'left', z0: 1.0, z1: 1.08 }); } },
