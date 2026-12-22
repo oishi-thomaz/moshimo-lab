@@ -12,7 +12,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "k3": {
-  "dur": 4.862,
+  "dur": 5.261,
   "voice": "Aoede",
   "text": "あいては、おっとの、じゅうにさいの、むすめの、ははおや。",
   "model": "gemini-3.8-flash-tts"
@@ -36,9 +36,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a4": {
-  "dur": 2.144,
+  "dur": 1.274,
   "voice": "Vindemiatrix",
-  "text": "…チカさん、ですよね。",
+  "text": "チカさん、ですよね。",
   "model": "gemini-3.8-flash-tts"
  },
  "a5": {
@@ -186,7 +186,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c8": {
-  "dur": 4.667,
+  "dur": 6.109,
   "voice": "Aoede",
   "text": "カレンダーに、まだ、のこっていた。アオイ、パパの、いえへ。",
   "model": "gemini-3.8-flash-tts"
