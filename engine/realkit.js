@@ -167,8 +167,10 @@ export const three = f => [0, 1, 2].map(i => (t, d) => f(t + i * d, 3 * d));
 export function film({ dir, bg, sp, extra = {}, bubs = {}, css = '', html: h = '', ids = [], shot0, plan, narr = {}, send, note, src, meta, start = 3.0 }) {
   makeGfx({ bubs, css: CSS + css, html: HTML + h, ids: [...IDS, ...ids] });
   const texts = plan.map(p => p[0]);
-  const NARR = { ...autoNarr(texts), '日本': 'にほん', '1か月後': 'いっかげつご', '1日目': 'いちにちめ', '1週間後': 'いっしゅうかんご', '2週間後': 'にしゅうかんご', '結果：': '結果、', '本音': 'ほんね', ...narr };
-  const P = planTimes(plan, { shot0, endCard, start, end: 61.6, narr: NARR });
+  const N0 = { ...autoNarr(texts), '日本': 'にほん', '1か月後': 'いっかげつご', '1日目': 'いちにちめ', '1週間後': 'いっしゅうかんご', '2週間後': 'にしゅうかんご', '結果：': '結果、', '本音': 'ほんね', ...narr };
+  const NARR = Object.fromEntries(Object.entries(N0).sort((a, b) => b[0].length - a[0].length)); // 長い語から先に置きかえる（21.4kg が 21.4 に先を越されないように）
+  // （）だけの字幕は最後の 。 を取る（声が 。 だけになるのを防ぐ）
+  const P = planTimes(plan.map(([x, f]) => [x.replace(/^(（[^）]*）)。$/, '$1'), f]), { shot0, endCard, start, end: 61.6, narr: NARR });
   const at = v => (typeof v === 'number' ? v : P.at(v[0], v[1] || 0)); // 秒そのもの か [字幕の番号, ずらす秒]
   const M = typeof meta === 'function' ? meta(P) : meta;
   for (const k of ['hits', 'risers', 'impacts']) M[k] = (M[k] || []).map(at);
