@@ -29,7 +29,7 @@ function header(p, w, title, { back = true, sub = null } = {}) {
 const ringP = (p, x, y, rx, ry, k, lw = 6) => { if (k <= 0) return; p.save(); p.globalAlpha = clamp(k); p.lineWidth = lw; p.strokeStyle = CL.red; p.beginPath(); p.ellipse(x, y, rx, ry, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(k * 1.2)); p.stroke(); p.restore(); };
 
 // ---------- 月の画面（2026年12月。1日は火曜）。events＝{日: [{s, c}]}。hi＝赤く囲む日、sel＝下に出す日の予定 ----------
-export function monthView(p, w, h, { t = 9, events = {}, hi = -1, hiK = 0, sel = null, selRows = [], newDay = -1, newK = 1 } = {}) {
+export function monthView(p, w, h, { t = 9, events = {}, hi = -1, hiK = 0, sel = null, selRows = [], newDay = -1, newK = 1, today: td = 17 } = {}) {
   p.fillStyle = '#fff'; p.fillRect(0, 0, w, h);
   header(p, w, 'いえごよみ', { back: false, sub: '松井家' });
   text(p, '2026年 12月', 40, 196, { size: 40, color: CL.text, align: 'left', weight: 900 });
@@ -43,7 +43,7 @@ export function monthView(p, w, h, { t = 9, events = {}, hi = -1, hiK = 0, sel =
     const x = col * cw, y = top + 30 + row * chh;
     if (row > 0) line(p, 0, y, w, y, 1.5, CL.line);
     if (day < 1 || day > 31) { text(p, String(day < 1 ? 29 + i : day - 31), x + 18, y + 22, { size: 22, color: '#c8ccd3', align: 'left', weight: 700 }); continue; }
-    const today = day === 17;
+    const today = day === td;
     if (today) circ(p, x + 30, y + 22, 18, CL.app);
     text(p, String(day), x + 30, y + 23, { size: 22, color: today ? '#fff' : col === 0 ? CL.red : CL.text, weight: 800 });
     const ev = events[day] || [];
