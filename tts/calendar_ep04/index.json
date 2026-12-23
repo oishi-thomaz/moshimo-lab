@@ -36,9 +36,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a4": {
-  "dur": 4.55,
+  "dur": 3.468,
   "voice": "Aoede",
-  "text": "でんわには、でない。あの、ふるい、スマホも、へやに、なかった。",
+  "text": "でんわには、でない。ふるいスマホも、へやに、なかった。",
   "model": "gemini-3.8-flash-tts"
  },
  "a5": {
@@ -54,9 +54,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a7": {
-  "dur": 6.282,
+  "dur": 7.072,
   "voice": "Aoede",
-  "text": "あのよる、わたしは、よていを、ひとつ、けした。アオイ、パパの、いえへ。",
+  "text": "あのよる、わたしは、よていを、ひとつ、けした。アオイ、パパのいえへ。",
   "model": "gemini-3.8-flash-tts"
  },
  "a8": {
@@ -96,9 +96,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b4": {
-  "dur": 4.127,
+  "dur": 6.125,
   "voice": "Aoede",
-  "text": "さんしゃめんだん。したに、ちいさな、メモが、あった。",
+  "text": "さんしゃ、めんだん。したに、ちいさなメモが、あった。",
   "model": "gemini-3.8-flash-tts"
  },
  "b5": {
@@ -168,9 +168,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c1": {
-  "dur": 7.148,
+  "dur": 7.421,
   "voice": "Aoede",
-  "text": "ログインちゅうの、たんまつ。ふるい、スマホ、さいごの、りよう、たったいま。",
+  "text": "ログインちゅうの、たんまつ。ふるいスマホ、さいごの、りようは、たったいま。",
   "model": "gemini-3.8-flash-tts"
  },
  "c2": {
@@ -186,9 +186,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c4": {
-  "dur": 6.681,
+  "dur": 3,
   "voice": "Schedar",
-  "text": "じゅうにがつ、さんじゅうにち。アオイ、うちへ。いれたひと、ママ。",
+  "text": "アオイ、うちへ。いれたひと、ママ。",
   "model": "gemini-3.8-flash-tts"
  },
  "c5": {
@@ -228,9 +228,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "d2": {
-  "dur": 1.92,
+  "dur": 1.921,
   "voice": "Leda",
-  "text": "ママ、あかいコート！",
+  "text": "ママ！ あかいコート！",
   "model": "gemini-3.8-flash-tts"
  },
  "d3": {
