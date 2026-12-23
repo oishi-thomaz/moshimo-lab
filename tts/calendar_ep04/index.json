@@ -1,0 +1,266 @@
+{
+ "k1": {
+  "dur": 4.352,
+  "voice": "Aoede",
+  "text": "じゅうにがつ、さんじゅうにちの、あさ。あかいコートの、おんなのこが、いなくなった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 4.226,
+  "voice": "Vindemiatrix",
+  "text": "チカさん…。アオイが、いないんです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 6.08,
+  "voice": "Aoede",
+  "text": "ようかまえ、あのこは、カレンダーに、かいていた。わたしも、いなくなる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 4.472,
+  "voice": "Aoede",
+  "text": "アオイは、じゅうにさい。おっとの、けっこんまえの、むすめ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 6.724,
+  "voice": "Aoede",
+  "text": "きょうは、あのこの、ははおやが、にゅういんする、ひ。うちは、かぞくで、おんせんの、ひ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 4.904,
+  "voice": "Umbriel",
+  "text": "きのう、でんわ、したんだ。かいただけだよって、わらってた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 4.55,
+  "voice": "Aoede",
+  "text": "でんわには、でない。あの、ふるい、スマホも、へやに、なかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 8.284,
+  "voice": "Aoede",
+  "text": "うちに、とどくはず、だった、だんボール。その、とどけさきが、くろく、けされていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 3.042,
+  "voice": "Vindemiatrix",
+  "text": "あのこが、じぶんで、けしたんです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 6.282,
+  "voice": "Aoede",
+  "text": "あのよる、わたしは、よていを、ひとつ、けした。アオイ、パパの、いえへ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 4.04,
+  "voice": "Vindemiatrix",
+  "text": "アオイ、いってました。チカさんに、けされちゃった、って。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 7.824,
+  "voice": "Aoede",
+  "text": "あのこは、じぶんから、いなくなった。いなくさせたのは、わたしだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 6.91,
+  "voice": "Aoede",
+  "text": "わたしが、よていを、けしたせいで、じゅうにさいの、おんなのこが、いなくなった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 1.437,
+  "voice": "Aoede",
+  "text": "どこか、いきそうな、ばしょは？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 4.015,
+  "voice": "Umbriel",
+  "text": "…わからない。つきに、いちどしか、あってない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 4.14,
+  "voice": "Aoede",
+  "text": "てがかりは、カレンダーだけ。あのこが、よなかに、かいた、よてい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 4.127,
+  "voice": "Aoede",
+  "text": "さんしゃめんだん。したに、ちいさな、メモが、あった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 1.798,
+  "voice": "Achernar",
+  "text": "パパに、きてほしい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 1.903,
+  "voice": "Aoede",
+  "text": "ピアノの、はっぴょうかい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 2.517,
+  "voice": "Achernar",
+  "text": "パパに、きいてほしい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 2.581,
+  "voice": "Aoede",
+  "text": "ちゅうがくの、せいふくの、さいすん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 2.845,
+  "voice": "Achernar",
+  "text": "パパに、さいしょに、みせたい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b10": {
+  "dur": 1.982,
+  "voice": "Aoede",
+  "text": "ダイスケ、いったの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b11": {
+  "dur": 2.484,
+  "voice": "Umbriel",
+  "text": "…どれも、しらなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b12": {
+  "dur": 5.659,
+  "voice": "Aoede",
+  "text": "ただの、よていじゃ、ない。ママが、いなくなる、まえに、パパと、したいこと。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b13": {
+  "dur": 3.144,
+  "voice": "Aoede",
+  "text": "かなったのは、えいがと、どうぶつえん、だけ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b14": {
+  "dur": 5.956,
+  "voice": "Aoede",
+  "text": "あとは、ぜんぶ、あのこは、こない、パパを、まっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 4.614,
+  "voice": "Aoede",
+  "text": "いなくなった、おんなのこが、かいていたのは、パパと、したいこと、リスト、だった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 7.148,
+  "voice": "Aoede",
+  "text": "ログインちゅうの、たんまつ。ふるい、スマホ、さいごの、りよう、たったいま。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 3.932,
+  "voice": "Aoede",
+  "text": "でんわには、でない。でも、あのこは、カレンダーを、みている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 3.788,
+  "voice": "Aoede",
+  "text": "わたしが、けした、よていを、わたしが、いれなおした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 6.681,
+  "voice": "Schedar",
+  "text": "じゅうにがつ、さんじゅうにち。アオイ、うちへ。いれたひと、ママ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 5.453,
+  "voice": "Aoede",
+  "text": "いっぷん。にふん。…がめんが、ひかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 2.889,
+  "voice": "Schedar",
+  "text": "あたらしい、よてい。いれたひと、パパ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 1.811,
+  "voice": "Schedar",
+  "text": "チカさんと、おんせん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 4.53,
+  "voice": "Aoede",
+  "text": "さいごの、よていだけ、パパと、じゃ、なかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 3.153,
+  "voice": "Umbriel",
+  "text": "やどだ。さきに、ひとりで、いったんだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 5.641,
+  "voice": "Aoede",
+  "text": "やどに、ついたのは、ひるの、にじ、じゅうよんぷん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 1.92,
+  "voice": "Leda",
+  "text": "ママ、あかいコート！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 4.688,
+  "voice": "Aoede",
+  "text": "ロビーに、ひとり。あかいコートの、せなか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 0.938,
+  "voice": "Aoede",
+  "text": "アオイちゃん！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d5": {
+  "dur": 4.056,
+  "voice": "Aoede",
+  "text": "ふりむいた、かおは、アオイじゃ、なかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d6": {
+  "dur": 2.606,
+  "voice": "Aoede",
+  "text": "…どうして、あなたが、ここに？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 3.757,
+  "voice": "Schedar",
+  "text": "じかい、さいしゅうわ。かぞく、カレンダー。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
