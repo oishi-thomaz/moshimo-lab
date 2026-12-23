@@ -50,7 +50,7 @@ const dphone = (g, lt, D0, draw, o = {}) => phone(g, lt, D0, draw, { ...day, ...
 const month = (lt, o = {}) => (p, w, h) => monthView(p, w, h, { t: lt + 9, events: EV, today: 30, ...o });
 const label = (g, lt, s, o = {}) => tag(g, s, 540, 230, { size: 44, bg: '#0b0d12', color: '#fff', alpha: inv(o.t0 ?? 0.3, (o.t0 ?? 0.3) + 0.3, lt), ...o });
 const RED = { bg: CL.red };
-const memoShot = e => ({ finish: { vignette: 0.55 }, draw(g, lt, D0) { dphone(g, lt, D0, (p, w, h) => eventDetail(p, w, h, { e: { ...e, memo: ' ' }, t: lt }), { y: 900, z0: 1.0, z1: 1.08 }); } });
+const memoShot = e => ({ finish: { vignette: 0.55 }, draw(g, lt, D0) { dphone(g, lt, D0, (p, w, h) => eventDetail(p, w, h, { e: { ...e, memo: 'メモ　' + e.memo }, t: lt }), { y: 900, z0: 1.0, z1: 1.08 }); } });
 
 // 電話を耳に当てる人（チカ・エリカ）
 const onPhone = (g, lt, D0, S, who, ids, o = {}) => {
