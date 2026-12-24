@@ -36,9 +36,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a4": {
-  "dur": 3.364,
+  "dur": 2.59,
   "voice": "Umbriel",
-  "text": "アオイは？ いっしょじゃ、ないのか？",
+  "text": "アオイは？ 一緒じゃないのか？",
   "model": "gemini-3.8-flash-tts"
  },
  "a5": {
@@ -90,9 +90,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b3": {
-  "dur": 6.097,
+  "dur": 5.425,
   "voice": "Aoede",
-  "text": "レンの、はいしゃ。おべんとうのひ。うわばきを、あらうひ。",
+  "text": "レンの歯医者。お弁当の日。上ばきを、洗う日。",
   "model": "gemini-3.8-flash-tts"
  },
  "b4": {
@@ -120,9 +120,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b8": {
-  "dur": 4.225,
+  "dur": 4.17,
   "voice": "Vindemiatrix",
-  "text": "…きづいてました。じぶんが、かいたことに、して。",
+  "text": "…気づいてました。自分が、書いたことにして。",
   "model": "gemini-3.8-flash-tts"
  },
  "b9": {
@@ -138,9 +138,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b11": {
-  "dur": 0.262,
+  "dur": 2.79,
   "voice": "Aoede",
-  "text": "…レン？",
+  "text": "…レン？ レン、どこ？",
   "model": "gemini-3.8-flash-tts"
  },
  "b12": {
@@ -162,9 +162,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c2": {
-  "dur": 6.372,
+  "dur": 6.555,
   "voice": "Aoede",
-  "text": "にわの、あしゆ。レンが、アオイの、てを、にぎっていた。",
+  "text": "庭の足湯。レンが、アオイの手を、にぎっていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "c3": {
@@ -180,9 +180,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c5": {
-  "dur": 5.486,
+  "dur": 6.504,
   "voice": "Aoede",
-  "text": "けして、ごめんね。さいしょから、よにんで、よやく、してあるの。",
+  "text": "よていを、けして、ごめんね。さいしょから、よにんで、よやく、してあるの。",
   "model": "gemini-3.8-flash-tts"
  },
  "c6": {
@@ -234,9 +234,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "d6": {
-  "dur": 6.833,
+  "dur": 5.588,
   "voice": "Aoede",
-  "text": "わたしは、そのしたに、もう、いちぎょう、かいた。みんなで、おむかえ。",
+  "text": "私は、その下に、もう一行、書いた。みんなで、お迎え。",
   "model": "gemini-3.8-flash-tts"
  },
  "x1": {
