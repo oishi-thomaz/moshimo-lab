@@ -1,0 +1,38 @@
+name: film-voice
+
+# 実写寄りの作り（film/<番号>/）の声だけを先に作る。映像の長さを声に合わせるため。投稿・承認はしない
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'film/ のフォルダ名'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache@v4
+        with:
+          path: cache/narr
+          key: narr-film-${{ github.run_id }}
+          restore-keys: |
+            narr-film-
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TTS_NO_LITE: '1'
+        run: mkdir -p out && node tools/narrate.mjs --meta "film/${{ github.event.inputs.id }}/narr.json" --out out/narr.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ github.event.inputs.id }}
+          path: out/*_trim.wav
+          retention-days: 3
