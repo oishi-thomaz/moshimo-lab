@@ -136,7 +136,7 @@ def model(k, c=(0, 0, 0), rot=0, scale=1, only=None):
     e = link(bpy.data.objects.new(k, None)); obs = []
     for o in b.objects:
         if o is None or o.type not in ('MESH', 'CURVE'): continue
-        link(o); obs.append(o)
+        link(o); obs.append(o); o.animation_data_clear()
         if o.parent is None: o.parent = e
     e.location = c; e.rotation_euler = (0, 0, rot); e.scale = (scale,) * 3; e['obs'] = [o.name for o in obs]
     return e

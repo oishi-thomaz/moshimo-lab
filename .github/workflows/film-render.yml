@@ -1,0 +1,80 @@
+name: film-render
+
+# 実写寄りの作り（film/<番号>/）の映像を Blender で書き出す。コマを分けて並べて描く。投稿・承認はしない
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'film/ のフォルダ名'
+        required: true
+      shots:
+        description: '描くカット（カンマ区切り。空なら全部）'
+        required: false
+        default: ''
+      samples:
+        required: false
+        default: '28'
+      scale:
+        required: false
+        default: '0.75'
+      chunk:
+        description: '1台あたりのコマ数'
+        required: false
+        default: '45'
+
+permissions:
+  contents: read
+
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    outputs:
+      list: ${{ steps.l.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: cd film/${{ github.event.inputs.id }} && echo "list=$(python3 chunks.py ${{ github.event.inputs.chunk }} '${{ github.event.inputs.shots }}')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: fa
+          key: film-assets-${{ hashFiles('film/lib/fetch.py', 'film/lib/prep.sh', 'film/lib/money.py', format('film/{0}/cards.py', github.event.inputs.id)) }}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra libcairo2-dev pkg-config >/dev/null
+          pip install -q --break-system-packages pycairo
+          [ -f fa/assets/gen/y91.png ] || bash film/lib/prep.sh fa film/${{ github.event.inputs.id }}
+          du -sh fa
+  render:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        c: ${{ fromJSON(needs.prep.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: fa
+          fail-on-cache-miss: true
+          key: film-assets-${{ hashFiles('film/lib/fetch.py', 'film/lib/prep.sh', 'film/lib/money.py', format('film/{0}/cards.py', github.event.inputs.id)) }}
+      - uses: astral-sh/setup-uv@v6
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null
+          uv venv -q -p 3.13 .v && uv pip install -q -p .v/bin/python bpy==5.3.1 numpy
+      - name: Render
+        env:
+          FILM_ASSETS: ${{ github.workspace }}/fa/assets
+          FILM_MH: ${{ github.workspace }}/fa
+        run: |
+          set -o pipefail
+          .v/bin/python film/${{ github.event.inputs.id }}/scene.py --shot ${{ matrix.c.shot }} --from ${{ matrix.c.f }} --to ${{ matrix.c.t }} --samples ${{ github.event.inputs.samples }} --scale ${{ github.event.inputs.scale }} --out fr 2>&1 | grep -E "Saved|Error|Traceback|line " 
+          N=$(ls fr/*.jpg | wc -l); [ "$N" = "$(( ${{ matrix.c.t }} - ${{ matrix.c.f }} ))" ] || { echo "コマが足りない $N"; exit 1; }
+          A=$(printf %05d ${{ matrix.c.a }}); mkdir -p up; ffmpeg -v error -y -framerate 24 -start_number ${{ matrix.c.a }} -i fr/%05d.jpg -c:v libx264 -preset slow -crf 9 -pix_fmt yuv444p "up/$A.mp4"; ls -la up
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-${{ github.event.inputs.id }}-${{ matrix.c.shot }}-${{ matrix.c.f }}
+          path: up/*.mp4
+          retention-days: 2
+          overwrite: true

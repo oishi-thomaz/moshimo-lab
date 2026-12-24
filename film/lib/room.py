@@ -24,9 +24,9 @@ def _m_():
 
 
 def wood(kind='pillar'):
-    return {'pillar': lambda: pbr('hinoki', 'oak_veneer_02', (1, 1), tint=(.80, .66, .48), rough=1.0, nor=.6),
+    return {'pillar': lambda: pbr('hinoki', 'oak_veneer_02', (1, 1), tint=(.72, .62, .50), sat=.8, rough=1.0, nor=.6),
             'dark': lambda: pbr('darkwood', 'silver_oak_veneer_01', (1, 1), tint=(.30, .19, .11), rough=.8, nor=.7),
-            'top': lambda: pbr('topwood', 'oak_veneer_02', (1, 1), tint=(.52, .30, .16), rough=.55, nor=.35, coat=.25),
+            'top': lambda: pbr('topwood', 'oak_veneer_02', (1, 1), tint=(.20, .125, .085), sat=.55, rough=.85, nor=.6, coat=.08),
             'ceil': lambda: pbr('ceilwood', 'kitchen_wood', (.9, .9), tint=(.75, .58, .40), rough=1.1, nor=.6)}[kind]()
 
 
@@ -186,7 +186,7 @@ def zabuton(c, rot=0, col=(.16, .24, .42), s=.55):
 
 def fabric(col):
     k = 'fab%.2f%.2f%.2f' % col
-    m = pbr(k, 'rough_linen', (.27, .27), sat=0, val=1.6, tint=col, nor=1.0, sheen=.3); return m
+    m = pbr(k, 'rough_linen', (.27, .27), sat=0, val=1.5, tint=col, nor=2.4, sheen=.08); return m
 
 
 def room(night=True, shoji_open=False, lamp=1.0, outside=None):
@@ -219,14 +219,14 @@ def room(night=True, shoji_open=False, lamp=1.0, outside=None):
         for z in (1.64, 1.80):
             for a in (0, 1): 
                 for s in (-1, 1): box('lp', (0 if a else s * .23, s * .23 if a else 0, z), (.47, .012, .012) if a else (.012, .47, .012), D, .001)
-        sh_ = mat('lampwashi', (1, .74, .46), .8, emit=2.2 * lamp); box('lpw', (0, 0, 1.72), (.445, .445, .145), sh_, .002); box('cord', (0, 0, 2.1), (.006, .006, .6), D, 0)
-        area('lampL', (0, 0, 1.635), (0, 0, 0), .44, 34 * lamp, (1, .76, .50)); u = area('lampU', (0, 0, 1.81), (0, 0, 3), .44, 7 * lamp, (1, .76, .50))
+        sh_ = mat('lampwashi', (1, .80, .56), .8, emit=1.9 * lamp); box('lpw', (0, 0, 1.72), (.445, .445, .145), sh_, .002); box('cord', (0, 0, 2.1), (.006, .006, .6), D, 0)
+        area('lampL', (0, 0, 1.635), (0, 0, 0), .44, 34 * lamp, (1, .83, .63)); u = area('lampU', (0, 0, 1.81), (0, 0, 3), .44, 7 * lamp, (1, .83, .63))
     return sh
 
 
 def outside(night=True):
     """障子の外の光。夜は雪あかりの青"""
     if night:
-        area('out', (0, 3.4, 1.4), (0, 1.8, .9), 3.8, 46, (.42, .60, 1.0), 2.2)
+        area('out', (0, 3.4, 1.4), (0, 1.8, .9), 3.8, 17, (.40, .58, 1.0), 2.2)
     else:
         area('out', (0, 3.4, 1.6), (0, 1.8, .9), 3.8, 260, (1, .96, .9), 2.4)

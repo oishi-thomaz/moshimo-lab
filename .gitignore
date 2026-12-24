@@ -9,3 +9,5 @@ tts/
 # リアル版の素材（tools/real-assets.sh が作る。重いので git に入れない）
 engine/assets/real*/
 .venv-bpy/
+
+film/**/__pycache__/
