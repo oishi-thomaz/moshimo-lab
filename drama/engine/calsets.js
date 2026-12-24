@@ -5,7 +5,7 @@ import { toneRect } from './noir.js';
 
 export const CL = {
   app: '#4aa8ff', app2: '#2a86e0', soft: '#e7f2fd', bg: '#f3f5f8', text: '#17181c', sub: '#70747e', red: '#ff4b55', line: '#e3e6eb',
-  mama: '#ff8fb1', papa: '#3fbf9f', fam: '#4aa8ff', ren: '#f2b33d', night: '#0b1220',
+  mama: '#ff8fb1', papa: '#3fbf9f', fam: '#4aa8ff', ren: '#f2b33d', aoi: '#c8323a', night: '#0b1220',
 };
 // 子ども（レン・5歳）。アオイ（12）は大人の close を小さめに使う
 export const KIDS = {
@@ -28,21 +28,22 @@ function header(p, w, title, { back = true, sub = null } = {}) {
 }
 const ringP = (p, x, y, rx, ry, k, lw = 6) => { if (k <= 0) return; p.save(); p.globalAlpha = clamp(k); p.lineWidth = lw; p.strokeStyle = CL.red; p.beginPath(); p.ellipse(x, y, rx, ry, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(k * 1.2)); p.stroke(); p.restore(); };
 
-// ---------- 月の画面（2026年12月。1日は火曜）。events＝{日: [{s, c}]}。hi＝赤く囲む日、sel＝下に出す日の予定 ----------
-export function monthView(p, w, h, { t = 9, events = {}, hi = -1, hiK = 0, sel = null, selRows = [], newDay = -1, newK = 1, today: td = 17 } = {}) {
+// ---------- 月の画面（ふだんは2026年12月。1日は火曜。最終話の4月は ym・first・days・prev で変える）。events＝{日: [{s, c}]}。hi＝赤く囲む日、sel＝下に出す日の予定 ----------
+export function monthView(p, w, h, { t = 9, events = {}, hi = -1, hiK = 0, sel = null, selRows = [], newDay = -1, newK = 1, today: td = 17, ym = '2026年 12月', first = 2, days = 31, prev = 30, extra = [] } = {}) {
   p.fillStyle = '#fff'; p.fillRect(0, 0, w, h);
   header(p, w, 'いえごよみ', { back: false, sub: '松井家' });
-  text(p, '2026年 12月', 40, 196, { size: 40, color: CL.text, align: 'left', weight: 900 });
+  text(p, ym, 40, 196, { size: 40, color: CL.text, align: 'left', weight: 900 });
   // メンバーの色
-  [['ママ', CL.mama], ['パパ', CL.papa], ['家族', CL.fam]].forEach(([s, c], i) => { circ(p, w - 300 + i * 100, 196, 11, c); text(p, s, w - 284 + i * 100, 197, { size: 22, color: CL.sub, align: 'left', weight: 800 }); });
+  const mem = [['ママ', CL.mama], ['パパ', CL.papa], ['家族', CL.fam], ...extra], mx = 300 + extra.length * 116;
+  mem.forEach(([s, c], i) => { circ(p, w - mx + i * 100, 196, 11, c); text(p, s, w - mx + 16 + i * 100, 197, { size: 22, color: CL.sub, align: 'left', weight: 800 }); });
   const cw = w / 7, top = 250, chh = 90;
   '日月火水木金土'.split('').forEach((d, i) => text(p, d, cw * i + cw / 2, top, { size: 24, color: i === 0 ? CL.red : i === 6 ? CL.app2 : CL.sub, weight: 800 }));
   line(p, 0, top + 24, w, top + 24, 2, CL.line);
   for (let i = 0; i < 35; i++) {
-    const day = i - 1, col = i % 7, row = Math.floor(i / 7); // 12月1日＝火（i=2）
+    const day = i - first + 1, col = i % 7, row = Math.floor(i / 7); // 12月1日＝火（i=2）
     const x = col * cw, y = top + 30 + row * chh;
     if (row > 0) line(p, 0, y, w, y, 1.5, CL.line);
-    if (day < 1 || day > 31) { text(p, String(day < 1 ? 29 + i : day - 31), x + 18, y + 22, { size: 22, color: '#c8ccd3', align: 'left', weight: 700 }); continue; }
+    if (day < 1 || day > days) { text(p, String(day < 1 ? prev + day : day - days), x + 18, y + 22, { size: 22, color: '#c8ccd3', align: 'left', weight: 700 }); continue; }
     const today = day === td;
     if (today) circ(p, x + 30, y + 22, 18, CL.app);
     text(p, String(day), x + 30, y + 23, { size: 22, color: today ? '#fff' : col === 0 ? CL.red : CL.text, weight: 800 });
@@ -93,7 +94,7 @@ export function eventDetail(p, w, h, { e = {}, authorK = 0, timeK = 0, memoK = 0
     text(p, val, w - 56, y + 56, { size: 38, color: k > 0 ? CL.red : vc || CL.text, align: 'right', weight: 900 });
   };
   row(560, '入れた人', e.author || 'パパ', authorK);
-  if (e.author !== 'ママ') { circ(p, w - 56 - 36 * (e.author || 'パパ').length - 46, 615, 26, CL.papa); text(p, 'パ', w - 56 - 36 * (e.author || 'パパ').length - 46, 617, { size: 26, color: '#fff', weight: 900 }); }
+  if (e.author !== 'ママ') { circ(p, w - 56 - 36 * (e.author || 'パパ').length - 46, 615, 26, e.author === 'アオイ' ? CL.aoi : CL.papa); text(p, (e.author || 'パパ')[0], w - 56 - 36 * (e.author || 'パパ').length - 46, 617, { size: 26, color: '#fff', weight: 900 }); }
   row(690, '入れた時間', e.created || '12月17日 午前2:14', timeK);
 }
 
@@ -408,4 +409,46 @@ export function redBack(g, { x = 540, y = 1010, s = 1, turn = 0 } = {}) {
   // ソファの背もたれ
   fillRR(g, -330, 90, 660, 260, 46, '#4a3a5a'); fillRR(g, -330, 90, 660, 46, 23, '#5e4c70');
   g.restore();
+}
+
+// ---------- 最終話：宿の庭の足湯（東屋・湯けむり・雪あかり）。奥＝footbath、手前のふち（人の足をかくす）＝footbathFront ----------
+export function footbath(g, { t = 0, dim = 0 } = {}) {
+  const m = (a, b) => mix(a, b, dim);
+  vgrad(g, -300, -300, W + 600, 1500, [[0, m('#b4c6d6', '#4a5664')], [1, m('#eef0ee', '#70767c')]]);
+  poly(g, [[-300, 700], [80, 380], [380, 620], [720, 340], [1080, 600], [1400, 480], [1400, 1100], [-300, 1100]], m('#8a9aa4', '#3a444c'));
+  for (let i = 0; i < 10; i++) { const x = -80 + i * 132, h = 210 + (i * 53) % 90; poly(g, [[x, 900], [x + 66, 900 - h], [x + 132, 900]], m(i % 2 ? '#4a6354' : '#3e5548', '#222c26')); poly(g, [[x + 40, 900 - h * 0.6], [x + 66, 900 - h], [x + 92, 900 - h * 0.6]], m('#f0f4f6', '#8a9096')); }
+  // 雪の庭
+  vgrad(g, -300, 890, W + 600, 1300, [[0, m('#eef2f4', '#8a9098')], [1, m('#c8d0d6', '#3a4048')]]);
+  // 東屋（柱と屋根）
+  fillRR(g, 90, 420, 40, 800, 4, m('#5a4030', '#2a1e18')); fillRR(g, 950, 420, 40, 800, 4, m('#5a4030', '#2a1e18'));
+  poly(g, [[-40, 440], [1120, 440], [900, 230], [180, 230]], m('#3a302c', '#1a1614')); poly(g, [[176, 236], [904, 236], [860, 190], [220, 190]], m('#f4f6f8', '#8a9096'));
+  fillRR(g, 420, 450, 240, 84, 6, m('#c8a878', '#5a4a34')); text(g, '足湯', 540, 494, { size: 56, color: '#2a1c14', font: SERIF, weight: 900 });
+  // 腰かけ
+  fillRR(g, 130, 1040, 820, 40, 6, m('#8a6444', '#3a2a1e'));
+}
+export function footbathFront(g, { t = 0 } = {}) {
+  vgrad(g, -300, 1200, W + 600, 1000, [[0, '#dfe5e9'], [1, '#c2cad0']]);
+  vgrad(g, 110, 1110, 860, 100, [[0, '#a8d0cc'], [1, '#6aa09c']]); for (let i = 0; i < 5; i++) line(g, 170 + i * 160 + Math.sin(t * 1.3 + i) * 14, 1140 + (i % 2) * 28, 250 + i * 160 + Math.sin(t * 1.3 + i) * 14, 1140 + (i % 2) * 28, 4, 'rgba(255,255,255,.55)');
+  for (let i = 0; i < 8; i++) fillRR(g, 70 + i * 118, 1196, 114, 74, 22, i % 2 ? '#7c7a76' : '#8c8a84');
+  for (let i = 0; i < 7; i++) { const k = (t * 0.14 + i / 7) % 1; ell(g, 170 + i * 125 + Math.sin(i * 2 + t) * 26, 1120 - k * 420, 60 + k * 90, 30 + k * 50, `rgba(255,255,255,${0.3 * (1 - k)})`); }
+}
+// ---------- 最終話：春の道（桜・青空）。病院の名前や看板は出さない ----------
+export function springRoad(g, { t = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, 1500, [[0, '#8cc4ee'], [1, '#e8f3f6']]);
+  fillRR(g, 250, 560, 580, 520, 6, '#f2efe8'); for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) fillRR(g, 286 + c * 90, 600 + r * 86, 58, 50, 4, '#a8c8dc'); fillRR(g, 450, 950, 180, 130, 4, '#6a8494');
+  vgrad(g, -300, 1080, W + 600, 1200, [[0, '#d8d2c6'], [1, '#a8a296']]);
+  for (const [x, d] of [[70, 1], [1010, -1]]) {
+    line(g, x, 1100, x + d * 20, 620, 40, '#5a4238'); line(g, x + d * 10, 800, x + d * 170, 560, 20, '#5a4238');
+    for (const [dx, y, q] of [[0, 520, 170], [130, 440, 150], [230, 560, 120], [-60, 660, 130], [90, 300, 140]]) ell(g, x + d * dx, y, q, q * 0.72, dx % 20 ? '#f6c6d4' : '#f9d6e0');
+  }
+  const R = rng(9); for (let i = 0; i < 26; i++) { const x0 = R() * 1200 - 60, sp = 60 + R() * 70, y = ((R() * 1500 + t * sp) % 1500), x = x0 + Math.sin(t * 1.2 + i) * 40; ell(g, x, y, 9, 6, '#fbd3de', i + t); }
+}
+// 前を向いた人の、白いニット帽とマフラー（ロビーの背中と同じもの）。x,y,r＝close の顔
+export function knitCap(g, x, y, r) {
+  g.beginPath(); g.moveTo(x - r * 1.12, y - r * 0.34); g.quadraticCurveTo(x - r * 1.16, y - r * 1.5, x, y - r * 1.48); g.quadraticCurveTo(x + r * 1.16, y - r * 1.5, x + r * 1.12, y - r * 0.34); g.closePath(); g.fillStyle = '#ece8e0'; g.fill();
+  g.save(); g.clip(); for (let i = -4; i <= 4; i++) line(g, x + i * r * 0.2, y - r * 1.5, x + i * r * 0.27, y - r * 0.3, r * 0.04, 'rgba(140,130,120,.32)'); g.restore();
+  circ(g, x, y - r * 1.56, r * 0.26, '#fbf8f2'); fillRR(g, x - r * 1.18, y - r * 0.6, r * 2.36, r * 0.34, r * 0.16, '#dcd6cc');
+}
+export function scarf(g, x, y, r) {
+  fillRR(g, x - r * 0.92, y + r * 0.96, r * 1.84, r * 0.56, r * 0.26, '#f4f0e8'); for (let i = 0; i < 7; i++) line(g, x - r * 0.72 + i * r * 0.24, y + r * 1.02, x - r * 0.76 + i * r * 0.25, y + r * 1.46, r * 0.03, 'rgba(140,130,120,.35)');
 }
