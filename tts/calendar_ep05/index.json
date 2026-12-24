@@ -90,9 +90,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b3": {
-  "dur": 5.425,
+  "dur": 5.875,
   "voice": "Aoede",
-  "text": "レンの歯医者。お弁当の日。上ばきを、洗う日。",
+  "text": "レンの歯医者。お弁当の日。うわばきを、あらう日。",
   "model": "gemini-3.8-flash-tts"
  },
  "b4": {
@@ -162,9 +162,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c2": {
-  "dur": 6.555,
+  "dur": 7.104,
   "voice": "Aoede",
-  "text": "庭の足湯。レンが、アオイの手を、にぎっていた。",
+  "text": "庭の、あしゆに、いた。レンが、アオイの手を、にぎっていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "c3": {
@@ -180,9 +180,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c5": {
-  "dur": 6.504,
+  "dur": 4.981,
   "voice": "Aoede",
-  "text": "よていを、けして、ごめんね。さいしょから、よにんで、よやく、してあるの。",
+  "text": "予定を消して、ごめんね。最初から、四人で、予約してあるの。",
   "model": "gemini-3.8-flash-tts"
  },
  "c6": {
@@ -234,9 +234,15 @@
   "model": "gemini-3.8-flash-tts"
  },
  "d6": {
-  "dur": 5.588,
+  "dur": 3.126,
   "voice": "Aoede",
-  "text": "私は、その下に、もう一行、書いた。みんなで、お迎え。",
+  "text": "私は、その下に、もう一行、書いた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d7": {
+  "dur": 2.144,
+  "voice": "Aoede",
+  "text": "みんなで、おむかえ。",
   "model": "gemini-3.8-flash-tts"
  },
  "x1": {
