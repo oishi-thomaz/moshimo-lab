@@ -165,7 +165,8 @@ const SHOTS = [
   { at: 'd2', finish: { vignette: 0.6 }, draw(g, lt, D0) { g.save(); cam(g, { x: 640, y: 700, z: slow(lt, D0, 1.05, 1.25) }); livingNight(g, { t: lt }); g.restore(); } },
   { at: 'd4', finish: { vignette: 0.55 }, draw(g, lt, D0) { nphone(g, lt, D0, april(lt, { events: { ...EV4, 4: [{ s: 'ママが、帰…', c: A }] }, newDay: 4, hi: 4, hiK: inv(D0 * 0.2, D0 * 0.4, lt) }), { x: lerp(540, 455, ease(clamp(lt / D0))), y: lerp(900, 560, ease(clamp(lt / D0))), z0: 1.0, z1: 1.36 }); subBand(g, 0.6); } },
   { at: 'd5', finish: { vignette: 0.5 }, draw(g, lt, D0) { nphone(g, lt, D0, (p, w, h) => eventDetail(p, w, h, { e: KAERU, t: lt }), { y: lerp(900, 760, ease(clamp(lt / D0))), z0: 1.0, z1: 1.16 }); } },
-  { at: 'd6', finish: { vignette: 0.35 }, draw(g, lt, D0) { const c = D0 * 0.6; if (lt < c) { nphone(g, lt, c, april(lt, { events: { ...EV4, 4: [{ s: 'ママが、帰…', c: A }, { s: 'みんなで、…', c: M, t: 9 + c * 0.45 }] }, sel: '4月4日（日）', selRows: [{ s: 'ママが、帰ってくる日', sub: '入れた人　アオイ', c: A }, { s: 'みんなで、お迎え', sub: '入れた人　ママ', c: M, t: 9 + c * 0.45 }] }), { x: 540, y: 960, z0: 1.0, z1: 1.06, bgA: '#3a3430', bgB: '#17130f' }); subBand(g, 0.5); } else springAll(g, lt - c, D0 - c); } },
+  { at: 'd6', finish: { vignette: 0.35 }, draw(g, lt, D0) { const c = D0; nphone(g, lt, c, april(lt, { events: { ...EV4, 4: [{ s: 'ママが、帰…', c: A }, { s: 'みんなで、…', c: M, t: 9 + c * 0.45 }] }, sel: '4月4日（日）', selRows: [{ s: 'ママが、帰ってくる日', sub: '入れた人　アオイ', c: A }, { s: 'みんなで、お迎え', sub: '入れた人　ママ', c: M, t: 9 + c * 0.45 }] }), { x: 540, y: 960, z0: 1.0, z1: 1.06, bgA: '#3a3430', bgB: '#17130f' }); subBand(g, 0.5); } },
+  { at: 'd7', finish: { vignette: 0.3 }, draw(g, lt, D0) { springAll(g, lt, D0); } },
   { at: 'end', noSubs: true, draw(g, lt) {
     endCard(g, lt, { SERIES, EPISODE });
     const a = easeOut(inv(1.6, 2.0, lt)); if (a <= 0) return;
@@ -202,7 +203,7 @@ const SFX = [
   { at: 'd2', type: 'clock', vol: 0.4 },
   { at: 'd4', type: 'notif', vol: 0.55 },
   { at: 'd5', off: 0.3, type: 'chime', vol: 0.4 },
-  { at: 'd6', off: 1.2, type: 'tap3', vol: 0.35 },
+  { at: 'd6', off: 0.9, type: 'tap3', vol: 0.35 },
   { at: 'end', off: 0.6, type: 'ping', vol: 0.5 },
 ];
 const MUSIC = [
