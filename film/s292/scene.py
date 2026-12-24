@@ -80,7 +80,7 @@ def heap(fr):
 
 sn = a['shot']
 if sn == 'drop':
-    room(lamp=1.15); outside(); kotatsu(DR); dress(); key_light(1.7); yunomi((.30, -.33, TT)); ob, at = heap(None); f = lambda k: 5.5 + k * .5 if k < 60 else 35.5 + (k - 60) * 1.0
+    room(lamp=1.15); outside(); kotatsu(DR); dress(); key_light(1.7); yunomi((.30, -.33, TT)); ob, at = heap(None); f = lambda k: 5.5 + k * .40
     for k in range(-1, N + 2):
         p = at(f(k))
         for o, q in zip(ob, p):
@@ -104,7 +104,7 @@ elif sn in ('family', 'secret'):
             b.sit(8 + lean); b.rot('neck02', (0, 0, 1), y * .35); b.rot('head', (0, 0, 1), y * .65)
             for q, x in (('L', -1), ('R', 1)): b.reach(q, (x * (.42 - .16 * r), -.36 + .30 * r, TT + .06 + .20 * r), (x, -.3, -.5)); b.hand(q, (-x * .5, 1, .1 * r), (0, 0, -1), 14)
             b.key(k)
-        for k, y, l, r in ((0, 0, 0, 0), (12, 0, 0, 0), (22, 52, 0, 0), (38, 52, 0, 0), (52, -52, 0, 0), (68, -52, 0, 0), (80, 0, 4, .2), (98, 0, 22, 1), (N, 0, 24, 1)): look(k, y, l, r)
+        for k, y, l, r in ((0, 0, 0, 0), (7, 0, 0, 0), (15, 55, 0, 0), (27, 55, 0, 0), (39, -55, 0, 0), (52, -55, 0, 0), (60, 0, 4, .2), (76, 0, 24, 1), (N, 0, 27, 1)): look(k, y, l, r)
         dolly((.62, -2.35, 1.30), (0, 0, .62), (.46, -2.02, 1.18), (0, 0, .64), 32, 2.8, (0, -.5, .8))
 elif sn == 'give':
     room(lamp=1.2); outside(); kotatsu(DR); dress(); key_light(.9); mikan((-.44, -.30, TT + .027), seed=2); mikan((-.38, -.33, TT + .027), seed=4)
@@ -142,7 +142,7 @@ elif sn == 'slide':
         e.location = (0, y(k), TT); e.keyframe_insert('location', frame=k); T.location = (0, y(k) - .115, TT); T.keyframe_insert('location', frame=k); g = ease((k - 26) / 16); r.sit(8 + 8 * g, head=(16, 0, 0))
         for q, x in (('L', 1), ('R', -1)): r.reach(q, (x * (.36 - .155 * g), .26 - .02 * g, TT + .06 + .05 * g), (x * .6, .3, -.5)); r.hand(q, (0, -1, .1), (-x * g, 0, -1 + g), 10)
         r.key(k)
-    def q(k): x = (k - 40); return 1 if x < 0 else (.25 if x in (0, 1, 4, 5) else (.55 if x < 10 else .42))
+    def q(k): x = (k - 40); return 1 if x < 0 else (.55 if x in (0, 1, 5, 6) else (.75 if x < 9 else .46))
     lights(('lampL', 'lampU', 'fill'), q)
     dolly((.50, -1.36, 1.10), (0, .0, .26), (.32, -1.22, 1.04), (0, .04, .28), 50, 2.8, lambda k: (0, y(k) - .08, .5))
 elif sn == 'stamp':
@@ -156,7 +156,7 @@ elif sn == 'stamp':
         st.location = (X[0] + bx, X[1] + bx * .8, TT + .0016 + h); st.keyframe_insert('location', frame=k)
         p.sit(20); p.reach('R', (X[0] + bx + .026, X[1] + bx * .8 + .040, TT + h + .128), (-.3, .5, 1)); p.hand('R', (-.22, -.86, -.45), (-.30, .35, -.88), 42); [p.rot(f'finger1-{j}.R', (0, 0, 1), -14) for j in (2, 3)]; p.key(k)
     per.append(lambda k: setattr(ik, 'hide_render', k < HIT))
-    c = dolly((-.10, -.44, TT + .33), (-.01, -.02, TT + .02), (-.075, -.38, TT + .29), (-.015, -.035, TT + .02), 50, 3.5, (X[0], X[1], TT))
+    c = dolly((-.10, -.46, TT + .34), (-.012, -.095, TT + .01), (-.075, -.41, TT + .30), (-.018, -.105, TT + .01), 47, 3.5, (X[0], X[1], TT))
 elif sn in ('split', 'remain', 'result'):
     room(lamp=1.2 if sn != 'result' else .62); outside(); kotatsu(DR); dress(); key_light(1.0 if sn != 'result' else .5); eL, _ = stack((-.165, 0, TT), 50, (2, 1)); eR, ob = stack((.165, 0, TT), 50, (2, 1)); tL = card('tag_tax', (-.165, -.12, TT), .04, .25); tR = card('tag_left', (.165, -.12, TT), -.04, .25)
     if sn == 'split':
@@ -174,9 +174,9 @@ elif sn in ('split', 'remain', 'result'):
         dolly((-.30, -1.18, 1.04), (.05, 0, .27), (-.10, -1.06, .98), (.09, 0, .29), 46, 2.8, (.10, -.09, .48))
     else:
         eL.location.x = -5; tL.location.x = -5; eR.location = (.15, .02, TT); tR.location = (.15, -.10, TT); mikan((-.30, -.05, TT + .027), seed=1); mikan((-.24, .02, TT + .027), seed=6); yunomi((-.38, .10, TT)); r = bro2((0, .80, .06), 0); s_ = sis()
-        for k, l, h in ((0, 8, 14), (60, 10, 16), (96, 26, 40), (N, 28, 42)):
+        for k, l, h in ((0, 10, 30), (60, 12, 32), (96, 28, 46), (N, 30, 48)):
             r.sit(l, head=(h, 0, 0)); [(r.reach(q, (x * .30, .30, TT + .03), (x * .6, .3, -.5)), r.hand(q, (-x * .3, -1, 0), (0, 0, -1), 8)) for q, x in (('L', 1), ('R', -1))]; r.key(k)
-        dolly((.34, -1.50, 1.18), (.02, .0, .27), (.22, -1.26, 1.08), (.05, .0, .30), 42, 2.8, (.12, -.05, .48))
+        dolly((.34, -1.50, 1.20), (.02, .0, .20), (.22, -1.26, 1.08), (.05, .0, .25), 42, 2.8, (.12, -.05, .48))
 elif sn == 'three':
     room(lamp=.62); outside(); kotatsu(DR); dress(); key_light(.7); [setattr(o, 'visible_camera', False) for o in bpy.data.objects if o.name.startswith(('lp', 'cord'))]; b = boss(); ps = [sis(), bro(), bro2()]; place = [((-.37, .02), R(90)), ((.37, .02), R(-90)), ((0, .24), 0)]
     for i, ((x, y), rz) in enumerate(place):
@@ -205,7 +205,7 @@ elif sn == 'years':
         o.parent = None; w0 = Vector((-.27, .03, TT)) + o.location; k0 = st + (en - st) * i / 91; r0 = o.rotation_euler.z; pk = (w0 + base_[i]) / 2; pk.z = max(w0.z, base_[i].z) + .10; D_ = 7
         for u in range(D_ + 1): t = u / D_; q = w0 * (1 - t) ** 2 + pk * 2 * t * (1 - t) + base_[i] * t * t; o.location = q; o.rotation_euler = (0, .5 * math.sin(math.pi * t), r0); o.keyframe_insert('location', frame=k0 + u); o.keyframe_insert('rotation_euler', frame=k0 + u)
     def sky(k):
-        d = (k % 24) / 24; h = math.sin(d * 2 * math.pi); day = ease(h * 1.6 + .5); sun.data.energy = 8 + 40 * day; sun.data.color = mix((.40, .58, 1), (1, .95, .86), day); sp.energy = 3.2 * max(0, h); sp.color = mix((1, .62, .34), (1, .95, .88), max(0, h)); so.rotation_euler = (R(-58 + 10 * h), 0, R(-55 + 220 * d) * .5)
+        d = (k % 33) / 33; h = math.sin(d * 2 * math.pi); day = ease(h * .62 + .5); sun.data.energy = 8 + 40 * day; sun.data.color = mix((.40, .58, 1), (1, .95, .86), day); sp.energy = 3.2 * max(0, h); sp.color = mix((1, .62, .34), (1, .95, .88), max(0, h)); so.rotation_euler = (R(-58 + 10 * h), 0, R(-55 + 220 * d) * .5)
         y = max(0, min(91, round((k - st) / (en - st) * 91 + .0))); [[setattr(c, 'hide_render', i != y) for c in t.children] for i, t in enumerate(T)]
     per.append(sky); dolly((.10, -1.55, .92), (0, .0, .46), (.0, -1.44, .84), (0, .0, .45), 33, 3.5, (0, -.08, .48))
 elif sn == 'garden':
@@ -214,7 +214,7 @@ elif sn == 'garden':
         for k in range(0, N + 1, 6):
             u = math.sin(k * .16 + i * 2.1); q.sit(4, head=(0, 0, 10 * math.sin(k * .11 + i)))
             for h, x in (('L', 1), ('R', -1)):
-                rz = q.arm.rotation_euler.z; fw = Vector((math.sin(rz), -math.cos(rz), 0)); sd = Vector((math.cos(rz), math.sin(rz), 0)); up = .42 * max(0, u * (1 if h == 'L' else -.6)); q.reach(h, q.arm.location + fw * .34 + sd * x * (.24 + .12 * up) + Vector((0, 0, .62 + q.arm.location.z + up + .1)), tuple(sd * x + Vector((0, 0, -.6))))
+                rz = q.arm.rotation_euler.z; fw = Vector((math.sin(rz), -math.cos(rz), 0)); sd = Vector((math.cos(rz), math.sin(rz), 0)); up = .62 * max(0, u * (1 if h == 'L' else -.6)); q.reach(h, q.arm.location + fw * .34 + sd * x * (.24 + .12 * up) + Vector((0, 0, .62 + q.arm.location.z + up + .1)), tuple(sd * x + Vector((0, 0, -.6))))
             q.key(k)
     kotatsu(DR); stack((0, 0, TT), 300, (4, 3)); snow = mat('snow', (.86, .87, .90), .8, noise=.05, nscale=5, bump=1.0)
     for o in list(bpy.data.objects):                 # 障子の外側：柱・縁側・軒・壁
