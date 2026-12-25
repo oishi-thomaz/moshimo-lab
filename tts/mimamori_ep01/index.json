@@ -1,12 +1,12 @@
 {
  "k1": {
-  "dur": 6.375,
+  "dur": 6.145,
   "voice": "Aoede",
   "text": "むすめの、へやの、みまもりカメラから、しらない、おんなの、こえで、わたしの、こもりうた。",
   "model": "gemini-3.8-flash-tts"
  },
  "k2": {
-  "dur": 4.173,
+  "dur": 3.453,
   "voice": "Achernar",
   "text": "ねんねの、おふねに、のって…",
   "model": "gemini-3.8-flash-tts"
@@ -18,13 +18,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a1": {
-  "dur": 4.695,
+  "dur": 4.565,
   "voice": "Aoede",
   "text": "もりのアカリ、さんじゅうさんさい。おっとと、よんさいの、むすめと、さんにんぐらし。",
   "model": "gemini-3.8-flash-tts"
  },
  "a2": {
-  "dur": 4.634,
+  "dur": 4.454,
   "voice": "Aoede",
   "text": "おっとは、しゅうに、にかい、やきん。そのよるも、むすめと、ふたりだった。",
   "model": "gemini-3.8-flash-tts"
@@ -36,31 +36,31 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a4": {
-  "dur": 5.623,
+  "dur": 4.753,
   "voice": "Schedar",
   "text": "いちじ、よんじっぷん。ひなたのへや。こえを、けんち、しました。",
   "model": "gemini-3.8-flash-tts"
  },
  "a5": {
-  "dur": 4.373,
+  "dur": 3.263,
   "voice": "Aoede",
   "text": "ベッドの、よこに、おんなが、すわっていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "a6": {
-  "dur": 6.479,
+  "dur": 4.879,
   "voice": "Achernar",
   "text": "あしたの、あさまで、ゆらゆら、ひなた…",
   "model": "gemini-3.8-flash-tts"
  },
  "a7": {
-  "dur": 4.847,
+  "dur": 4.367,
   "voice": "Aoede",
   "text": "そのうたは、わたしが、つくった。ひなたの、ためだけの、うた。",
   "model": "gemini-3.8-flash-tts"
  },
  "a8": {
-  "dur": 2.661,
+  "dur": 2.511,
   "voice": "Aoede",
   "text": "うたえるのは、わたしだけの、はず。",
   "model": "gemini-3.8-flash-tts"
@@ -72,31 +72,31 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a10": {
-  "dur": 3.974,
+  "dur": 3.684,
   "voice": "Aoede",
   "text": "ドアを、あけると、だれも、いなかった。",
   "model": "gemini-3.8-flash-tts"
  },
  "a11": {
-  "dur": 5.375,
+  "dur": 4.615,
   "voice": "Aoede",
   "text": "まどには、かぎ。ひなたは、ベッドの、うえで、おきていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "a12": {
-  "dur": 2.355,
+  "dur": 2.265,
   "voice": "Leda",
   "text": "ママ、もういっかい。",
   "model": "gemini-3.8-flash-tts"
  },
  "a13": {
-  "dur": 7.779,
+  "dur": 5.929,
   "voice": "Aoede",
   "text": "ひなたが、みていたのは、わたしじゃない。たなの、うえの、カメラだった。",
   "model": "gemini-3.8-flash-tts"
  },
  "a14": {
-  "dur": 4.804,
+  "dur": 3.514,
   "voice": "Aoede",
   "text": "うたは、カメラの、スピーカーから、ながれていた。",
   "model": "gemini-3.8-flash-tts"
@@ -114,79 +114,79 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b2": {
-  "dur": 5.54,
+  "dur": 5.16,
   "voice": "Schedar",
   "text": "いちじ、さんじゅうはっぷん。はなしたひと。ゲスト、さくら。",
   "model": "gemini-3.8-flash-tts"
  },
  "b3": {
-  "dur": 3.915,
+  "dur": 3.445,
   "voice": "Aoede",
   "text": "ゲスト…？ さくらって、だれ？",
   "model": "gemini-3.8-flash-tts"
  },
  "b4": {
-  "dur": 4.292,
+  "dur": 4.052,
   "voice": "Aoede",
   "text": "かぞくの、ほかに、もうひとり。このカメラを、みられるひとが、いた。",
   "model": "gemini-3.8-flash-tts"
  },
  "b5": {
-  "dur": 5.922,
+  "dur": 5.222,
   "voice": "Schedar",
   "text": "さくら。しょうたいした、ひ。よねんまえの、しがつ、ここのか。",
   "model": "gemini-3.8-flash-tts"
  },
  "b6": {
-  "dur": 3.116,
+  "dur": 2.946,
   "voice": "Aoede",
   "text": "よねんまえの、しがつ。ひなたが、うまれた、つきだ。",
   "model": "gemini-3.8-flash-tts"
  },
  "b7": {
-  "dur": 2.773,
+  "dur": 2.213,
   "voice": "Schedar",
   "text": "しょうたいした、ひと。タクミ。",
   "model": "gemini-3.8-flash-tts"
  },
  "b8": {
-  "dur": 1.965,
+  "dur": 1.425,
   "voice": "Aoede",
   "text": "おっと、だった。",
   "model": "gemini-3.8-flash-tts"
  },
  "b9": {
-  "dur": 4.716,
+  "dur": 3.616,
   "voice": "Aoede",
   "text": "ねえ、さくらって、だれ？ カメラで、ひなたに、うたってた。",
   "model": "gemini-3.8-flash-tts"
  },
  "b10": {
-  "dur": 2.94,
+  "dur": 2.65,
   "voice": "Orus",
   "text": "…さくらさんが、うたったのか。",
   "model": "gemini-3.8-flash-tts"
  },
  "b11": {
-  "dur": 3.904,
+  "dur": 3.684,
   "voice": "Aoede",
   "text": "おっとは、なまえを、きいても、おどろかなかった。",
   "model": "gemini-3.8-flash-tts"
  },
  "b12": {
-  "dur": 2.371,
+  "dur": 2.161,
   "voice": "Orus",
   "text": "かえったら、ぜんぶ、はなす。カメラは、けさないで。",
   "model": "gemini-3.8-flash-tts"
  },
  "c0": {
-  "dur": 3.78,
+  "dur": 3.52,
   "voice": "Aoede",
   "text": "おっとは、しらない、おんなを、よねんまえから、しっていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "c1": {
-  "dur": 2.434,
+  "dur": 2.094,
   "voice": "Aoede",
   "text": "あさ。おっとは、まだ、かえってこない。",
   "model": "gemini-3.8-flash-tts"
@@ -198,7 +198,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c3": {
-  "dur": 4.638,
+  "dur": 4.108,
   "voice": "Aoede",
   "text": "ひなた。あれは、ママじゃ、ないの。",
   "model": "gemini-3.8-flash-tts"
@@ -210,13 +210,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c5": {
-  "dur": 4.415,
+  "dur": 4.115,
   "voice": "Aoede",
   "text": "よるの、ママ。きいたことの、ない、ことばだった。",
   "model": "gemini-3.8-flash-tts"
  },
  "c6": {
-  "dur": 3.69,
+  "dur": 3.41,
   "voice": "Leda",
   "text": "いつも、きてくれるよ。ママには、ないしょって。",
   "model": "gemini-3.8-flash-tts"
@@ -228,25 +228,25 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c8": {
-  "dur": 5.268,
+  "dur": 4.838,
   "voice": "Schedar",
   "text": "ゲスト、さくら。はなした、かいすう。よんひゃく、じゅうに、かい。",
   "model": "gemini-3.8-flash-tts"
  },
  "c9": {
-  "dur": 5.956,
+  "dur": 5.066,
   "voice": "Aoede",
   "text": "にねんまえから。わたしが、ねたあとに、むすめと、はなしていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "c10": {
-  "dur": 3.709,
+  "dur": 3.389,
   "voice": "Aoede",
   "text": "さいごの、きろくにだけ、こえが、のこっていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "c11": {
-  "dur": 4.785,
+  "dur": 4.075,
   "voice": "Achernar",
   "text": "アカリさん、ごめんなさい。ひなたちゃんを、かえして…",
   "model": "gemini-3.8-flash-tts"
