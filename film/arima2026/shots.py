@@ -32,7 +32,14 @@ def tgt(t, ks):
     if t <= ts[0]: return p_(ks[0][1], t)
     if t >= ts[-1]: return p_(ks[-1][1], t)
     i = np.searchsorted(ts, t) - 1; return L_(p_(ks[i][1], t), p_(ks[i + 1][1], t), ease((t - ts[i]) / (ts[i + 1] - ts[i])))
+def aside(p, l, k):
+    """見る先を左へずらして、主役を画面の右に置く"""
+    d = p - l; n = np.array([-d[1], d[0], 0]); return p + n * k
 hand = lambda t, a: a * np.array([math.sin(t * 1.7) + .5 * math.sin(t * 3.9 + 1), 0, math.sin(t * 2.3 + 2) + .4 * math.sin(t * 5.1)])
+
+def res_cam(t, u):
+    c = track(2800, 15, 3.0); p = p_(WIN, t); w = L_(19, 9.5, ease(u)); d = np.linalg.norm(p - c); return c, up(aside(p, c, w / d * .23), 1.35), 36 * d / w
+
 
 SHOTS = [  # 名前, 開始, 終了, 速さ, カメラ(t,u)->(位置, 見る先, 焦点距離)
  ('open',  -19.8, -14.8, 1, lambda t, u: ((L_(-10, 40, ease(u)), -56, 38), (L_(-70, -20, ease(u)), 120, 2), L_(22, 26, u))),
@@ -53,7 +60,7 @@ SHOTS = [  # 名前, 開始, 終了, 速さ, カメラ(t,u)->(位置, 見る先,
  ('after', 155.0, 160.4, 1, lambda t, u: ((-88, -42, 5), up(p_(WIN, t), 1.45), key(t, [(155, 78), (158, 80), (160.4, 118)]))),
  ('rep1',  148.6, 153.5, .6, lambda t, u: ((-118, -11.5, 5.2), up(p_(TOP, t), 1.1), key(t, [(148.6, 430), (153.5, 330)]))),
  ('rep2',  151.75, 154.35, .30, lambda t, u: ((-1.2, -27, 3.0), (key(t, [(151.75, 8), (153.2, -.6), (154.35, -1.2)]), -7.8, 1.35), 40)),
- ('result', 162.5, 174.5, 1, lambda t, u: (track(2856, 13, 2.6), up(p_(WIN, t), 1.45), key(t, [(162.5, 215), (174.5, 100)]))),
+ ('result', 162.5, 174.5, 1, lambda t, u: res_cam(t, u)),
 ]
 N = [int(round((b - a) / v * FPS)) for _, a, b, v, _ in SHOTS]; START = np.r_[0, np.cumsum(N)][:-1]; TOTAL = sum(N); NAME = {s[0]: i for i, s in enumerate(SHOTS)}
 
