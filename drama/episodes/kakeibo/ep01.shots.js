@@ -50,7 +50,7 @@ const SHOTS = [
   // ── 1. 毎月25日
   { at: 'a1', draw(g, lt, D0, S) { sachiS(g, lt, D0, S, [], { ...liv, eyes: 'normal', brow: 0, mouth: 'line', lightFrom: 'right' }); card(g, lt, '高瀬サチ（35）', '夫と、6歳の娘と、3人暮らし'); } },
   { at: 'a2', draw(g, lt, D0) { pan(g, lt, D0, [540, 880, 1.12], [540, 900, 1.02], g2 => tableTop(g2, { t: lt })); lab(g, lt, '12月26日　夜'); } },
-  { at: 'a3', finish: { vignette: 0.55 }, draw(g, lt, D0) { nphone(g, lt, D0, (p, w, h) => dayView(p, w, h, { t: lt + 9, hi: lt < D0 * 0.62 ? 0 : 1, hiK: lt < D0 * 0.62 ? inv(D0 * 0.3, D0 * 0.4, lt) : inv(D0 * 0.62, D0 * 0.7, lt) }), { y: lerp(960, 760, ease(clamp(lt / D0))), z0: 1.0, z1: 1.25 }); } },
+  { at: 'a3', finish: { vignette: 0.55 }, draw(g, lt, D0) { nphone(g, lt, D0, (p, w, h) => dayView(p, w, h, { t: lt + 9, hi: lt < D0 * 0.62 ? 0 : 1, hiK: lt < D0 * 0.62 ? inv(D0 * 0.3, D0 * 0.4, lt) : inv(D0 * 0.62, D0 * 0.7, lt) }), { y: lerp(960, 930, ease(clamp(lt / D0))), z0: 1.0, z1: 1.09 }); } },
   { at: 'a4', draw(g, lt, D0, S) { sachiS(g, lt, D0, S, [], { ...liv, eyes: 'narrow', brow: 0.3, look: 0.3, mouth: 'frown', lightFrom: 'right' }); lab(g, lt, '3年前に買った、この家'); } },
   { at: 'a5', draw(g, lt, D0, S) { sachiS(g, lt, D0, S, ['a5'], { ...liv, eyes: 'normal', brow: -0.3, look: 0.6, lightFrom: 'right', z0: 1.05, z1: 1.08 }); } },
   { at: 'a6', draw(g, lt, D0, S) { faceS(g, lt, D0, S, 'yuuji', ['a6'], { ...liv, eyes: 'normal', brow: 0.3, mouth: 'smile', look: -0.4 }); card(g, lt, '高瀬ユウジ（38）', 'サチの夫'); } },

@@ -203,7 +203,7 @@ export function bowls(g, { tagK = 1 } = {}) {
 // スリッパ（上から）。big＝大人用、small＝子ども用（ハナ）。foot＝大人用に足を入れる
 export function slippers(g, { small = 1, big = 0, hiK = 0, foot = 0 } = {}) {
   vgrad(g, -300, -300, W + 600, H + 600, [[0, '#b08a60'], [1, '#6a4c30']]); for (let i = 0; i < 8; i++) line(g, -300, 100 + i * 230, W + 300, 100 + i * 230, 5, 'rgba(60,36,16,.28)');
-  const one = (x, y, s, c, c2, nm, ft) => { g.save(); g.translate(x, y); g.scale(s, s); ell(g, 8, 14, 98, 236, 'rgba(0,0,0,.25)'); ell(g, 0, 0, 94, 230, c2); if (ft > 0) { g.save(); g.translate(0, (1 - ft) * 420); fillRR(g, -58, 0, 116, 620, 50, '#5a5a6a'); ell(g, 0, -40, 66, 170, '#5a5a6a'); g.restore(); }
+  const one = (x, y, s, c, c2, nm, ft) => { g.save(); g.translate(x, y); g.scale(s, s); ell(g, 8, 14, 98, 236, 'rgba(0,0,0,.25)'); ell(g, 0, 0, 94, 230, c2); if (ft > 0) { g.save(); g.translate(0, (1 - ft) * 420); fillRR(g, -58, 0, 116, 1400, 50, '#5a5a6a'); ell(g, 0, -40, 66, 170, '#5a5a6a'); g.restore(); }
     g.beginPath(); g.moveTo(-98, -10); g.bezierCurveTo(-112, -300, 112, -300, 98, -10); g.quadraticCurveTo(0, -60, -98, -10); g.closePath(); g.fillStyle = c; g.fill(); if (nm) hand(g, nm, 0, -122, { size: 74, align: 'center', color: '#2a1c3a', seed: 4 }); g.restore(); };
   if (big > 0) { g.save(); g.globalAlpha = clamp(big); one(250, 640, 1.35, '#b89ae0', '#e8ddf6', '', foot); one(510, 640, 1.35, '#b89ae0', '#e8ddf6', '', foot); g.restore(); }
   const sx = big > 0 ? 770 : 420, d = big > 0 ? 180 : 250, s = big > 0 ? 0.92 : 1.35; one(sx, big > 0 ? 780 : 660, s, '#ff9ab4', '#ffe2ea', 'ハ', 0); one(sx + d, big > 0 ? 780 : 660, s, '#ff9ab4', '#ffe2ea', 'ナ', 0);
