@@ -166,6 +166,7 @@ def mimamori_cam(name, loc, rot_z, tilt=25, leds=True):
 def empty_at(name, loc):
     o = link(bpy.data.objects.new(name, None))
     o.location = loc
+    bpy.context.view_layer.update()  # 子を付ける前に位置を確定させる（しないと子が2倍ずれる）
     return o
 
 def frame_photo(name, loc, rot_z, w=0.14, h=0.18, color=(200, 180, 150)):
@@ -334,7 +335,7 @@ def build_dining(o):
         g.rotation_euler = (0, 0, rot)
         return g
     chair('chairA', 0.0, 0.85, 0.0)                  # アカリ（奥）
-    chair('chairK', 0.95, 0.2, math.radians(90), h=0.62)   # ひなた（右・子ども用の高いいす）
+    chair('chairK', 0.95, 0.2, math.radians(-90), h=0.62)   # ひなた（右・子ども用の高いいす）
     chair('chairT', 0.0, -0.45, math.pi)             # 夫（手前・空いている）
     for x, y in ((0.0, 0.42), (0.45, 0.2)):
         cylinder('plate', 0.11, 0.015, V(x, y, 0.75), M('white'), seg=32, bevel=0.004)
