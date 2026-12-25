@@ -1,0 +1,75 @@
+name: d3-render
+# いつわ劇場 3D（人形劇・クレイ風）の試作カットを Blender（Cycles・CPU）で描き出す
+# コマを12台に分けて同時に描いて、最後に動画にまとめる
+on:
+  workflow_dispatch:
+    inputs:
+      shot:
+        description: 'カット名（okihai_test.py のショット）'
+        default: 'wide_push'
+      frames:
+        description: '全コマ数'
+        default: '120'
+      samples:
+        description: 'サンプル数'
+        default: '32'
+
+concurrency:
+  group: d3-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drama3d
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Blender と日本語フォント
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null
+          pip install -q bpy==5.3.1 pillow
+      - name: 描き出し
+        env:
+          D3_OUT: ${{ github.workspace }}/frames
+        run: |
+          N=${{ github.event.inputs.frames }}
+          P=${{ matrix.part }}
+          PER=$(( (N + 11) / 12 ))
+          S=$(( P * PER + 1 )); E=$(( S + PER - 1 )); [ $E -gt $N ] && E=$N
+          [ $S -gt $N ] && { echo "なし"; mkdir -p frames; exit 0; }
+          python drama3d/okihai_test.py ${{ github.event.inputs.shot }} 100 ${{ github.event.inputs.samples }} $S $E 2>&1 | grep -vE "^Fra:|Sample" | tail -20
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.part }}
+          path: frames/
+          retention-days: 3
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+      - name: 動画にまとめる
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          ls frames | head -3; ls frames | wc -l
+          ffmpeg -y -framerate 24 -pattern_type glob -i 'frames/*.png' -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -movflags +faststart clip.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip
+          path: clip.mp4
+          retention-days: 7
