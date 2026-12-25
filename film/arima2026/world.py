@@ -114,10 +114,10 @@ def person(k):
 
 
 def tree(k, rnd):
-    V, F, M = [], [], []; h = rnd.uniform(6, 13); ev = k % 3 != 2; nl = 1300
+    V, F, M = [], [], []; h = rnd.uniform(5, 14); fx = rnd.uniform(.75, 1.35); ev = k % 3 != 2; nl = 1300
     t = tube(np.array([[0, 0, -.5], [.05, .1, h * .35], [0, .2, h * .8]]), .18, 6); V += [tuple(v) for v in t]; F += tubeF(3, 6); M += [0] * len(F)
     for i in range(nl):
-        a, b = rnd.random() * 6.283, math.acos(rnd.uniform(-1, 1)); r = rnd.random() ** .4; p = np.array([math.cos(a) * math.sin(b) * h * .30, math.sin(a) * math.sin(b) * h * .30, math.cos(b) * h * .36 + h * .62]) * [r, r, 1]; s = rnd.uniform(.17, .40) * h / 10; n = np.array([rnd.gauss(0, 1) for _ in range(3)]); n /= np.linalg.norm(n); u = np.cross(n, [0, 0, 1.]); u /= np.linalg.norm(u) + 1e-6; w = np.cross(n, u); o = len(V); V += [tuple(p + s * (c * u + d * w)) for c, d in ((-1, -.6), (.2, -1), (1, .3), (-.1, 1))]; F.append((o, o + 1, o + 2, o + 3)); M.append(1)
+        a, b = rnd.random() * 6.283, math.acos(rnd.uniform(-1, 1)); r = rnd.random() ** .4; p = np.array([math.cos(a) * math.sin(b) * h * .30 * fx, math.sin(a) * math.sin(b) * h * .30 * fx, math.cos(b) * h * .36 + h * .62]) * [r, r, 1]; s = rnd.uniform(.17, .40) * h / 10; n = np.array([rnd.gauss(0, 1) for _ in range(3)]); n /= np.linalg.norm(n); u = np.cross(n, [0, 0, 1.]); u /= np.linalg.norm(u) + 1e-6; w = np.cross(n, u); o = len(V); V += [tuple(p + s * (c * u + d * w)) for c, d in ((-1, -.6), (.2, -1), (1, .3), (-.1, 1))]; F.append((o, o + 1, o + 2, o + 3)); M.append(1)
     o = mesh(f'tree{k}', V, F); o.data.materials.append(simple('trunk', (.09, .065, .045), .9)); m = bpy.data.materials.get('leafE' if ev else 'leafW') or randmat('leafE' if ev else 'leafW', [rgb(52, 70, 34), rgb(64, 78, 40), rgb(44, 60, 34), rgb(74, 82, 44)] if ev else [rgb(120, 88, 50), rgb(134, 100, 56), rgb(108, 84, 56), rgb(146, 104, 52)]); o.data.materials.append(m); o.data.polygons.foreach_set('material_index', M); return o
 
 
@@ -157,7 +157,7 @@ def build(near=None, crowd=1.0):
         mesh(f'hp{k}', tube(np.array([c - [0, 0, .3], c + [0, 0, 2.7]]), .10, 10), tubeF(2, 10), simple('polew', (.8, .8, .8), .4)); [mesh(f'hr{k}{i}', tube(np.array([c + [0, 0, .35 + i * .8], c + [0, 0, .75 + i * .8]]), .104, 10), tubeF(2, 10), simple('poler', (.65, .02, .03), .4)) for i in range(2)]
         for sg in (1, -1): p = c + [0, 0, 2.2] + n * .12 * sg; e_ = T_ * .30 * -sg; quad_img(f'hf{k}{sg}', [p - e_ + [0, 0, -.55], p + e_ + [0, 0, -.55], p + e_ + [0, 0, .6], p - e_ + [0, 0, .6]] if sg > 0 else [p - e_ + [0, 0, -.55], p + e_ + [0, 0, -.55], p + e_ + [0, 0, .6], p - e_ + [0, 0, .6]], f'{GEN}/f{k:02d}.png')
     # 木立と町並み
-    tr = [tree(k, rnd) for k in range(6)]; P = []; 
+    tr = [tree(k, rnd) for k in range(12)]; P = []; 
     for _ in range(3200):
         a = rnd.random() * C.LAP; q = rnd.choice((44, 52, 66, 90, 130, 180)) + rnd.uniform(-4, 14); home = a < 230 or a > 1240
         if home: q += 120
@@ -165,7 +165,7 @@ def build(near=None, crowd=1.0):
         cx, cy = 401 - math.cos(math.radians(43)) * 90, 234 + math.sin(math.radians(43)) * 90; t_ = np.clip(((X - 254) * 147 + (Y - 370) * -136) / (147 ** 2 + 136 ** 2), -.6, 1.1); dc = math.hypot(X - 254 - 147 * t_, Y - 370 + 136 * t_)
         if dc < 48 or q < 74 and 900 < a < 1240: continue
         P.append((X, Y, float(C.gz(np.array([X]), np.array([Y]))[0]) - .2))
-    P = np.array(P); wh = rg.integers(0, 6, len(P)); [scatter(f'trs{k}', tr[k], P[wh == k]) for k in range(6)]
+    P = np.array(P); wh = rg.integers(0, 12, len(P)); [scatter(f'trs{k}', tr[k], P[wh == k]) for k in range(12)]
     b = mesh('hs', *box(-6, 6, -5, 5, -4, 7), randmat('house', [rgb(200, 196, 188), rgb(170, 164, 156), rgb(150, 140, 128), rgb(186, 176, 160), rgb(128, 128, 134)]), False); b2 = mesh('hb', *box(-14, 14, -8, 8, -4, 26), randmat('bldg', [rgb(196, 194, 190), rgb(170, 172, 176), rgb(188, 178, 164)]), False); Q, Q2 = [], []
     for _ in range(1500):
         a = rnd.random() * 6.283; r = rnd.uniform(430, 1250); X, Y = 100 + r * math.cos(a), 135 + r * math.sin(a) * .9
