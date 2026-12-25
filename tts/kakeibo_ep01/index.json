@@ -126,9 +126,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b5": {
-  "dur": 4.748,
+  "dur": 5.49,
   "voice": "Sulafat",
-  "text": "だれかが、まねたじ、じゃない。これは、わたしの、じだ。",
+  "text": "だれかが、まねた文字じゃない。私が、自分で書いた文字だ。",
   "model": "gemini-3.8-flash-tts"
  },
  "b6": {
@@ -216,9 +216,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c6": {
-  "dur": 3.722,
+  "dur": 4.251,
   "voice": "Sulafat",
-  "text": "となりの、スリッパは、わたしの、あしに、ぴったり、だった。",
+  "text": "隣のスリッパは、私の足に、ぴったりだった。",
   "model": "gemini-3.8-flash-tts"
  },
  "c7": {
