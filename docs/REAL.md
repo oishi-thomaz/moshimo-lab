@@ -36,6 +36,7 @@
    - 2026/12/17 に足した部屋（engine/real/lib/rooms2.py。from rooms2 import *）：night_town(lit_from)（夜のマンション群の窓の明かり。-99＝全部つく・0＝左半分が消えた・99＝全部消えた）・yoshitsu(mode=tv/dark/read/morning/noon/unplug)（洋室の寝室：ベッド・テレビ・豆電球・カーテン。ベッドの人は chr の clip で掛け布団から上だけ見せる）・stairs()（駅の階段とエスカレーター）・living(mode=mess/clean/bath)（夜のリビング：ソファ・洗い物の山・洗濯かご）・train_car()（通勤電車の車内・ロングシート・つり革）・juku_night(cars)（夜の塾の前と迎えの車。看板は REAL_TEX の juku_sign.png）・carport(car, view=house/busstop)（郊外の一戸建てと駐車場のミニバン／田舎の駅前のバス停）・kyutoshitsu()（会社の給湯室）。
    - 2026/12/19 に足した部屋（engine/real/lib/rooms3.py。from rooms3 import *）：hospital(mode=hall/room)（病院の産科の廊下：左にベンチ・右に引き戸と札／陣痛室：手すりつきのベッド・モニターの台・カーテン）・gym(light=morning/evening)（市民体育館のバドミントンのコート：木の床・白い線・ネット・高い窓）・jikka(mode=mess/neat)（お正月の実家の和室：こたつとみかん・障子の昼の光・左に押し入れ。mess は荷物があふれ、neat は段ボールに詰めて積んである、plain はふすまを閉めたふつうの和室）。
    - 2026/12/22 に足した部屋（engine/real/lib/rooms4.py。from rooms4 import *）：ekimae_xmas()（クリスマス前の夕方の駅前・長いベンチ・イルミネーション）・kotatsu_room(tv=on/off/mark/None, n_mikan, light=night/day, cam=wide/close)（こたつの居間。mark は壁に四角い跡だけ）・oneroom(mode=dark/ring/night/day)（一人暮らしのワンルーム。ring はスマホの着信で明るい）・roka()（マンションの廊下の玄関ドア）・truck(full)（配送トラックの荷台・夕方）・hikidashi(kusuri)（会社の机の引き出しを上から）・cafe()（窓ぎわの横長テーブル）・classroom(view=seats/board, board=画像)（高校の教室）・gakko_roka()（学校の廊下）・sento(on)（夕方の商店街の銭湯／空き地）・asagohan(stage=0〜3)（朝の食卓の寄り）・yushoku(what=karaage/fish/cans)（夜の食卓の寄り）・kandana(n)（台所の棚のサバ缶）。小物 onigiri・tamagoyaki・yunomi・sara・mikan・kago・fish_plate・karaage_plate・saba_can・danboru。空は _yuyake()（冬の夕方）。
+   - 2026/12/25 に足した部屋（engine/real/lib/rooms5.py。from rooms5 import *）：kotatsu_kane(lay)（こたつの上に札束の山。0 で何もない）・satsuyama(x, y, z, nx, ny, lay)（札束の山だけ）・eigakan(mode=full/few/empty, light=on/dark)（スクリーン側から見た映画館の300席。客席の人もここで作る。dark はほぼ真っ黒になるので、暗くするときは on を shot() の暗さで落とす）・yakiniku(mode=mori/kara/sukoshi/nashi)（焼肉の食べ放題の席。nashi は皿なし）・niku_plate(full)・enmon()（桜と幼稚園の門）・kaigi()（会議室・横長の机とホワイトボード）・elevator()・toshokan()（図書館の読書机と本棚）・teishoku(view=regi/zen)（定食屋のレジ／から揚げ定食の寄り）・genkan()（家の中から見た夕方の玄関）。fbox() は何百個も並べるときの速い箱。
    - カメラの高さは 1.4〜1.6m、レンズ 28〜32mm（人物の撮り方とそろえる。人物は高さ1.2mから見下ろさずに撮っている）。人物が立つ床が画面の下 1/3 に入るように。
    - 光は明るすぎない：天井の照明 emission 8、area は 160 と 60 くらい、外の光 1.6、world 0.3〜0.6。AgX。白飛び・真っ黒がないか確かめる。
    - ガラスは window_glass（屈折のガラスは黒くなる）。店の中に見せる商品は emit_img の画像を壁より手前に貼る。
@@ -46,6 +47,7 @@
    - pose(arms, legs, head, yaw, mouth)：three.js のラジアンのまま。arms[0] が画面の左側（キャラの右手）。腕の x がマイナスで前・上、arms[1] の z がプラスで外へ開く。yaw は体の向き（0 が正面、π×0.88 で後ろ姿）。歩きは walk(位相) で4枚。口パクは mouth True/False の2枚。
    - 1本のファイルの中で stage() → Person を作る → pose → shoot('名前') をくり返す。名前は 役_ポーズ（oji_yell1 など）。ref には基準の立ち姿を1つ。
    - 2026/12/22 に足した：engine/real/lib/cast.py（from cast import *）。cast(key, 見た目, {名前: ポーズ}, items=, warm=) で人物を短く書く（POSE に stand・talk・phone・call・think・happy・guts・odoroki・sigh・smile・back、aruki() で歩き4枚、SIT で座った足、MEGANE・CAP・box_item などの小物）。prop('prop_x', 部品, shadow=False) は空中に浮く小物（影なし）。spritemeta は足もとの影が枠で四角く切れないように端を薄くする。
+   - 2026/12/25 に足した：engine/real/lib/animals.py（from animals import *）。dobutsu(key, 'inu'/'neko', 色, {名前: dict(pose=tatsu/osuwari/kou/tobi, yaw=, eyes=, mouth=, tilt=)}) で箱の犬と猫（名前は prop_<key>_<名前>。1.8倍で撮るので h は人の背の高さ÷1.8）。rooms5 の tsukamu(f, 倍率) で、部屋の小物（札束・肉の皿・土鍋など）を prop_ の透過PNGとして撮れる（stage() → tsukamu → kage(False) → shoot。見本 0864・0866）。机の上の物を人の手前に重ねたいとき・ポンと入れ替えたいときに使う。
 5. 素材を荒く作る：`bash tools/real-assets.sh <番号> --preview`（2コアで7〜8分）。場面を1つ直すときは `--only storeC,oji_yell1`。
 6. エンジン（engine/videos/<番号>.js）：0692r.js をコピーして場面を書き換える。
    - 背景：shot(名前, t, 長さ, 寄り0, 寄り1, x0, x1, y0, y1, 暗さ)。溶かすときは swap。
@@ -54,7 +56,7 @@
    - 吹き出しと図解：makeGfx({bubs, css, html, ids})・bub(キー, x, y, t, 出る秒, 消える秒)・hearts。数字は setTop、出典は setHud（story.js のまま）。
    - 背景の中の板（出禁の扉の灰色など）は plate() と screenRect()。毎フレーム消すものは onFrame で。
    - 場面は wrap(f) で包む。素材は loadReal(DIR, BG, SP, {キー: 'ファイル'}) で読んでから runStory。META は今までどおり（v2: true・hookLine・series・titleHtml・ask・caption・hashtags・endStats・sources）。
-   - 2026/12/22 に足した：engine/realkit.js。K.big（大きな数字）・grid（人か四角を100個）・bars・cols・two（左右でくらべる）・line（折れ線）・paper（紙がバン）・chat（スマホのメッセージ）・steam（湯気）と、film({dir, bg, sp, bubs, shot0, plan, narr, send, note, src, meta}) で字幕の時間割・小数と%の読みがな・キャプションまでまとめて作る（見本 0852〜0863）。字幕は1行14.6字まで（英数字は0.62字で数える。超えると3行になる）。
+   - 2026/12/22 に足した：engine/realkit.js。K.big（大きな数字）・grid（人か四角を100個）・bars・cols・two（左右でくらべる）・line（折れ線）・paper（紙がバン）・chat（スマホのメッセージ）・steam（湯気）と、film({dir, bg, sp, bubs, shot0, plan, narr, send, note, src, meta}) で字幕の時間割・小数と%の読みがな・キャプションまでまとめて作る（見本 0852〜0863）。K.four（研究の4つの組のカード。2026/12/25）も使える。題名が長い回は film に start: 4.4 のように最初の字幕の秒を渡す（題名を読み切るため）。0秒目は、異変がもう始まっている絵にする（途中から始めるには出る秒をマイナスにする）。字幕は1行14.6字まで（英数字は0.62字で数える。超えると3行になる）。
 7. 確かめる：静止画15枚（0・0.4・1・2・3秒を含む）を書き出して全部目で見る。いつもの確認（0秒目がサムネになる・0.6秒までに異変・文字のかぶり・はみ出し・暗すぎ）に加えて：人物の足が浮いていない／床にめり込んでいない、人物と背景の光の向きと明るさが合っている、人物の大きさが遠近と合っている、カウンターや机で切った線が自然。`bash tools/flicker.sh <番号>` も通す。
 8. commit・push：engine/real/<番号>/ と engine/videos/<番号>.js（素材は入れない）。push すると Actions の real-assets が本番の画質で素材を作って cache に入れる（1本15〜25分）。書き出し（daily-render）はその cache を使う。cache がなければ書き出しの中で作る。
 

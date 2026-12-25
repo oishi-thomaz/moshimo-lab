@@ -1,6 +1,7 @@
 // リアル版の図解と組み立ての部品（2026/12/22 0852〜）。real.js の上に乗せて、1本の js を短く書くためのもの。
 //   K.big / grid / bars / cols / two / line / paper / chat / steam：よく使う図解（HTML）。毎フレーム wrap が消すので、場面の中で呼ぶだけ
 //   film({ dir, bg, sp, bubs, css, html, ids, shot0, plan, narr, send, note, src, meta })：字幕の時間割・読みがな・キャプション・素材の読み込みまでまとめてやる
+//   K.four：4つの組のカード（研究の組分け。2026/12/25 0867〜）
 //   two(f)：字幕2つにまたがる場面（[a, b] を返す）。three(f) は3つ
 import { clamp, lerp, ease, easeOut, easeBack, fade } from './lib.js';
 import { runStory, endCard, setTop, setHud } from './story.js';
@@ -37,6 +38,10 @@ const CSS = `
 #gfx .ktwo .p i{display:block;font-style:normal;font-size:42px;line-height:1.25}
 #gfx .ktwo .p b{display:block;font-size:100px;line-height:1.15;margin-top:12px;color:var(--c,#fff);white-space:nowrap}
 #gfx .ktwo .p span{display:block;font-size:34px;margin-top:8px;opacity:.9}
+#gfx .kfour{position:absolute;left:70px;top:330px;width:940px;display:grid;grid-template-columns:1fr 1fr;gap:26px;opacity:0;color:#fff;font-weight:900;text-align:center}
+#gfx .kfour .p{height:270px;padding-top:44px;border-radius:32px;background:rgba(16,20,30,.66);border:5px solid var(--c,#8a90a0);box-sizing:border-box}
+#gfx .kfour .p i{display:block;font-style:normal;font-size:46px;line-height:1.25}
+#gfx .kfour .p b{display:block;font-size:64px;line-height:1.2;margin-top:12px;color:var(--c,#fff);white-space:nowrap}
 #gfx .kline{position:absolute;left:60px;top:310px;width:960px;height:680px;opacity:0;overflow:visible}
 #gfx .kline text{fill:#fff;font-weight:900;font-family:"Noto Sans CJK JP",sans-serif;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:8px}
 #gfx .kpaper{position:absolute;border-radius:10px;background:#fbfaf2;box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;text-align:center;color:#2a2f3a;font-weight:900}
@@ -54,11 +59,12 @@ const HTML = `<div class="kbig" id="kbig"><i id="kbL"></i><b id="kbB"></b><span 
 <div class="kbars" id="kbars">${[0, 1, 2, 3].map(i => `<div class="row" id="kr${i}"><div class="lab"></div><div class="bar"></div><div class="val"></div></div>`).join('')}</div>
 <div class="kcols" id="kcols">${[0, 1, 2, 3, 4].map(i => `<div class="c" id="kc${i}"><div class="bar"></div><div class="val"></div><div class="lab"></div></div>`).join('')}</div>
 <div class="ktwo" id="ktwo">${[0, 1].map(i => `<div class="p" id="kt${i}"><i></i><b></b><span></span></div>`).join('')}</div>
+<div class="kfour" id="kfour">${[0, 1, 2, 3].map(i => `<div class="p" id="kf${i}"><i></i><b></b></div>`).join('')}</div>
 <svg class="kline" id="kline" viewBox="0 0 960 680"></svg>
 <div class="kpaper" id="kpaper"></div>
 <div class="kchat" id="kchat"></div>
 ${Array.from({ length: ST }, (_, i) => `<div class="kst" id="kst${i}"></div>`).join('')}`;
-const IDS = ['kbig', 'kgrid', 'kbars', 'kcols', 'ktwo', 'kline', 'kpaper', 'kchat', ...Array.from({ length: ST }, (_, i) => 'kst' + i)];
+const IDS = ['kbig', 'kgrid', 'kbars', 'kcols', 'ktwo', 'kfour', 'kline', 'kpaper', 'kchat', ...Array.from({ length: ST }, (_, i) => 'kst' + i)];
 const html = (id, h) => { const e = $g(id); if (e._h !== h) { e.innerHTML = h; e._h = h; } return e; };
 let stUsed = 0;
 
@@ -106,6 +112,11 @@ export const K = {
       e.style.opacity = d ? u : 0; e.style.transform = `translateY(${(1 - easeOut(u)) * 40}px)`; if (!d) return;
       e.style.setProperty('--c', d.c || '#fff'); e.children[0].innerHTML = d.l; e.children[1].textContent = d.v; e.children[2].innerHTML = d.s || '';
     });
+  },
+  // 4つの組のカード [{l, v, c, on}, ...]（2×2）。on＝false で暗くする。old でもう出ている
+  four(t, items, { y = 330, old = false, step = 0.3 } = {}) {
+    const g = $g('kfour'); g.style.opacity = 1; g.style.top = y + 'px';
+    items.forEach((d, i) => { const e = $g('kf' + i), u = old ? 1 : clamp((t - 0.05 - i * step) / 0.28); e.style.opacity = u * (d.on === false ? 0.38 : 1); e.style.transform = `translateY(${(1 - easeOut(u)) * 40}px) scale(${d.on === true ? 1.03 : 1})`; e.style.setProperty('--c', d.c || GRAY); e.children[0].innerHTML = d.l; e.children[1].textContent = d.v || ''; });
   },
   // 折れ線 [[説明, 値, 数字], ...]。y0〜y1 を縦の幅に。u で左から描く（秒 t から自動）
   line(t, pts, y0, y1, col = RED, { d = 1.4, hold = false } = {}) {
