@@ -185,7 +185,7 @@ window.__stats = async () => {
   const day = ms => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
   if (!S.d) {
     const N = 16, j = await ins([{ insigh_type: 'vv_history', days: N, end_days: 1 }]), r = await get('/tiktok/v1/creator/m10n_center/reward_analytics?' + Q), D = {};
-    const today = Date.parse(day(Date.now()) + 'T00:00:00+09:00');
+    const today = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00+09:00'); // TikTok 側の日付は UTC で変わる（日本時間 0〜9時に取ると1日ずれるため）
     (j.vv_history || []).forEach((x, i) => { if (x.status === 0) (D[day(today - (N - i) * 86400e3)] ||= {}).v = x.value; });
     (r.daily_estimated_income || []).slice(-N).forEach(x => { (D[day(x.time * 1000)] ||= {}).r = Math.round(x.money.units + x.money.nanos / 1e9); });
     S.d = Object.keys(D).sort().map(k => 'D ' + k + ':' + (D[k].v ?? '') + ':' + (D[k].r ?? ''));
@@ -201,10 +201,10 @@ window.__stats = async () => {
   const want = S.list.filter(x => Date.now() / 1000 - x.ct < 10 * 86400);
   for (const x of want) {
     if (S.v[x.id]) continue; if (Date.now() - t0 > 34000) return '途中';
-    const j = await ins(['video_info', 'video_retention_rate_realtime', 'video_per_duration_realtime', 'video_rewards_data'].map(t => ({ insigh_type: t, aweme_id: x.id })));
+    const j = await ins(['video_info', 'video_retention_rate_realtime', 'video_per_duration', 'video_rewards_data'].map(t => ({ insigh_type: t, aweme_id: x.id })));
     const i = j.video_info || {}, rl = ((j.video_retention_rate_realtime || {}).value || {}).list || [], pc = n => rl[n] ? Math.round(rl[n].value * 100) : '';
     const rw = j.video_rewards_data && j.video_rewards_data.total ? Math.round(j.video_rewards_data.total.amount) : x.r;
-    S.v[x.id] = ['V ' + x.id, i.create_time || x.ct, (i.statistics || {}).play_count ?? x.v, (+(((j.video_per_duration_realtime || {}).value || {}).value || 0)).toFixed(1), pc(5), pc(10), rw, String(i.desc || '').split('\n')[0].replace(/[|]/g, '').slice(0, 16)].join('|');
+    S.v[x.id] = ['V ' + x.id, i.create_time || x.ct, (i.statistics || {}).play_count ?? x.v, ((+((j.video_per_duration || {}).value || 0)) / 1000).toFixed(1), pc(5), pc(10), rw, String(i.desc || '').split('\n')[0].replace(/[|]/g, '').slice(0, 16)].join('|');
   }
   const rows = [...S.d, ...Object.values(S.v), ...S.list.slice().sort((a, b) => b.r - a.r).slice(0, 12).map(x => 'T ' + x.id + '|' + x.v + '|' + x.r)];
   S.pages = ['']; for (const r of rows) { const k = S.pages.length - 1; if ((S.pages[k] + r).length > 880) S.pages.push(r); else S.pages[k] += (S.pages[k] ? '\n' : '') + r; }
