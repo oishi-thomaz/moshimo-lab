@@ -172,4 +172,43 @@ window.__runAll = async (items) => {
   }
   return out.join(' | ');
 };
+// ---- 数字の記録（2026/12/26〜）。もしもラボの TikTok Studio のタブで、予約のあとに呼ぶ（予約がない日も呼ぶ）。
+//   await window.__stats()     … 取り込み（最大40秒。途中 と返ったらもう一度）→ 済 と枚数
+//   window.__statsPage(0) (1) … 1回900字以内の文字列。空文字が返るまで順に呼んで、そのまま結果の JSON の stats に入れる
+// 行の形：D 日付:視聴:報酬 …（直近16日）／V 動画ID|公開|再生|平均視聴|5秒%|10秒%|報酬円|題名（直近10日）／T 動画ID|再生|報酬円（報酬の上位12本）
+// 取り込みは moshimo-analytics の tools/tiktok-stats-ingest.mjs
+window.__stats = async () => {
+  const S = window.__stS = window.__stS || { v: {} }, t0 = Date.now();
+  const Q = 'aid=1988&app_name=tiktok_creator_center&device_platform=web_pc&tz_name=Asia%2FTokyo&locale=ja-JP&region=JP';
+  const get = async u => (await fetch(u, { credentials: 'include' })).json();
+  const ins = tr => get('/aweme/v2/data/insight/?' + Q + '&type_requests=' + encodeURIComponent(JSON.stringify(tr)));
+  const day = ms => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
+  if (!S.d) {
+    const N = 16, j = await ins([{ insigh_type: 'vv_history', days: N, end_days: 1 }]), r = await get('/tiktok/v1/creator/m10n_center/reward_analytics?' + Q), D = {};
+    const today = Date.parse(day(Date.now()) + 'T00:00:00+09:00');
+    (j.vv_history || []).forEach((x, i) => { if (x.status === 0) (D[day(today - (N - i) * 86400e3)] ||= {}).v = x.value; });
+    (r.daily_estimated_income || []).slice(-N).forEach(x => { (D[day(x.time * 1000)] ||= {}).r = Math.round(x.money.units + x.money.nanos / 1e9); });
+    S.d = Object.keys(D).sort().map(k => 'D ' + k + ':' + (D[k].v ?? '') + ':' + (D[k].r ?? ''));
+  }
+  if (!S.list) {
+    const PR = ['M10N_PROGRAM_UNSPECIFIED', 'M10N_PROGRAM_CREATOR_INCENTIVES', ...Array(22).keys()], all = [];
+    for (let p = 0; p < 40; p++) {
+      const j = await get('/tiktok/v1/creator/m10n_center/reward_analytics_per_post?' + Q + '&scene=156&version_code=*&video_analytics_filter=' + encodeURIComponent(JSON.stringify({ video_analytics_display_time_range: 1, video_analytics_sort_by_type: 3, video_analytics_programs: PR })) + '&page=' + p);
+      const L = j.video_analytics_video_list || []; all.push(...L); if (!j.has_more || !L.length) break;
+    }
+    S.list = all.map(v => ({ id: v.video_id_str, ct: +v.publish_date_unix_time, v: v.views, r: v.est_rewards ? Math.round(v.est_rewards.units + v.est_rewards.nanos / 1e9) : 0 }));
+  }
+  const want = S.list.filter(x => Date.now() / 1000 - x.ct < 10 * 86400);
+  for (const x of want) {
+    if (S.v[x.id]) continue; if (Date.now() - t0 > 34000) return '途中';
+    const j = await ins(['video_info', 'video_retention_rate_realtime', 'video_per_duration_realtime', 'video_rewards_data'].map(t => ({ insigh_type: t, aweme_id: x.id })));
+    const i = j.video_info || {}, rl = ((j.video_retention_rate_realtime || {}).value || {}).list || [], pc = n => rl[n] ? Math.round(rl[n].value * 100) : '';
+    const rw = j.video_rewards_data && j.video_rewards_data.total ? Math.round(j.video_rewards_data.total.amount) : x.r;
+    S.v[x.id] = ['V ' + x.id, i.create_time || x.ct, (i.statistics || {}).play_count ?? x.v, (+(((j.video_per_duration_realtime || {}).value || {}).value || 0)).toFixed(1), pc(5), pc(10), rw, String(i.desc || '').split('\n')[0].replace(/[|]/g, '').slice(0, 16)].join('|');
+  }
+  const rows = [...S.d, ...Object.values(S.v), ...S.list.slice().sort((a, b) => b.r - a.r).slice(0, 12).map(x => 'T ' + x.id + '|' + x.v + '|' + x.r)];
+  S.pages = ['']; for (const r of rows) { const k = S.pages.length - 1; if ((S.pages[k] + r).length > 880) S.pages.push(r); else S.pages[k] += (S.pages[k] ? '\n' : '') + r; }
+  return '済 日' + S.d.length + ' 動画' + Object.keys(S.v).length + ' 全' + S.list.length + ' ページ' + S.pages.length;
+};
+window.__statsPage = n => (window.__stS && window.__stS.pages && window.__stS.pages[n]) || '';
 'ok';
