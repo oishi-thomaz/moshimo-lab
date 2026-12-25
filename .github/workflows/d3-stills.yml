@@ -1,0 +1,49 @@
+name: d3-stills
+# いつわ劇場 3D の静止画（試作カットと人物の見本）を同時に描き出す
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: 'サンプル数'
+        default: '64'
+
+concurrency:
+  group: d3-stills
+  cancel-in-progress: false
+
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job:
+          - { script: okihai_test.py, shot: wide }
+          - { script: okihai_test.py, shot: box }
+          - { script: okihai_test.py, shot: face }
+          - { script: char_sheet.py, shot: sheet }
+          - { script: char_sheet.py, shot: portrait }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drama3d
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Blender と日本語フォント
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null
+          pip install -q bpy==5.3.1 pillow
+      - name: 描き出し
+        env:
+          D3_OUT: ${{ github.workspace }}/stills
+        run: |
+          set -o pipefail
+          python drama3d/${{ matrix.job.script }} ${{ matrix.job.shot }} 100 ${{ github.event.inputs.samples }} 2>&1 | grep -vE "^Fra:|Sample" | tail -15
+          ls stills
+      - uses: actions/upload-artifact@v4
+        with:
+          name: still-${{ matrix.job.shot }}
+          path: stills/
+          retention-days: 7
