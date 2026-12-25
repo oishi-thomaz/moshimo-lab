@@ -41,6 +41,7 @@ jobs:
         env:
           D3_OUT: ${{ github.workspace }}/frames
         run: |
+          set -o pipefail
           N=${{ github.event.inputs.frames }}
           P=${{ matrix.part }}
           PER=$(( (N + 11) / 12 ))
@@ -48,6 +49,7 @@ jobs:
           [ $S -gt $N ] && { echo "なし"; mkdir -p frames; exit 0; }
           python drama3d/okihai_test.py ${{ github.event.inputs.shot }} 100 ${{ github.event.inputs.samples }} $S $E 2>&1 | grep -vE "^Fra:|Sample" | tail -20
           ls frames | wc -l
+          [ "$(ls frames | wc -l)" -gt 0 ]
       - uses: actions/upload-artifact@v4
         with:
           name: frames-${{ matrix.part }}

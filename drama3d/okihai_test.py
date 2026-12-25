@@ -51,9 +51,6 @@ if shot == 'wide_push':
     c.location = (-1.25, -0.22, 0.98); c.keyframe_insert('location', frame=120)
     c.data.lens = 24; c.data.keyframe_insert('lens', frame=1)
     c.data.lens = 28; c.data.keyframe_insert('lens', frame=120)
-    for fc in c.animation_data.action.fcurves if c.animation_data and c.animation_data.action else []:
-        for kp in fc.keyframe_points:
-            kp.interpolation = 'BEZIER'
     for f, o in [(1, 0.8), (52, 0.8), (54, 0.0), (56, 0.0), (59, 0.8), (120, 0.8)]:
         mio.set_eyes(o, look=(0.0, -0.9)); mio.key(f)
     tube, l = S['lights'][0]
