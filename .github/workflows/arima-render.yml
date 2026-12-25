@@ -1,0 +1,78 @@
+name: arima-render
+
+# ゆうとの個人的な遊び：有馬記念2026の予想レース動画（film/arima2026）を Blender で並べて描く。もしもラボの投稿とは無関係
+on:
+  workflow_dispatch:
+    inputs:
+      shots:
+        required: false
+        default: ''
+      samples:
+        required: false
+        default: '14'
+      scale:
+        required: false
+        default: '1.125'
+      chunk:
+        required: false
+        default: '62'
+      parallel:
+        required: false
+        default: '14'
+
+permissions:
+  contents: read
+
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    outputs:
+      list: ${{ steps.l.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: aa
+          key: arima-assets-${{ hashFiles('film/arima2026/fetch.py', 'film/arima2026/cards.py', 'film/arima2026/data.py') }}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra >/dev/null
+          pip install -q --break-system-packages pillow numpy scipy
+          [ -f aa/pa/withered_grass.jpg ] || python3 film/arima2026/fetch.py aa/pa
+          [ -f aa/gen/g16.png ] || python3 film/arima2026/cards.py aa/gen
+          ls aa/pa aa/gen
+      - id: l
+        run: cd film/arima2026 && echo "list=$(python3 chunks.py ${{ github.event.inputs.chunk }} '${{ github.event.inputs.shots }}')" >> "$GITHUB_OUTPUT"
+  render:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(github.event.inputs.parallel) }}
+      matrix:
+        c: ${{ fromJSON(needs.prep.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: aa
+          fail-on-cache-miss: true
+          key: arima-assets-${{ hashFiles('film/arima2026/fetch.py', 'film/arima2026/cards.py', 'film/arima2026/data.py') }}
+      - uses: astral-sh/setup-uv@v6
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null
+          uv venv -q -p 3.13 .v && uv pip install -q -p .v/bin/python bpy==5.3.1 numpy scipy
+      - env:
+          ARIMA_PA: ${{ github.workspace }}/aa/pa
+          ARIMA_GEN: ${{ github.workspace }}/aa/gen
+        run: |
+          set -o pipefail
+          .v/bin/python film/arima2026/scene.py --shot ${{ matrix.c.shot }} --from ${{ matrix.c.f }} --to ${{ matrix.c.t }} --samples ${{ github.event.inputs.samples }} --scale ${{ github.event.inputs.scale }} --out fr 2>&1 | grep -E "^Frame|Error|Traceback|line "
+          N=$(ls fr/*.jpg | wc -l); [ "$N" = "$(( ${{ matrix.c.t }} - ${{ matrix.c.f }} ))" ] || { echo "コマが足りない $N"; exit 1; }
+          A=$(printf %05d ${{ matrix.c.a }}); mkdir -p up; ffmpeg -v error -y -framerate 30 -start_number ${{ matrix.c.a }} -i fr/%05d.jpg -c:v libx264 -preset slow -crf 10 -pix_fmt yuv444p "up/$A.mp4"; ls -la up
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arima-${{ matrix.c.shot }}-${{ matrix.c.f }}
+          path: up/*.mp4
+          retention-days: 3
+          overwrite: true

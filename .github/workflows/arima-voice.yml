@@ -1,0 +1,42 @@
+name: arima-voice
+
+# ゆうとの個人的な遊び：有馬記念2026の予想レース動画（film/arima2026）の実況の声。もしもラボの投稿とは無関係
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        required: true
+        default: test
+      voice:
+        required: false
+        default: Fenrir
+      only:
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_ALT: ${{ secrets.GEMINI_API_KEY_DRAMA }},${{ secrets.GEMINI_API_KEY_QUIZ }}
+          MODE: ${{ github.event.inputs.mode }}
+          VOICE: ${{ github.event.inputs.voice }}
+          ONLY: ${{ github.event.inputs.only }}
+        run: node film/arima2026/voice.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arima-voice-${{ github.event.inputs.mode }}
+          path: out/*
+          overwrite: true
+          retention-days: 3
