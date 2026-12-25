@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # いつわ劇場：1話を仕上げる（声は先に drama-tts で作って tts/<name>/ に置いておく）
+#   クレイ風3Dの作品は、Blender のコマのフォルダを D3=<リポジトリからの相対パス> で渡し、FPS=24 にする（.github/workflows/d3-episode.yml）
 #   bash drama/tools/build.sh tower/ep01 tts/tower_ep01 out/drama/tower_ep01
 set -euo pipefail
 EP="${1:?ep}"; TTS="${2:?tts dir}"; OUT="${3:?out prefix}"
@@ -11,7 +12,7 @@ mkdir -p "$(dirname "$OUT")"
 node drama/tools/reuse.mjs --script "drama/episodes/${EP}.script.js" --tts "$TTS"
 node drama/tools/render.mjs --ep "$EP" --tts "$TTS/index.json" --meta "${OUT}.json"
 python3 drama/tools/audio.py --meta "${OUT}.json" --tts "$TTS" --out "$OUT"
-node drama/tools/render.mjs --ep "$EP" --tts "$TTS/index.json" --out "${OUT}_video.mp4"
+node drama/tools/render.mjs --ep "$EP" --tts "$TTS/index.json" --out "${OUT}_video.mp4" --fps "${FPS:-30}"
 # 声が出ている間はBGMを下げる。全体を -14 LUFS にそろえる
 ffmpeg -v error -y -i "${OUT}_video.mp4" -i "${OUT}_voice.wav" -i "${OUT}_bgm.wav" -i "${OUT}_sfx.wav" \
   -filter_complex "[1:a]volume=1.0,asplit=2[v1][v2];[2:a]volume=0.32[b];[b][v1]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[bd];[3:a]volume=0.55[sx];[v2][bd][sx]amix=inputs=3:normalize=0[m];[m]loudnorm=I=-14:TP=-1.5:LRA=11[a]" \

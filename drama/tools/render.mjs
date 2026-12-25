@@ -28,7 +28,7 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 let errs = 0;
 page.on('pageerror', e => { errs++; console.error('PAGE EXC', e.message); });
 page.on('console', m => { if (m.type() === 'error' && !m.text().includes('404')) console.error('PAGE ERR', m.text()); });
-const q = new URLSearchParams({ ep: args.ep || 'tower/ep01' }); if (args.tts) q.set('tts', '/' + args.tts);
+const q = new URLSearchParams({ ep: args.ep || 'tower/ep01' }); if (args.tts) q.set('tts', '/' + args.tts); if (args.d3 || process.env.D3) q.set('d3', args.d3 || process.env.D3);
 await page.goto(`http://127.0.0.1:${port}/drama/index.html?${q}`);
 await page.waitForFunction(() => window.READY === true, null, { timeout: 120000 });
 if (errs) { console.error('page errors during load'); process.exit(2); }
@@ -37,7 +37,7 @@ const dur = meta.duration;
 const grab = async () => Buffer.from((await page.evaluate(() => document.getElementById('c').toDataURL('image/jpeg', 0.93))).split(',')[1], 'base64');
 if (args.meta) {
   fs.mkdirSync(path.dirname(args.meta), { recursive: true });
-  fs.writeFileSync(args.meta, JSON.stringify({ ...meta, shots: await page.evaluate(() => window.SHOTS_T) }, null, 1));
+  fs.writeFileSync(args.meta, JSON.stringify({ ...meta, shots: await page.evaluate(() => window.SHOTS_T), shots3d: await page.evaluate(() => window.SHOTS_3D) }, null, 1));
   console.log('meta ->', args.meta, 'duration', dur.toFixed(2), 'tempo', meta.tempo.toFixed(3));
 }
 if (args.stills) {
@@ -45,7 +45,7 @@ if (args.stills) {
   let list = String(args.stills);
   if (list === 'shots') list = (await page.evaluate(() => window.SHOTS_T)).map(([, a, b]) => ((a + b) / 2).toFixed(2)).join(',');
   for (const t of list.split(',').map(Number)) {
-    await page.evaluate(t => window.renderAt(t), t);
+    await page.evaluate(async t => { if (window.prepAt) await window.prepAt(t); window.renderAt(t); }, t);
     fs.writeFileSync(`${out}/t${t.toFixed(2).padStart(7, '0')}.jpg`, await grab());
   }
   console.log('stills ->', out);
@@ -58,7 +58,7 @@ if (args.out) {
     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-crf', '19', '-movflags', '+faststart', args.out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const st = Date.now();
   for (let i = f0; i < f1; i++) {
-    await page.evaluate(t => window.renderAt(t), i / fps);
+    await page.evaluate(async t => { if (window.prepAt) await window.prepAt(t); window.renderAt(t); }, i / fps);
     const buf = await grab();
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % 300 === 0) console.log(`frame ${i}/${f1} ${((Date.now() - st) / 1000).toFixed(0)}s`);

@@ -1,5 +1,5 @@
 // 台本（声の長さ）からタイムラインを組み、ショット・字幕・効果音・BGMを1本にまとめる
-import { W, H, clamp, inv, ease, text, fillRR, rr, FONT, SERIF, line, finish } from './core.js';
+import { W, H, clamp, inv, ease, text, fillRR, rr, FONT, SERIF, line, finish, vgrad } from './core.js';
 
 const MAX = 178.5; // ショート動画の上限（3分）に収める
 
@@ -148,14 +148,30 @@ export async function runEpisode({ SERIES, EPISODE, CAST, LINES, SHOTS, SFX = []
     sfx: SFX.map(e => ({ ...e, t: +(at(e.at) + (e.off || 0)).toFixed(3) })),
     music: MUSIC.map(m => ({ ...m, t: +(at(m.at) + (m.off || 0)).toFixed(3) })),
   };
+  // クレイ風3D（drama3d）：d3: true のショットは、Blender で描いたコマ（?d3=<フォルダ> の f00000.jpg …・毎秒24コマ）を下に敷いて、draw で上に重ねる
+  // d3: 'still' は最初の1コマだけ描いて止める（題名など）。コマのないときは暗い仮の絵
+  const D3 = new URLSearchParams(location.search).get('d3'); const D3FPS = 24;
+  let d3img = null, d3idx = -1;
+  const shotAt = t => shots.find(s => t >= s.start && t < s.end) || shots[shots.length - 1];
+  const d3index = (S, t) => { const i0 = Math.ceil(S.start * D3FPS - 1e-6); return S.d3 === 'still' ? i0 : Math.max(i0, Math.floor(t * D3FPS + 1e-6)); };
+  window.prepAt = async t => {
+    const S = shotAt(t); if (!D3 || !S.d3) return;
+    const i = d3index(S, t); if (i === d3idx) return;
+    const im = new Image(); im.src = `/${D3}/f${String(i).padStart(5, '0')}.jpg`;
+    try { await im.decode(); d3img = im; d3idx = i; } catch { console.warn('3Dのコマがない', i); }
+  };
   window.renderAt = (t) => {
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-    const S = shots.find(s => t >= s.start && t < s.end) || shots[shots.length - 1];
+    const S = shotAt(t);
     const lt = t - S.start, D = S.end - S.start;
     const L = id => at(id) - S.start; // ショット内でのその行の開始時刻
     const Le = id => at(id + ':end') - S.start;
-    g.save(); S.draw(g, lt, D, { L, Le, t, k: clamp(lt / D) }); g.restore();
+    if (S.d3) {
+      if (D3 && d3img) { g.imageSmoothingQuality = 'high'; g.drawImage(d3img, 0, 0, W, H); }
+      else { vgrad(g, 0, 0, W, H, [[0, '#1c2030'], [1, '#08090e']]); text(g, '3D ' + S.at, 540, 700, { size: 60, color: '#556' }); }
+    }
+    g.save(); if (S.draw) S.draw(g, lt, D, { L, Le, t, k: clamp(lt / D) }); g.restore();
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
     if (!S.noFinish) finish(g, S.finish || {});
     // チップ
@@ -165,6 +181,8 @@ export async function runEpisode({ SERIES, EPISODE, CAST, LINES, SHOTS, SFX = []
     if (post) post(g, t, { at, S, lt });
   };
   window.AT = at; window.TL = TL; window.SHOTS_T = shots.map(s => [s.at, +s.start.toFixed(2), +s.end.toFixed(2)]);
+  // 3Dのショットの一覧（drama3d/render_ep.py が読む）：[at, 始まり, 終わり, 'move'|'still']。秒は丸めない
+  window.SHOTS_3D = shots.map(s => [s.at, s.start, s.end, s.d3 ? (s.d3 === 'still' ? 'still' : 'move') : null]);
   window.renderAt(0);
   window.READY = true;
 }

@@ -1,0 +1,155 @@
+name: d3-episode
+
+# いつわ劇場（クレイ風3D）：1話を通しで作る。声（drama-tts ブランチ）→ タイムライン → Blender で毎秒24コマを16台で描く → 字幕・題名・音を重ねる → 前編・中編・後編で投稿サーバーへ
+#   声は先に drama-tts で tts/<作品>_epNN に作っておく。台本の中編・後編の頭の行は b0・c0（そこで3本に切る）
+on:
+  workflow_dispatch:
+    inputs:
+      work:
+        description: '作品（例 mimamori）'
+        required: true
+      ep:
+        description: '話数（例 1）'
+        required: true
+      send:
+        description: '仕上がったら3本を投稿サーバーに送って LINE に承認カードを出す'
+        type: boolean
+        default: true
+      samples:
+        description: 'Cycles のサンプル数（毎コマ。ノイズは取る）'
+        default: '16'
+      only:
+        description: '試しに描くショット（カンマ区切りの at。空なら全部）'
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: d3-episode-${{ github.event.inputs.work }}-${{ github.event.inputs.ep }}
+  cancel-in-progress: true
+
+env:
+  WORK: ${{ github.event.inputs.work }}
+  EPN: ${{ github.event.inputs.ep }}
+
+jobs:
+  meta:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      total: ${{ steps.t.outputs.total }}
+      name: ${{ steps.t.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra
+      - name: 声を取ってくる
+        id: t
+        run: |
+          NN=$(printf %02d "$EPN"); NAME="${WORK}_ep${NN}"; echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          git fetch -q origin drama-tts
+          mkdir -p tts && git archive origin/drama-tts "tts/$NAME" | tar -x
+          [ -f "tts/$NAME/index.json" ] || { echo "声がない：tts/$NAME（先に drama-tts を動かす）"; exit 1; }
+          node drama/tools/render.mjs --ep "$WORK/ep$NN" --tts "tts/$NAME/index.json" --meta "out/drama/$NAME.json"
+          node -e 'const m=require(process.argv[1]);console.log("total="+Math.ceil(m.duration*24))' "$(realpath out/drama/$NAME.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meta
+          path: |
+            out/drama/*.json
+            tts/
+          retention-days: 3
+
+  render:
+    needs: meta
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 16   # 20台のうち4台は もしもラボ・クイズ・いつわ劇場の毎日の仕事のために空けておく
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Blender（Python モジュール）
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6
+          pip install -q bpy==5.3.1 numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: meta
+      - name: 描く
+        run: |
+          set -o pipefail
+          NAME="${{ needs.meta.outputs.name }}"; TOTAL=${{ needs.meta.outputs.total }}; P=${{ matrix.part }}
+          # 前半ほど重いショットが固まらないよう、コマを16台にとびとびではなく連続で配る（同じショットの続きは BVH を使い回せて速い）
+          A=$(( TOTAL * P / 16 )); B=$(( TOTAL * (P + 1) / 16 ))
+          python drama3d/render_ep.py --ep "$WORK/ep$(printf %02d $EPN)" --meta "out/drama/$NAME.json" --tts "tts/$NAME" \
+            --from $A --to $B --out "frames" --samples "${{ github.event.inputs.samples }}" --only "${{ github.event.inputs.only }}" 2>&1 | grep -v "^Fra:" | grep -v "Saved:"
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.part }}
+          path: frames/
+          retention-days: 3
+          if-no-files-found: warn
+
+  assemble:
+    needs: [meta, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra
+          pip install -q numpy scipy pillow
+      - uses: actions/download-artifact@v4
+        with:
+          name: meta
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: d3frames
+          merge-multiple: true
+      - name: 字幕・題名・音を重ねて書き出す
+        run: |
+          NAME="${{ needs.meta.outputs.name }}"; NN=$(printf %02d "$EPN")
+          echo "コマ $(ls d3frames | wc -l) 枚"
+          D3=d3frames FPS=24 CHROME_PATH=$(command -v google-chrome || command -v chromium) bash drama/tools/build.sh "$WORK/ep$NN" "tts/$NAME" "out/drama/$NAME"
+          ffmpeg -v error -y -i "out/drama/$NAME.mp4" -vf "fps=1/6,scale=270:480,tile=8x4" -frames:v 1 "out/drama/${NAME}_sheet.jpg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode
+          path: |
+            out/drama/*.mp4
+            out/drama/*_cover.jpg
+            out/drama/*_sheet.jpg
+            out/drama/*.json
+          retention-days: 14
+      - name: 前編・中編・後編で投稿サーバーへ送る
+        if: github.event.inputs.send == 'true' && github.event.inputs.only == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NAME="${{ needs.meta.outputs.name }}"
+          CUT=$(node -e 'const m=require(process.argv[1]);const t=id=>{const l=m.lines.find(x=>x.id===id);if(!l)throw new Error("no "+id);return l.t0.toFixed(3)};console.log(t("b0")+","+t("c0"))' "$(realpath out/drama/$NAME.json)")
+          echo "切れ目 $CUT"
+          git config user.name "drama-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for P in 1 2 3; do PARTS=3 PART=$P CUT="$CUT" bash drama/publish/send.sh "$WORK" "$EPN"; done
