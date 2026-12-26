@@ -11,10 +11,10 @@ def build():
 def lie(who, head, eyes=0.0):
     return Act(who, 'bed_lie', head=head, rot=0, eyes=(eyes, (0, 0)), blink=eyes > 0.3, sway=0.3)
 
-A_BSIT = (-0.9, 0.95, -0.2)
-A_BSITF = (-0.9, 0.81, 1.15)
-T_BSIT = (0.3, 0.95, -0.2)
-T_BSITF = (0.3, 0.78, 1.25)
+A_BSIT = (-0.9, 0.95, -0.05)
+A_BSITF = (-0.9, 0.81, 1.30)
+T_BSIT = (0.3, 0.95, -0.05)
+T_BSITF = (0.3, 0.78, 1.40)
 A_ENT = (0.0, 0.2, 0.0)       # 玄関の内側で、ドアを向くアカリ（rot 0）
 A_ENTF = (0.0, 0.06, 1.33)
 T_ENT = (0.25, -0.55, 0.0)
@@ -38,11 +38,11 @@ SHOTS = {
                fn=lambda st, lt, D: SETS.SETS['entry']['door'].__setattr__('rotation_euler', (0, 0, 0))),
     'a4': Shot('kid', Cam(((-1.0, 0.0, 1.55), CAMDEV, 72), ((-1.1, -0.15, 1.62), CAMDEV, 80), fstop=2.4), [], lights=dict(NIGHT_KID, door=40),
                fn=lambda st, lt, D: (door_wide(st, lt, D), leds('kidcam', lt < D * 0.45))),
-    'a5': Shot('bedroom', Cam(((1.2, -1.2, 1.7), (-0.3, 0.8, 0.5), 28), fstop=4), [lie('akari', BED_A, 0.3), lie('hinata', BED_H), lie('takumi', BED_T, 0.0)]),
+    'a5': Shot('bedroom', Cam(((0.9, -0.9, 1.9), (-0.3, 1.1, 0.55), 26), fstop=4), [lie('akari', BED_A, 0.3), lie('hinata', BED_H), lie('takumi', BED_T, 0.0)]),
     'a6': Shot('bedroom', Cam(((-0.3, 0.1, 2.15), (-0.3, 1.05, 0.6), 30), ((-0.3, 0.2, 2.1), (-0.3, 1.1, 0.6), 34), fstop=4), [lie('akari', BED_A), lie('hinata', BED_H), lie('takumi', BED_T)]),
-    'a7': Shot('bedroom', Cam(((-0.9, 0.65, 1.05), BED_A, 50), ((-0.9, 0.72, 1.0), BED_A, 58), fstop=1.8), [lie('akari', BED_A, 1.0), lie('hinata', BED_H)]),
+    'a7': Shot('bedroom', Cam(((-1.5, 0.75, 0.9), BED_A, 45), ((-1.45, 0.8, 0.88), BED_A, 52), fstop=1.8), [lie('akari', BED_A, 1.0), lie('hinata', BED_H)]),
     'a8': Shot('kid', Cam(((-1.0, 0.0, 1.55), CAMDEV, 72), ((-1.15, -0.2, 1.65), CAMDEV, 85), fstop=2.4), [], lights=dict(star=2, moon=20, fill=2, door=0), fn=KIDON),
-    'a9': Shot('kid', Cam(((-0.2, 0.3, 1.2), (-1.35, -0.55, 1.6), 30), ((-0.3, 0.15, 1.25), (-1.35, -0.55, 1.65), 36), fstop=2.8), [], lights=dict(star=2, moon=20, fill=2, door=0), fn=KIDON),
+    'a9': Shot('kid', Cam(((-0.2, 0.3, 1.2), (-1.35, -0.55, 1.6), 30), ((-0.3, 0.15, 1.25), (-1.35, -0.55, 1.65), 36), fstop=2.8), [], lights=dict(star=6, moon=45, fill=8, door=0), fn=KIDON),
     'a10': Shot('bedroom', fc(A_BSITF, 10, 1.0, 50, fstop=1.8), [Act('akari', 'bed_sit', A_BSIT, rot=0, look=(-4, -20, 0), eyes=(1.0, (-0.4, 0)))]),
     'a11': Shot('kid', Cam(((-1.15, -0.15, 1.62), CAMDEV, 85), ((-1.25, -0.35, 1.72), CAMDEV, 100), fstop=2.4), [], lights=dict(star=2, moon=20, fill=2, door=0), fn=KIDON),
     # 2. いない
@@ -62,8 +62,8 @@ SHOTS = {
                fn=lambda st, lt, D: SETS.SETS['entry']['door'].__setattr__('rotation_euler', (0, 0, math.radians(-14)))),
     'c2': Shot('genkan', Cam(GKCAM, ((0.7, 0.58, 2.03), (-0.15, -0.05, 0.6), 19), fstop=16),
                [Act('hinata', 'stand', (0.0, 0.55, 0), rot=0, look=(-6, 0, 0), eyes=(0.9, (0, 0.2)), fn=walk(-0.5, -0.6, (0.0, 0.55, 0), 1.0))],
-               fn=gk_door(lambda lt, D: -min(1.0, lt / 1.5) * 70 + 0 if False else min(1.0, lt / 1.5) * 70)),
-    'c6': Shot('genkan', Cam(((-2.0, -0.5, 1.4), (0.0, 0.5, 0.9), 30), fstop=3.2), [], fn=gk_door(70)),
+               fn=gk_door(lambda lt, D: -70 * ss(lt / 1.5))),
+    'c6': Shot('genkan', Cam(((-2.0, -0.5, 1.4), (0.0, 0.5, 0.9), 30), fstop=3.2), [], fn=gk_door(-70)),
     'c7': Shot('entry', fc(T_ENTF, 180 - 10, 1.0, 50, fstop=1.8), [Act('takumi', 'stand', T_ENT, rot=180, look=(0, 0, 0), eyes=(1.0, (0, 0)))],
                fn=lambda st, lt, D: SETS.SETS['entry']['door'].__setattr__('rotation_euler', (0, 0, math.radians(-60)))),
     'c8': Shot('park', Cam(((-1.5, -3.5, 1.6), (0.6, 2.0, 1.0), 26), ((-1.3, -3.2, 1.55), (0.6, 2.0, 1.0), 28), fstop=4), []),

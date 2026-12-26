@@ -437,7 +437,10 @@ def build_genkan(o):
     return build_corridor(o, '305')
 
 def build_apart(o):
-    return build_corridor(o, '102', pot=False, cam=False, wall=(190, 178, 160), door_col=(96, 110, 120), night=False)
+    info = build_corridor(o, '102', pot=False, cam=False, wall=(176, 166, 150), door_col=(96, 110, 120), night=False)
+    info['lights']['sky'].data.energy = 120
+    info['world'].node_tree.nodes['Background'].inputs['Strength'].default_value = 0.45
+    return info
 
 # ── 寝室（3人で寝る）：大きなベッドと布団 ─────────
 def build_bedroom(o):
@@ -455,9 +458,9 @@ def build_bedroom(o):
     box('bside', (0.4, 0.4, 0.5), V(1.0, 1.25, 0.25), M('wood'), bevel=0.01)
     lamp = sphere('blamp', 0.08, V(1.0, 1.25, 0.6), M('star'), seg=20, rings=10)
     L = {}
-    L['lamp'] = point_light('b_lamp', V(1.0, 1.2, 0.65), 2, srgb(255, 170, 100), radius=0.08)
-    L['moon'] = area_light('b_moon', V(1.8, 0.0, 1.8), 1.0, 20, srgb(140, 160, 230), target=V(-0.3, 0.6, 0.5))
-    L['fill'] = area_light('b_fill', V(0, -1.3, 2.3), 1.2, 4, srgb(150, 160, 210), target=V(-0.3, 0.6, 0.4))
+    L['lamp'] = point_light('b_lamp', V(1.0, 1.2, 0.65), 5, srgb(255, 170, 100), radius=0.08)
+    L['moon'] = area_light('b_moon', V(1.8, 0.0, 1.8), 1.0, 45, srgb(140, 160, 230), target=V(-0.3, 0.6, 0.5))
+    L['fill'] = area_light('b_fill', V(0, -1.3, 2.3), 1.2, 10, srgb(150, 160, 210), target=V(-0.3, 0.6, 0.4))
     return dict(lights=L, world=world_color('w_bed', srgb(10, 12, 22), 0.25))
 
 # ── 家の玄関（内側）：少しだけ開いたドア・靴・上がりかまち ─────────
@@ -503,7 +506,7 @@ def build_park(o):
         h = 6 + rnd.random() * 8
         box(f'p_dan{k}', (3, 1.5, h), V(-12 + k * 2.8, 14, h / 2), M('concrete'), bevel=0.0)
     L = {}
-    L['street'] = area_light('p_street', V(0.75, 0.6, 3.3), 0.4, 260, srgb(230, 236, 220), target=V(0.75, 0.6, 0))
+    L['street'] = area_light('p_street', V(0.75, 0.6, 3.3), 0.4, 600, srgb(230, 236, 220), target=V(0.75, 0.6, 0))
     L['sky'] = area_light('p_sky', V(0, -5, 6), 6, 40, srgb(110, 130, 200), target=V(0, 2, 0))
     L['police'] = point_light('p_police', V(-3.0, -4.0, 1.4), 0, srgb(255, 40, 40), radius=0.2)
     L['police2'] = point_light('p_police2', V(-2.6, -4.0, 1.4), 0, srgb(60, 90, 255), radius=0.2)
