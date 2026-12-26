@@ -1,0 +1,284 @@
+{
+ "k1": {
+  "dur": 5.141,
+  "voice": "Aoede",
+  "text": "娘に歌っていた女は、最後に、返してと言った。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 2.149,
+  "voice": "Achernar",
+  "text": "ひなたちゃんを、返して…",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 2.498,
+  "voice": "Aoede",
+  "text": "なにを、かえすの…？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 3.668,
+  "voice": "Aoede",
+  "text": "あさ、しちじ。やきんあけの、おっとが、かえってきた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 2.593,
+  "voice": "Orus",
+  "text": "…カメラ、見たんだな。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 2.605,
+  "voice": "Aoede",
+  "text": "さくらって、誰？全部話して。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 2.278,
+  "voice": "Aoede",
+  "text": "夫は、黙って、スマホを出した。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 3.246,
+  "voice": "Orus",
+  "text": "さいごの、こえ。さいごまで、きいてくれ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 3.418,
+  "voice": "Aoede",
+  "text": "途中で切れたと思っていた。続きがあった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6b": {
+  "dur": 2.153,
+  "voice": "Aoede",
+  "text": "夫の指が、ふるえていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 6.37,
+  "voice": "Achernar",
+  "text": "ひなたちゃんを、返してって、言いそうになる自分が、こわい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 5.293,
+  "voice": "Achernar",
+  "text": "だから、もう見ません。アカリさん、ありがとう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 3.035,
+  "voice": "Aoede",
+  "text": "こえの、あとに、きろくが、いちぎょう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 3.884,
+  "voice": "Schedar",
+  "text": "ゲスト、さくら。じぶんで、しょうたいを、けしました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10b": {
+  "dur": 3.071,
+  "voice": "Aoede",
+  "text": "カメラの向こうで、さくらは、泣いていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a11": {
+  "dur": 5.06,
+  "voice": "Aoede",
+  "text": "返して、じゃなかった。さくらは、自分から消えた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 6.179,
+  "voice": "Aoede",
+  "text": "娘を返してと、言いそうになる女。どうして、そう思うのか。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 2.905,
+  "voice": "Aoede",
+  "text": "あのひとは、なにものなの。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 2.432,
+  "voice": "Orus",
+  "text": "アカリ。ひなたの話だ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 2.072,
+  "voice": "Aoede",
+  "text": "夫の顔で、わかってしまった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3b": {
+  "dur": 2.097,
+  "voice": "Aoede",
+  "text": "…病院の、あの人？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 5.816,
+  "voice": "Aoede",
+  "text": "よねんまえの、しがつここのか。わたしたちが、ひなたを、むかえたひ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4b": {
+  "dur": 2.874,
+  "voice": "Aoede",
+  "text": "小さな手を、初めて握った日。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 3.142,
+  "voice": "Aoede",
+  "text": "ひなたは、私が産んだ子じゃない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 3.633,
+  "voice": "Aoede",
+  "text": "うまれて、いつかめに、わたしたちの、こに、なった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6b": {
+  "dur": 4.462,
+  "voice": "Aoede",
+  "text": "ひなたには、まだ、話していない。大きくなったら、話すと決めていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 3.268,
+  "voice": "Orus",
+  "text": "さくらさんは、ひなたを産んだ人だ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 6.613,
+  "voice": "Orus",
+  "text": "むかえにいったひ、びょういんで、たのまれた。ねがおを、いちどだけ、って。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8b": {
+  "dur": 3.549,
+  "voice": "Orus",
+  "text": "一度だけ見せたら、それで終わるはずだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 4.354,
+  "voice": "Orus",
+  "text": "ことわれなかった。よねんかん、いえなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9b": {
+  "dur": 0.842,
+  "voice": "Aoede",
+  "text": "よねんも？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 4.861,
+  "voice": "Aoede",
+  "text": "娘を産んだ人が、4年間、毎晩、娘を見ていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 2.334,
+  "voice": "Aoede",
+  "text": "怒るより先に、涙が出た。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 3.915,
+  "voice": "Aoede",
+  "text": "あの子守唄を、さくらは、毎晩聞いて、覚えた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2b": {
+  "dur": 3.797,
+  "voice": "Aoede",
+  "text": "私の歌で、私の娘を、眠らせていた人。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 2.516,
+  "voice": "Aoede",
+  "text": "消えたなら、もう終わりだよね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 4.123,
+  "voice": "Orus",
+  "text": "ああ。もう誰も、見てない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4b": {
+  "dur": 3.08,
+  "voice": "Aoede",
+  "text": "その言葉で、少しだけ、ほっとした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 2.772,
+  "voice": "Aoede",
+  "text": "念のため、カメラの、見られる人を開いた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 4.762,
+  "voice": "Schedar",
+  "text": "みられるひと。かぞく、ふたり。ゲスト、ひとり。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 0.067,
+  "voice": "Aoede",
+  "text": "…え？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 4.526,
+  "voice": "Schedar",
+  "text": "ゲスト、さくら。さいごに、みたひ、きょう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 3.658,
+  "voice": "Aoede",
+  "text": "消えたはずのさくらが、まだ、残っていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9b": {
+  "dur": 3.192,
+  "voice": "Orus",
+  "text": "そんなはずない。招待は消えてる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c10": {
+  "dur": 4.051,
+  "voice": "Aoede",
+  "text": "そのよる。リビングの、カメラに、みているひと、ひとり。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c11": {
+  "dur": 3.278,
+  "voice": "Aoede",
+  "text": "見ていたのは、娘の部屋じゃなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.731,
+  "voice": "Schedar",
+  "text": "じかい。もうひとり。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
