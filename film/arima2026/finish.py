@@ -16,7 +16,7 @@ def head(d):
     d.rectangle([48, 42, 470, 106], fill=NAVY); d.rectangle([48, 42, 56, 106], fill=GOLD); d.text((74, 73), '有馬記念', font=f(42), fill=(255, 255, 255), anchor='lm'); d.rounded_rectangle([262, 54, 322, 94], 4, fill=(20, 90, 200)); d.text((292, 73), 'GⅠ', font=f(27), fill=(255, 255, 255), anchor='mm'); d.text((336, 63), '中山11R', font=f(20, FD), fill=GOLD, anchor='lm'); d.text((336, 87), '芝2500m 稍重', font=f(19, FD), fill=(235, 235, 240), anchor='lm')
 def run_bar(d, t):
     x0, y0 = 48, 968; ref = float(S.at(S.Rc['ref'], t)); left = max(0, 2500 - ref); d.rectangle([x0, y0, W_ - 48, y0 + 66], fill=NAVY); d.rectangle([x0, y0, W_ - 48, y0 + 4], fill=GOLD)
-    d.text((x0 + 20, y0 + 36), '残り', font=f(24, FD), fill=GOLD, anchor='lm'); d.text((x0 + 178, y0 + 35), f'{int(np.ceil(left / 100) * 100) if left > 0 else 0}', font=f(38), fill=(255, 255, 255), anchor='rm'); d.text((x0 + 184, y0 + 40), 'm', font=f(24, FD), fill=(255, 255, 255), anchor='lm')
+    d.text((x0 + 20, y0 + 36), '残り', font=f(24, FD), fill=GOLD, anchor='lm'); d.text((x0 + 178, y0 + 35), f'{int(np.ceil(left / (100 if left > 100 else 10)) * (100 if left > 100 else 10))}', font=f(38), fill=(255, 255, 255), anchor='rm'); d.text((x0 + 184, y0 + 40), 'm', font=f(24, FD), fill=(255, 255, 255), anchor='lm')
     s = S.at(S.S, np.floor(t * 2) / 2 if t > 1 else 0); o = np.argsort(-s); x = x0 + 250; d.text((x - 8, y0 + 36), '先頭', font=f(22, FD), fill=GOLD, anchor='rm') if 0 else None
     if t > 7:
         for i, k in enumerate(o): num(d, x + i * 76, y0 + 13, int(k) + 1, 46)
