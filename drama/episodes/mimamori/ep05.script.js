@@ -6,10 +6,11 @@ import { VOICES, STD, TTS_MODEL, TTS_FALLBACK } from './voice.js';
 export { TTS_MODEL, TTS_FALLBACK };
 
 export const SERIES = { title: '見守りカメラ', account: 'いつわ劇場', total: 5 };
-export const EPISODE = { no: 5, title: '見守りカメラ', next: '次の作品', ask: '見守りカメラ、どこが一番ゾッとした？' };
+export const EPISODE = { no: 5, title: '見守りカメラ', next: '', ask: '見守りカメラ、どこが一番ゾッとした？' };
 
 const { N, CH, TA, HI, SA, S2, RY, X } = VOICES;
-export const CAST = { N, CH, TA, HI, SA, S2, RY, X };
+// 最終話はさくらの正体がわかっているので、歌の字幕の名前も さくら にする（声は同じ）
+export const CAST = { N, CH, TA, HI, SA: { ...SA, name: 'さくら' }, S2, RY, X };
 const Ns = s => STD + '33歳の女性。' + s;
 const Ts = s => STD + '36歳の男性。' + s;
 const Hs = s => STD + '4歳の女の子。' + s;
