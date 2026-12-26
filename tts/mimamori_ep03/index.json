@@ -1,18 +1,18 @@
 {
  "k1": {
-  "dur": 2.698,
+  "dur": 2.368,
   "voice": "Aoede",
   "text": "娘を産んだ人に、会いに行った。",
   "model": "gemini-3.8-flash-tts"
  },
  "k2": {
-  "dur": 2.443,
+  "dur": 2.083,
   "voice": "Achernar",
   "text": "私、もう見てません。",
   "model": "gemini-3.8-flash-tts"
  },
  "k3": {
-  "dur": 1.974,
+  "dur": 1.794,
   "voice": "Aoede",
   "text": "じゃあ、誰が…？",
   "model": "gemini-3.8-flash-tts"
@@ -30,37 +30,37 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a3": {
-  "dur": 1.936,
+  "dur": 1.636,
   "voice": "Achernar",
   "text": "アカリさん…ですよね。",
   "model": "gemini-3.8-flash-tts"
  },
  "a4": {
-  "dur": 3.918,
+  "dur": 3.668,
   "voice": "Aoede",
   "text": "声で、わかった。毎晩、娘に歌っていた声。",
   "model": "gemini-3.8-flash-tts"
  },
  "a4b": {
-  "dur": 4.519,
+  "dur": 3.809,
   "voice": "Aoede",
   "text": "部屋の奥に、小さな写真が見えた。赤ちゃんの、写真だった。",
   "model": "gemini-3.8-flash-tts"
  },
  "a5": {
-  "dur": 5.316,
+  "dur": 4.606,
   "voice": "Achernar",
   "text": "ごめんなさい。もう、見ません。招待も、消しました。",
   "model": "gemini-3.8-flash-tts"
  },
  "a6": {
-  "dur": 5.658,
+  "dur": 4.878,
   "voice": "Aoede",
   "text": "でも、きのうの夜も、誰かが見てた。名前は、さくら。",
   "model": "gemini-3.8-flash-tts"
  },
  "a7": {
-  "dur": 1.725,
+  "dur": 1.475,
   "voice": "Achernar",
   "text": "それ、私じゃないです。",
   "model": "gemini-3.8-flash-tts"
@@ -78,13 +78,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a10": {
-  "dur": 5.54,
+  "dur": 4.891,
   "voice": "Achernar",
   "text": "はんとしまえ。わかれたひとの、へやに、おいてきた。",
   "model": "gemini-3.8-flash-tts"
  },
  "b0": {
-  "dur": 5.256,
+  "dur": 4.346,
   "voice": "Aoede",
   "text": "娘の家を見ていたのは、さくらの、別れた男。",
   "model": "gemini-3.8-flash-tts"
@@ -96,37 +96,37 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b2": {
-  "dur": 5.187,
+  "dur": 4.917,
   "voice": "Schedar",
   "text": "ゲスト、さくら。みたカメラ。リビング。げんかん。",
   "model": "gemini-3.8-flash-tts"
  },
  "b3": {
-  "dur": 5.295,
+  "dur": 4.265,
   "voice": "Aoede",
   "text": "娘の部屋だけじゃない。家じゅうを、見ていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "b3b": {
-  "dur": 2.692,
+  "dur": 2.502,
   "voice": "Aoede",
   "text": "リビングのソファで、眠る私まで。",
   "model": "gemini-3.8-flash-tts"
  },
  "b4": {
-  "dur": 3.919,
+  "dur": 3.479,
   "voice": "Schedar",
   "text": "はじめて、みたひ。はんとしまえの、ろくがつ。",
   "model": "gemini-3.8-flash-tts"
  },
  "b5": {
-  "dur": 4.532,
+  "dur": 4.392,
   "voice": "Aoede",
   "text": "おっとの、やきんは、げつようと、もくよう。そのよるだけ、ながく、みていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "b5b": {
-  "dur": 4.692,
+  "dur": 4.192,
   "voice": "Aoede",
   "text": "夫がいない夜の、私と娘を、ずっと見ていた。",
   "model": "gemini-3.8-flash-tts"
@@ -138,7 +138,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b6b": {
-  "dur": 3.475,
+  "dur": 2.905,
   "voice": "Aoede",
   "text": "ろくがつ、よっか。ゆうがたの、しちじ。",
   "model": "gemini-3.8-flash-tts"
@@ -150,25 +150,25 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b8": {
-  "dur": 3.86,
+  "dur": 3.6,
   "voice": "Aoede",
   "text": "かぎの、ばしょまで…しってる。",
   "model": "gemini-3.8-flash-tts"
  },
  "b8b": {
-  "dur": 3.814,
+  "dur": 3.604,
   "voice": "Aoede",
   "text": "あの日から、植木鉢の下は、一度も変えていない。",
   "model": "gemini-3.8-flash-tts"
  },
  "b9": {
-  "dur": 5.747,
+  "dur": 4.598,
   "voice": "Aoede",
   "text": "男は、私たちの夜を、半年かけて、覚えていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "c0": {
-  "dur": 4.745,
+  "dur": 4.155,
   "voice": "Aoede",
   "text": "夜勤の曜日も、鍵の場所も、全部、知られていた。",
   "model": "gemini-3.8-flash-tts"
@@ -180,7 +180,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c2": {
-  "dur": 1.899,
+  "dur": 1.599,
   "voice": "Aoede",
   "text": "その人、誰なの？",
   "model": "gemini-3.8-flash-tts"
@@ -192,25 +192,25 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c4": {
-  "dur": 2.711,
+  "dur": 2.331,
   "voice": "Achernar",
   "text": "ひなたちゃんの、ちちおや、です。",
   "model": "gemini-3.8-flash-tts"
  },
  "c5": {
-  "dur": 5.184,
+  "dur": 4.704,
   "voice": "Aoede",
   "text": "むすめの、もうひとりの、おや。よねんかん、いちども、でてこなかった、ひと。",
   "model": "gemini-3.8-flash-tts"
  },
  "c5b": {
-  "dur": 4.443,
+  "dur": 3.763,
   "voice": "Achernar",
   "text": "別れたのは、ひなたちゃんを、産んですぐです。",
   "model": "gemini-3.8-flash-tts"
  },
  "c6": {
-  "dur": 4.537,
+  "dur": 4.157,
   "voice": "Achernar",
   "text": "お金に困ってて。ひなたちゃんのこと、何度も聞かれた。",
   "model": "gemini-3.8-flash-tts"
@@ -222,7 +222,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c8": {
-  "dur": 2.644,
+  "dur": 2.404,
   "voice": "Aoede",
   "text": "きょうは、もくよう。おっとは、もう、でかけた。",
   "model": "gemini-3.8-flash-tts"
@@ -234,13 +234,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c9": {
-  "dur": 5.558,
+  "dur": 5.128,
   "voice": "Schedar",
   "text": "いちじ、よんじっぷん。げんかん。うごきを、けんち、しました。",
   "model": "gemini-3.8-flash-tts"
  },
  "c10": {
-  "dur": 5.66,
+  "dur": 5.11,
   "voice": "Aoede",
   "text": "げんかんの、まえに、しらない、おとこ。うえきばちの、まえに、しゃがんだ。",
   "model": "gemini-3.8-flash-tts"
@@ -252,7 +252,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "x1": {
-  "dur": 2.236,
+  "dur": 1.666,
   "voice": "Schedar",
   "text": "じかい。よるのママ。",
   "model": "gemini-3.8-flash-tts"
