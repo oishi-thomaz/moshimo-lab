@@ -61,7 +61,7 @@ SHOTS = {
     'b4': Shot('park', fc(B_SF, -12, 0.9, 55, fstop=1.8, push=0.15), [BS(), BH()]),
     'b7': Shot('park', fc(P_AF, 180 + 12, 0.85, 60, fstop=1.8, push=0.1), [Act('akari', 'stand', P_A, rot=180, look=(4, 0, 0), eyes=(1.0, (0, 0)))]),
     'b8': Shot('park', fc(B_SF, 15, 0.9, 55, fstop=1.8), [BS(look=(0, -20, 0), eyes=(0.9, (-0.5, 0))), BH()]),
-    'b9': Shot('living', Cam(((1.2, 0.95, 1.25), (1.55, 1.62, 1.18), 50), ((1.25, 1.05, 1.23), (1.55, 1.62, 1.18), 58), fstop=2.0), [], lights=dict(lamp=30, moon=40, fill=30), exposure=0.2),
+    'b9': Shot('living', Cam(((1.2, 0.95, 1.25), (1.55, 1.62, 1.18), 50), ((1.25, 1.05, 1.23), (1.55, 1.62, 1.18), 58), fstop=2.0), [], lights=dict(lamp=60, moon=60, fill=80), exposure=0.8),
     'b10': Shot('park', fc(P_AF, 180, 0.8, 65, drop=0.05, fstop=1.8, push=0.14), [Act('akari', 'stand', P_A, rot=180, look=(6, 0, 0), eyes=(0.7, (0, -0.2)))]),
     # 3. 春
     'c0': Shot('dining', fc(A_DINF, 10, 1.0, 50, fstop=1.8), [akari_din(look=(4, 0, 0))], exposure=-0.4),
