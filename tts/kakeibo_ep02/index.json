@@ -1,0 +1,236 @@
+{
+ "k1": {
+  "dur": 4.888,
+  "voice": "Sulafat",
+  "text": "おっとの、ははおやが、こっそり、わたしと、むすめだけの、へやを、かりていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 3.64,
+  "voice": "Sulafat",
+  "text": "このへや、おかあさんが、かりたんですか？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 1.822,
+  "voice": "Gacrux",
+  "text": "そうよ。しがつから。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 3.375,
+  "voice": "Sulafat",
+  "text": "でも、けいやくしょは、わたしの、じでした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 4.386,
+  "voice": "Gacrux",
+  "text": "さんがつに、かいてもらったでしょう。ちょうないかいの、しょるい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 4.458,
+  "voice": "Sulafat",
+  "text": "あのとき、ぎぼの、てが、かみの、うえのほうを、かくしていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 2.875,
+  "voice": "Sulafat",
+  "text": "じゃあ、かけいぼの、やちんは？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 2.667,
+  "voice": "Gacrux",
+  "text": "わたしが、はらって、わたしが、かいたの。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 4.221,
+  "voice": "Sulafat",
+  "text": "まいつき、にじゅうごにち。ぎぼが、おかずを、とどけにくる、ひ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 6.771,
+  "voice": "Sulafat",
+  "text": "わたしが、だいどころに、いるあいだに、うちの、いまの、タブレットで。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 3.963,
+  "voice": "Gacrux",
+  "text": "かかないと、なかったことに、なるから。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a11": {
+  "dur": 1.476,
+  "voice": "Sulafat",
+  "text": "どうして、そんなこと…。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a12": {
+  "dur": 4.612,
+  "voice": "Gacrux",
+  "text": "みてほしいのは、やちんじゃない。ユウジの、きゅうりょうのほう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 6.359,
+  "voice": "Sulafat",
+  "text": "おっとの、きゅうりょうが、おかしい。おしえたのは、おっとの、ははおや、だった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 4.639,
+  "voice": "Sulafat",
+  "text": "そのよる。おっとが、おふろに、はいっているあいだに、つうちょうを、ひらいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 5.629,
+  "voice": "Sulafat",
+  "text": "まいつき、にじゅうごにち、さんじゅういちまん、にせんえん。ちゃんと、はいっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 6.809,
+  "voice": "Sulafat",
+  "text": "さんがつまでは、よこに、かいしゃの、なまえ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 2.105,
+  "voice": "Sulafat",
+  "text": "しがつからは、げんきん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 3.541,
+  "voice": "Sulafat",
+  "text": "だれかが、まいつき、きかいで、おさつを、いれている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 4.986,
+  "voice": "Sulafat",
+  "text": "いすに、おっとの、うわぎ。ポケットに、ちいさな、かみ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 5.73,
+  "voice": "Schedar",
+  "text": "じゅうにがつ、にじゅうごにち。おあずけいれ、さんじゅういちまん、にせんえん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 2.772,
+  "voice": "Sulafat",
+  "text": "いれていたのは、おっと、だった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 3.364,
+  "voice": "Sulafat",
+  "text": "おふろの、おとが、とまっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b10": {
+  "dur": 3.446,
+  "voice": "Iapetus",
+  "text": "サチ？ それ、おれの、うわぎだよね？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 3.924,
+  "voice": "Sulafat",
+  "text": "おっとは、まいつき、じぶんで、じぶんに、きゅうりょうを、はらっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 3.259,
+  "voice": "Sulafat",
+  "text": "あ…。クリーニングに、だそうと、おもって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 2.542,
+  "voice": "Leda",
+  "text": "パパ、あしたも、おしごと？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 1.97,
+  "voice": "Iapetus",
+  "text": "うん。パパ、がんばってくるよ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 3.397,
+  "voice": "Sulafat",
+  "text": "つぎのひ。わたしは、おっとの、かいしゃに、でんわを、かけた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 4.729,
+  "voice": "Schedar",
+  "text": "おかけになった、でんわばんごうは、げんざい、つかわれて、おりません。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 3.289,
+  "voice": "Sulafat",
+  "text": "かいしゃまで、はしった。さんがいの、まどだけ、まっくら。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 5.486,
+  "voice": "Sulafat",
+  "text": "ドアに、いちまいの、はりがみ。かいしゃは、さんがつで、なくなっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 4.394,
+  "voice": "Sulafat",
+  "text": "じゃあ、あの、おかねは、どこから、きたの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 2.26,
+  "voice": "Sulafat",
+  "text": "つぎの、あさ。しちじ、よんじゅっぷん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 1.308,
+  "voice": "Iapetus",
+  "text": "じゃあ、いってきます。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 1.482,
+  "voice": "Leda",
+  "text": "パパ、いってらっしゃい！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 3.766,
+  "voice": "Sulafat",
+  "text": "おっとは、いつもどおり、スーツで、いえを、でた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d5": {
+  "dur": 3.804,
+  "voice": "Sulafat",
+  "text": "もう、どこにもない、かいしゃへ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.763,
+  "voice": "Schedar",
+  "text": "じかい。このいえ。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
