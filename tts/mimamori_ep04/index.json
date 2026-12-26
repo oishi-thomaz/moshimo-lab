@@ -1,0 +1,290 @@
+{
+ "k1": {
+  "dur": 3.814,
+  "voice": "Aoede",
+  "text": "男は、植木鉢の下の鍵を、持って消えた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 2.194,
+  "voice": "Aoede",
+  "text": "けいさつ…ひゃくとおばん…！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 4.617,
+  "voice": "Aoede",
+  "text": "警察が来たとき、玄関の前には、もう誰もいなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 3.435,
+  "voice": "Aoede",
+  "text": "かぎを、かえられるのは、あしたの、あさ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 3.608,
+  "voice": "Aoede",
+  "text": "夫が、夜勤を抜けて、帰ってきた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 1.521,
+  "voice": "Orus",
+  "text": "カメラ、全部切ろう。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3b": {
+  "dur": 3.176,
+  "voice": "Aoede",
+  "text": "でも、ひなたの部屋が、見えなくなる…",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 2.578,
+  "voice": "Aoede",
+  "text": "さんだいの、カメラの、でんげんを、ぬいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 1.81,
+  "voice": "Aoede",
+  "text": "これで、もう、誰にも見られない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5b": {
+  "dur": 1.92,
+  "voice": "Orus",
+  "text": "あさまで、おれが、おきてる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 2.905,
+  "voice": "Aoede",
+  "text": "ひなたを、まんなかに、して、さんにんで、ねた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6b": {
+  "dur": 3.518,
+  "voice": "Aoede",
+  "text": "ひなたの寝息を聞いているうちに、眠ってしまった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 4.46,
+  "voice": "Aoede",
+  "text": "夜中に、目が覚めた。歌が、聞こえた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 4.603,
+  "voice": "Achernar",
+  "text": "♪ねんねの、おふねに、のって…",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 2.486,
+  "voice": "Aoede",
+  "text": "娘の部屋の、カメラから。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 1.929,
+  "voice": "Aoede",
+  "text": "でんげん、ぬいたのに…！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a11": {
+  "dur": 3.021,
+  "voice": "Aoede",
+  "text": "カメラの中の、電池で動いていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 3.387,
+  "voice": "Aoede",
+  "text": "切ったはずのカメラが、電池で、歌っていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 3.707,
+  "voice": "Aoede",
+  "text": "さくらの声だった。でも、さくらじゃない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1b": {
+  "dur": 1.728,
+  "voice": "Aoede",
+  "text": "さくらは、もう見ないと言った。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 3.556,
+  "voice": "Orus",
+  "text": "ろくおんだ。さくらさんの、こえを、ながしてる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2b": {
+  "dur": 3.101,
+  "voice": "Orus",
+  "text": "さくらさんの声なら、ひなたが起きると思って…",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 3.82,
+  "voice": "Aoede",
+  "text": "リョウが、さくらの声の録音を、カメラから流していた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3b": {
+  "dur": 4.583,
+  "voice": "Aoede",
+  "text": "私の歌じゃない。さくらの声で、娘を呼んでいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 0.631,
+  "voice": "Aoede",
+  "text": "横を見た。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4b": {
+  "dur": 1.791,
+  "voice": "Aoede",
+  "text": "布団が、冷たかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 3.058,
+  "voice": "Aoede",
+  "text": "真ん中で寝ていたはずの、ひなたがいない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5b": {
+  "dur": 2.091,
+  "voice": "Aoede",
+  "text": "枕元のうさぎも、いない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 2.008,
+  "voice": "Aoede",
+  "text": "ひなた…？ ひなた！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6b": {
+  "dur": 1.876,
+  "voice": "Orus",
+  "text": "ひなた！ 返事しろ！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 2.118,
+  "voice": "Aoede",
+  "text": "こどもべやにも、トイレにも、いない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7b": {
+  "dur": 1.481,
+  "voice": "Aoede",
+  "text": "ひなた！ どこ！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 3.366,
+  "voice": "Aoede",
+  "text": "玄関のドアが、少しだけ開いていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8b": {
+  "dur": 2.923,
+  "voice": "Aoede",
+  "text": "冷たい風が、玄関から入ってきた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 3.105,
+  "voice": "Aoede",
+  "text": "かぎを、かけたはずの、げんかんが、あいていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 3.714,
+  "voice": "Aoede",
+  "text": "でんちで、うごく、げんかんの、カメラの、ろくがを、ひらいた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 5.558,
+  "voice": "Schedar",
+  "text": "いちじ、よんじっぷん。げんかん。うごきを、けんち、しました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 1.557,
+  "voice": "Aoede",
+  "text": "映っていたのは、ひなただった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 4.595,
+  "voice": "Aoede",
+  "text": "パジャマの、まま、せのびを、して、じぶんで、かぎを、あけた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4b": {
+  "dur": 1.79,
+  "voice": "Aoede",
+  "text": "4歳の娘が、ひとりで。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 1.849,
+  "voice": "Leda",
+  "text": "よるのママ、いまいくね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 3.189,
+  "voice": "Aoede",
+  "text": "ドアの外から、あの歌が聞こえていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 0.923,
+  "voice": "Orus",
+  "text": "外だ！ 探そう！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7b": {
+  "dur": 2.878,
+  "voice": "Aoede",
+  "text": "はだしのまま、かいだんを、かけおりた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 1.384,
+  "voice": "Aoede",
+  "text": "だんちの、こうえん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 3.728,
+  "voice": "Aoede",
+  "text": "がいとうの、したに、しろい、パーカーの、うしろすがた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c10": {
+  "dur": 5.512,
+  "voice": "Aoede",
+  "text": "その手に引かれて、ひなたが、歩いていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 3.347,
+  "voice": "Schedar",
+  "text": "じかい。さいしゅうわ。みまもりカメラ。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
