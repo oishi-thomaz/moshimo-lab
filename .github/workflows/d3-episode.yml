@@ -21,6 +21,16 @@ on:
       only:
         description: '試しに描くショット（カンマ区切りの at。空なら全部）'
         default: ''
+      range:
+        description: '描くコマの範囲 A-B（空なら全部）。時間切れで落ちた区切りだけ24台で描き直すとき'
+        default: ''
+      frames_from:
+        description: '前の run の番号（カンマ区切り）。その run の frames-* も合わせて仕上げる'
+        default: ''
+      render:
+        description: '描く（false なら frames_from のコマだけで仕上げる）'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -68,13 +78,14 @@ jobs:
 
   render:
     needs: meta
+    if: github.event.inputs.render != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
       fail-fast: false
       max-parallel: 16   # 20台のうち4台は もしもラボ・クイズ・いつわ劇場の毎日の仕事のために空けておく
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]   # 24区切り（1台あたり約3時間。6時間の上限に余裕を持たせる）
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -92,7 +103,9 @@ jobs:
           set -o pipefail
           NAME="${{ needs.meta.outputs.name }}"; TOTAL=${{ needs.meta.outputs.total }}; P=${{ matrix.part }}
           # 前半ほど重いショットが固まらないよう、コマを16台にとびとびではなく連続で配る（同じショットの続きは BVH を使い回せて速い）
-          A=$(( TOTAL * P / 16 )); B=$(( TOTAL * (P + 1) / 16 ))
+          R0=0; R1=$TOTAL; RG="${{ github.event.inputs.range }}"
+          if [ -n "$RG" ]; then R0=${RG%-*}; R1=${RG#*-}; fi
+          A=$(( R0 + (R1 - R0) * P / 24 )); B=$(( R0 + (R1 - R0) * (P + 1) / 24 ))
           python drama3d/render_ep.py --ep "$WORK/ep$(printf %02d $EPN)" --meta "out/drama/$NAME.json" --tts "tts/$NAME" \
             --from $A --to $B --out "frames" --samples "${{ github.event.inputs.samples }}" --only "${{ github.event.inputs.only }}" 2>&1 | grep -v "^Fra:" | grep -v "Saved:"
           ls frames | wc -l
@@ -105,6 +118,7 @@ jobs:
 
   assemble:
     needs: [meta, render]
+    if: always() && needs.meta.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -124,10 +138,22 @@ jobs:
         with:
           name: meta
       - uses: actions/download-artifact@v4
+        if: github.event.inputs.render != 'false'
         with:
           pattern: frames-*
           path: d3frames
           merge-multiple: true
+      - name: 前の run のコマも合わせる
+        if: github.event.inputs.frames_from != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p d3frames
+          for R in $(echo "${{ github.event.inputs.frames_from }}" | tr ',' ' '); do
+            gh run download "$R" -R "$GITHUB_REPOSITORY" -p 'frames-*' -D "prev_$R"
+            find "prev_$R" -name 'f*.jpg' -exec cp -n {} d3frames/ \;
+          done
+          echo "コマ $(ls d3frames | wc -l) 枚"
       - name: 字幕・題名・音を重ねて書き出す
         run: |
           NAME="${{ needs.meta.outputs.name }}"; NN=$(printf %02d "$EPN")
