@@ -71,12 +71,13 @@ export function rentList(p, w, h, { t = 9, shown = 9 } = {}) {
 }
 
 // ---------- 夜の居間（ダイニングのテーブルに、タッパーとタブレット。伏線：せりふでは言わない） ----------
-export function livingK(g, { t = 0, lamp = 1, table = 1 } = {}) {
-  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#4a4048'], [1, '#1c181e']]);
-  fillRR(g, 60, 170, 330, 470, 6, '#141a2a'); fillRR(g, 40, 150, 90, 520, 8, '#7a6a80'); fillRR(g, 320, 150, 90, 520, 8, '#7a6a80');
+export function livingK(g, { t = 0, lamp = 1, table = 1, day = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, day ? [[0, '#d8cfc4'], [1, '#94887c']] : [[0, '#4a4048'], [1, '#1c181e']]);
+  fillRR(g, 60, 170, 330, 470, 6, day ? '#d4e6f2' : '#141a2a'); fillRR(g, 40, 150, 90, 520, 8, '#7a6a80'); fillRR(g, 320, 150, 90, 520, 8, '#7a6a80');
   // 棚と、娘の絵
   fillRR(g, 720, 470, 330, 22, 4, '#6a5040'); fillRR(g, 760, 380, 60, 90, 6, '#8a9ab0'); fillRR(g, 840, 350, 40, 120, 6, '#b08a70'); fillRR(g, 900, 400, 100, 70, 6, '#c8b090');
   fillRR(g, 770, 180, 200, 150, 4, '#f4efe4'); circ(g, 920, 220, 20, '#f0a040'); ell(g, 840, 270, 26, 34, '#ff8fb1'); circ(g, 840, 226, 18, '#f3d3b8'); ell(g, 895, 285, 18, 26, '#6ab0e0');
+  if (day) lamp = 0;
   if (lamp > 0) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, 540, 120, 800, 'rgba(255,205,150,1)', 0.2 * lamp); g.restore(); }
   if (table) {
     fillRR(g, -60, 1010, W + 120, 46, 8, '#9a7450'); vgrad(g, -60, 1056, W + 120, 900, [[0, '#4a3626'], [1, '#17110c']]);
@@ -217,4 +218,141 @@ export function genkan2(g, { t = 0, knob = 0, open = 0, draw = null } = {}) {
   const dw = 532 * (1 - open * 0.86); fillRR(g, 274, 204, dw, 1016, 3, '#7a5e46'); for (let i = 1; i < 4; i++) line(g, 274 + dw * i / 4, 204, 274 + dw * i / 4, 1220, 4, 'rgba(40,24,12,.35)');
   if (open < 0.3) { fillRR(g, 700, 640, 76, 230, 14, '#b8a878'); circ(g, 738, 800, 34, '#d8c890'); g.save(); g.translate(738, 700); g.rotate(knob * Math.PI / 2); fillRR(g, -9, -34, 18, 68, 8, '#efe4bc'); g.restore(); if (knob > 0 && knob < 1.01) glow(g, 738, 700, 200, 'rgba(255,230,160,1)', 0.4); }
   fillRR(g, -100, 1220, W + 200, 40, 4, '#8a6a48'); vgrad(g, -100, 1260, W + 200, 900, [[0, '#4a3826'], [1, '#17110a']]);
+}
+
+// ================= 第2話 給料日 =================
+// えんじの袖の手（義母）。x,y＝手の甲の中心。rough＝荒れた手（しわ・ばんそうこう。せりふでは言わない）
+export function enjiHand(g, x, y, s = 1, { rot = 0, rough = 1 } = {}) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  poly(g, [[60, -120], [900, -230], [900, 260], [60, 130]], KB.enji); g.save(); g.beginPath(); g.moveTo(60, 0); g.lineTo(900, 40); g.lineTo(900, 260); g.lineTo(60, 130); g.closePath(); g.clip(); toneRect(g, 60, 0, 840, 270, 'rgba(30,0,10,.35)', 10, 2.4); g.restore(); poly(g, [[44, -112], [100, -124], [100, 134], [44, 122]], '#efe8dc');
+  const c = '#e6c6ae', d = 'rgba(120,70,60,.5)';
+  fillRR(g, -150, -92, 230, 184, 70, c);
+  for (let i = 0; i < 4; i++) { const yy = -66 + i * 45, L = [150, 182, 176, 138][i]; fillRR(g, -130 - L, yy - 20, L + 60, 40, 20, c); line(g, -100, yy + 22, -130 - L * 0.6, yy + 22, 3, d); fillRR(g, -126 - L, yy - 12, 26, 24, 9, '#f2dccc'); }
+  g.save(); g.rotate(0.75); fillRR(g, -70, 60, 150, 46, 23, c); g.restore();
+  if (rough) { for (let i = 0; i < 4; i++) { line(g, -120, -60 + i * 44, -96, -52 + i * 44, 4, d); line(g, -20 + i * 14, -60 + i * 26, 16 + i * 10, -50 + i * 26, 3, d); } g.save(); g.translate(-222, -21); fillRR(g, -26, -23, 52, 46, 8, '#d8a878'); fillRR(g, -12, -16, 24, 32, 4, '#f0d0a8'); g.restore(); }
+  g.restore();
+}
+// ---------- 3月の思い出：居間のテーブルの書類。上のほうを義母の手が隠している。sign 0..1＝名前が書かれていく、off 0..1＝手がどいて題が見える ----------
+export function hiddenPaper(g, { t = 0, sign = 1, off = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#b89468'], [1, '#6a4a30']]); for (let i = 0; i < 9; i++) line(g, -300, 40 + i * 210, W + 300, 60 + i * 210, 4, 'rgba(60,30,10,.18)');
+  g.save(); g.translate(540, 660); g.rotate(-0.03); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 36; fillRR(g, -370, -480, 740, 980, 4, '#fcfbf5'); g.shadowBlur = 0;
+  text(g, '賃貸借契約書', 0, -386, { size: 64, color: '#22222a', font: SERIF, weight: 700 }); line(g, -300, -330, 300, -330, 3, '#555');
+  for (let i = 0; i < 4; i++) line(g, -300, -270 + i * 56, i === 3 ? 60 : 300, -270 + i * 56, 9, '#c8c8c4');
+  text(g, '氏名', -310, 170, { size: 36, color: '#666', align: 'left', font: SERIF }); line(g, -310, 250, 310, 250, 3, '#888');
+  g.save(); g.beginPath(); g.rect(-210, 90, 540 * clamp(sign), 160); g.clip(); hand(g, '高瀬 サチ', -190, 172, { size: 96, seed: 5, style: 'b', color: '#1c2c54' }); g.restore();
+  if (sign > 0.02 && sign < 0.99) { const px = -210 + 540 * sign, py = 200 + Math.sin(t * 22) * 10; g.save(); g.translate(px, py); g.rotate(0.6); fillRR(g, -10, -230, 20, 220, 8, '#2c3a6a'); poly(g, [[-10, -12], [10, -12], [0, 14]], '#d8c890'); g.restore(); }
+  g.restore();
+  g.save(); g.globalAlpha = 1; enjiHand(g, 560 + off * 620, 330 - off * 60, 1.75, { rot: -0.06 }); g.restore();
+}
+// ---------- 居間のタブレットに入れていく。typed 0..1、press 0..1＝指が 保存 を押す ----------
+export function tabletBig(g, { t = 0, typed = 1, press = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#8a6a4a'], [1, '#33241a']]);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 40; fillRR(g, 60, 200, 960, 820, 46, '#101218'); g.restore();
+  g.save(); rr(g, 92, 232, 896, 756, 20); g.clip(); g.translate(92, 232); g.fillStyle = KB.bg; g.fillRect(0, 0, 896, 756); header(g, 896, '支出を入れる', 'サチ（自分）でログイン中', false);
+  const S = '家賃', M = '68,000', n = clamp(typed) * 8, s1 = S.slice(0, Math.floor(n)), s2 = M.slice(0, Math.max(0, Math.floor(n - 2)));
+  const row = (y, a, b, red) => { fillRR(g, 30, y, 836, 140, 22, '#fff'); text(g, a, 66, y + 72, { size: 34, color: KB.sub, align: 'left', weight: 800 }); text(g, b, 820, y + 72, { size: 66, color: red ? KB.red : KB.text, align: 'right', weight: 900 }); };
+  row(172, '日づけ', '25日'); row(328, '名前', s1, true); row(484, '金額', s2 ? '−' + s2 + '円' : '', true);
+  fillRR(g, 240, 646, 416, 88, 44, press > 0.8 ? KB.app2 : KB.app); text(g, '保存', 448, 691, { size: 42, color: '#fff', weight: 900 }); g.restore();
+  const k = ease(clamp(press)); enjiHand(g, lerp(1150, 960, k), lerp(1130, 1040, k), 1.15, { rot: 0.32 });
+}
+// ---------- 通帳。rows＝[月, 摘要]。hiCo＝会社の名前を囲む、hiCash＝現金を囲む、hiAmt＝金額 ----------
+export function passbook(g, { t = 0, hiCo = 0, hiCash = 0, hiAmt = 0, fade = 1 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#3a3038'], [1, '#14101a']]);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 40; fillRR(g, 50, 170, 980, 990, 18, '#3f6a72'); g.restore(); fillRR(g, 72, 192, 936, 946, 8, '#f3f6ee');
+  fillRR(g, 72, 192, 936, 82, 8, '#cfe0d8'); for (const [s, x] of [['年月日', 180], ['お預かり金額', 480], ['摘要', 810]]) text(g, s, x, 234, { size: 32, color: '#3a5a58', weight: 800 });
+  line(g, 300, 192, 300, 1138, 2, '#a8c0b8'); line(g, 650, 192, 650, 1138, 2, '#a8c0b8');
+  const R = [['8- 1-25', 1], ['8- 2-25', 1], ['8- 3-25', 1], ['8- 4-25', 0], ['8- 5-25', 0], ['8- 6-25', 0], ['8- 7-25', 0], ['8- 8-25', 0]];
+  R.forEach(([d, co], i) => {
+    const y = 326 + i * 105; if (i % 2) { g.fillStyle = 'rgba(160,200,185,.18)'; g.fillRect(72, y - 52, 936, 105); } line(g, 72, y + 53, 1008, y + 53, 2, '#c4d4cc', 'butt');
+    const f = `"Noto Sans CJK JP", sans-serif`; text(g, d, 186, y, { size: 38, color: '#333', font: f, weight: 500 }); text(g, '312,000', 626, y, { size: 54, color: '#222', font: f, weight: 700, align: 'right' });
+    text(g, co ? '給与 ミナト商会' : '現金', 676, y, { size: co ? 42 : 56, color: !co && hiCash > 0.4 ? KB.red : '#222', font: f, weight: 700, align: 'left' });
+  });
+  box(g, 316, 280, 322, 832, 16, hiAmt, t); box(g, 660, 280, 340, 304, 16, hiCo, t); box(g, 660, 594, 200, 522, 16, hiCash, t);
+}
+// ---------- ATMにお札を入れる手（だれかは見せない） ----------
+export function atmIn(g, { t = 0, k = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#c4ccd4'], [1, '#6a727c']]); fillRR(g, 90, 120, 900, 460, 30, '#39424e'); fillRR(g, 130, 156, 820, 388, 14, '#e6f0f4');
+  text(g, 'お預け入れ', 540, 236, { size: 60, color: '#2a4a6a', weight: 900 }); text(g, '312,000円', 540, 356, { size: 104, color: '#1a2230', weight: 900 }); text(g, 'お札を入れてください', 540, 470, { size: 38, color: '#5a7080' });
+  fillRR(g, 160, 700, 760, 190, 26, '#2e3640'); fillRR(g, 210, 760, 660, 64, 10, '#0c0f14'); glow(g, 540, 792, 420, 'rgba(120,255,190,1)', 0.18 + 0.1 * Math.sin(t * 5));
+  const y = lerp(1130, 860, ease(clamp(k)));
+  g.save(); g.beginPath(); g.rect(-300, 792, W + 600, 1600); g.clip(); for (let i = 3; i >= 0; i--) { fillRR(g, 290 + i * 5, y - 130 + i * 7, 500, 250, 6, i ? '#c8bea0' : '#ddd2b2'); } g.lineWidth = 4; g.strokeStyle = '#a89a70'; rr(g, 312, y - 108, 456, 206, 4); g.stroke(); ell(g, 540, y - 4, 80, 80, '#c4b68c');
+  fillRR(g, 400, y + 70, 280, 900, 60, '#39404e'); fillRR(g, 420, y + 40, 240, 90, 20, '#f4f4f0'); fillRR(g, 410, y - 60, 260, 150, 60, '#eccdb6'); for (let i = 0; i < 4; i++) fillRR(g, 412 + i * 65, y - 110, 58, 130, 28, '#f0d3bd'); g.restore();
+}
+// ---------- 椅子にかけた夫の上着（夜）。slip 0..1＝内ポケットから紙が出てくる ----------
+export function jacketChair(g, { t = 0, slip = 0 } = {}) {
+  livingK(g, { table: 0, lamp: 0.35 }); g.fillStyle = 'rgba(8,8,18,.35)'; g.fillRect(-300, -300, W + 600, H + 600);
+  fillRR(g, 210, 330, 660, 60, 24, '#7a5638'); fillRR(g, 230, 360, 50, 1500, 10, '#6a4a30'); fillRR(g, 800, 360, 50, 1500, 10, '#6a4a30');
+  const c = '#2c3448', d = '#1e2434';
+  poly(g, [[250, 350], [830, 350], [910, 460], [930, 1330], [150, 1330], [170, 460]], c); toneRect(g, 150, 380, 330, 950, 'rgba(0,0,0,.35)', 11, 2.6);
+  poly(g, [[430, 346], [650, 346], [560, 860], [520, 860]], '#14161e'); poly(g, [[430, 346], [380, 480], [440, 540], [410, 580], [524, 870], [530, 700]], d); poly(g, [[650, 346], [700, 480], [640, 540], [670, 580], [556, 870], [550, 700]], '#38425a');
+  line(g, 540, 870, 540, 1330, 5, '#141824'); circ(g, 566, 930, 13, '#0e1018'); circ(g, 566, 1060, 13, '#0e1018');
+  if (slip > 0) { g.save(); g.translate(745, lerp(800, 690, ease(clamp(slip)))); g.rotate(0.09); fillRR(g, -66, -90, 132, 210, 3, '#fbfaf2'); for (let i = 0; i < 4; i++) line(g, -44, -56 + i * 24, i % 2 ? 20 : 44, -56 + i * 24, 6, '#b8bcc0'); g.restore(); glow(g, 745, 700, 260, 'rgba(255,250,220,1)', 0.25 * slip); }
+  poly(g, [[650, 780], [850, 768], [854, 806], [654, 818]], '#3e4862'); poly(g, [[652, 806], [854, 794], [858, 900], [660, 910]], c);
+}
+// ---------- ATMの明細（指で持つ）。hi＝お預け入れの金額 ----------
+export function atmSlip(g, { t = 0, hi = 0, hiDate = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#2a2632'], [1, '#0c0b12']]);
+  g.save(); g.translate(540, 640); g.rotate(-0.025 + Math.sin(t * 1.3) * 0.006); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 40; fillRR(g, -370, -480, 740, 980, 4, '#faf9f0'); g.shadowBlur = 0;
+  const f = `"Noto Sans CJK JP", sans-serif`; text(g, 'ご利用明細', 0, -400, { size: 56, color: '#33383e', font: f, weight: 700 }); line(g, -320, -345, 320, -345, 3, '#889');
+  const row = (y, a, b, s = 46, c = '#222') => { text(g, a, -310, y, { size: 34, color: '#667', align: 'left', font: f, weight: 500 }); text(g, b, 310, y, { size: s, color: c, align: 'right', font: f, weight: 700 }); };
+  row(-280, 'お取扱日', '2026年12月25日', 44); row(-190, '時刻', '12:08'); row(-100, 'お名前', 'タカセ ユウジ 様', 46);
+  fillRR(g, -330, -30, 660, 220, 6, '#eceade'); text(g, 'お預け入れ（現金）', -300, 20, { size: 38, color: '#445', align: 'left', font: f, weight: 700 }); text(g, '312,000円', 300, 118, { size: 112, color: hi > 0.4 ? KB.red : '#1a1a20', align: 'right', font: f, weight: 900 });
+  box(g, -338, -38, 676, 236, 14, hi, t); box(g, -338, -326, 676, 90, 14, hiDate, t);
+  text(g, 'ありがとうございました', 0, 270, { size: 32, color: '#778', font: f, weight: 500 }); for (let i = 0; i < 26; i++) line(g, -240 + i * 19, 330, -240 + i * 19, 410, 4 + (i * 7 % 5) * 2, '#333', 'butt'); g.restore();
+  fillRR(g, 90, 1000, 190, 90, 45, '#f0d3bd'); fillRR(g, 800, 1000, 190, 90, 45, '#e8c9b2');
+}
+// ---------- 夜の廊下とお風呂のドア。light＝灯り（消えると音も止まっている） ----------
+export function bathDoor(g, { t = 0, light = 1, steam = 1 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#2c2a36'], [1, '#100f16']]); poly(g, [[-300, 1200], [W + 300, 1200], [W + 300, H + 300], [-300, H + 300]], '#241c18');
+  fillRR(g, 280, 190, 520, 1010, 6, '#4a4650'); const a = light; fillRR(g, 306, 216, 468, 984, 4, mix('#252a36', '#f4e4b8', a)); for (let i = 1; i < 6; i++) line(g, 306 + i * 78, 216, 306 + i * 78, 1200, 3, 'rgba(90,80,70,.3)');
+  line(g, 540, 216, 540, 1200, 10, '#5a5660'); fillRR(g, 488, 660, 20, 130, 8, '#a8a4a0');
+  if (a > 0) { glow(g, 540, 700, 800, 'rgba(255,225,160,1)', 0.35 * a); if (steam) for (let i = 0; i < 5; i++) glow(g, 380 + i * 80, 420 + Math.sin(t * 1.2 + i) * 40, 150, 'rgba(255,255,255,1)', 0.12 * a); }
+}
+// ---------- 会社の入っていたビル（冬の昼）。3階だけ真っ暗。hi＝3階を囲む ----------
+export function officeBldg(g, { t = 0, hi = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#a4b6c6'], [1, '#e0e2de']]);
+  fillRR(g, -200, 420, 360, 1000, 0, '#8e969e'); fillRR(g, 930, 330, 400, 1000, 0, '#98a0a8');
+  fillRR(g, 180, 120, 730, 1080, 4, '#c8c2b6'); toneRect(g, 180, 120, 250, 1080, 'rgba(60,50,40,.16)', 10, 2.2);
+  for (let f = 0; f < 4; f++) { const y = 160 + f * 215, dark = f === 1; for (let i = 0; i < 4; i++) { const x = 216 + i * 142; fillRR(g, x, y, 124, 140, 3, dark ? '#12141c' : '#fdf0c4'); line(g, x + 62, y, x + 62, y + 140, 4, '#8a857a'); if (!dark) { fillRR(g, x + 10 + (i % 2) * 56, y + 76, 44, 64, 4, 'rgba(110,120,130,.55)'); } } text(g, `${4 - f}F`, 846, y + 70, { size: 42, color: '#5a564e', weight: 900 });
+    if (f < 3) fillRR(g, 180, y + 160, 730, 34, 0, '#b0a99c'); }
+  fillRR(g, 420, 1000, 250, 200, 4, '#3a4450'); line(g, 545, 1000, 545, 1200, 5, '#c8c2b6');
+  vgrad(g, -300, 1200, W + 600, 1000, [[0, '#8f8d88'], [1, '#3e3d3b']]);
+  if (hi > 0) { g.save(); g.globalAlpha = clamp(hi) * (0.8 + 0.2 * Math.sin(t * 6)); g.lineWidth = 11; g.strokeStyle = KB.red; rr(g, 198, 357, 604, 176, 14); g.stroke(); g.restore(); }
+}
+// ---------- 3階の会社のドア：看板をはがした跡と、張り紙 ----------
+export function closedDoor(g, { t = 0, hi = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#8e9298'], [1, '#4c4e54']]);
+  fillRR(g, 120, -60, 840, 2100, 6, '#5c626a'); fillRR(g, 156, -60, 768, 2100, 4, '#1c2028'); poly(g, [[180, -60], [420, -60], [200, 1100], [180, 1100]], 'rgba(255,255,255,.05)');
+  fillRR(g, 290, 110, 500, 110, 4, '#2c323c'); for (const [x, y] of [[306, 126], [774, 126], [306, 204], [774, 204]]) circ(g, x, y, 6, '#6a7078'); text(g, 'ミナト商会', 540, 167, { size: 62, color: 'rgba(160,170,182,.32)', weight: 900 });
+  g.save(); g.translate(540, 700); g.rotate(0.014); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 24; fillRR(g, -310, -400, 620, 800, 3, '#f6f2e4'); g.shadowBlur = 0; for (const sx of [-1, 1]) { g.save(); g.translate(sx * 280, -385); g.rotate(sx * 0.7); fillRR(g, -50, -16, 100, 32, 2, 'rgba(230,220,170,.85)'); g.restore(); }
+  text(g, 'お知らせ', 0, -300, { size: 74, color: '#22222a', font: SERIF, weight: 900 }); line(g, -230, -240, 230, -240, 3, '#777');
+  text(g, '株式会社ミナト商会は', 0, -160, { size: 48, color: '#22222a', font: SERIF, weight: 700 }); text(g, '2026年3月31日', 0, -30, { size: 74, color: hi > 0.4 ? KB.red : '#22222a', font: SERIF, weight: 900 }); text(g, 'をもちまして', 0, 72, { size: 48, color: '#22222a', font: SERIF, weight: 700 }); text(g, '閉じました', 0, 182, { size: 74, color: hi > 0.4 ? KB.red : '#22222a', font: SERIF, weight: 900 });
+  text(g, '長い間 ありがとうございました', 0, 300, { size: 36, color: '#555', font: SERIF, weight: 500 }); box(g, -290, -90, 580, 344, 14, hi, t); g.restore();
+}
+// ---------- 朝の玄関（うち）。open＝ドアが開く。clock＝壁の時計（7:40） ----------
+export function genkanAsa(g, { t = 0, open = 0, draw = null, clock = 1 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#d8cfc0'], [1, '#a0927e']]);
+  fillRR(g, 250, 170, 560, 1030, 6, '#5a4a3c'); g.save(); g.beginPath(); g.rect(274, 194, 512, 1006); g.clip(); vgrad(g, 274, 194, 512, 1006, [[0, '#cfe2f0'], [0.6, '#f4efe0'], [1, '#c8c0b0']]); poly(g, [[274, 720], [420, 640], [560, 720], [560, 940], [274, 940]], '#b0b8c0'); fillRR(g, 620, 660, 200, 300, 2, '#c0b4a4'); poly(g, [[274, 940], [786, 940], [786, 1200], [274, 1200]], '#a8a49c'); if (draw) draw(g);
+  const dw = 512 * (1 - ease(clamp(open)) * 0.84); fillRR(g, 274, 194, dw, 1006, 3, '#4e625c'); fillRR(g, 274 + dw * 0.2, 280, dw * 0.12, 560, 3, '#b8ccd0'); circ(g, 274 + dw * 0.88, 720, 18, '#d8c890'); g.restore();
+  if (open > 0) glow(g, 600, 660, 720, 'rgba(255,245,215,1)', 0.25 * open);
+  if (clock) { circ(g, 930, 330, 100, '#5a4636'); circ(g, 930, 330, 86, '#fbf8f0'); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; line(g, 930 + Math.sin(a) * 70, 330 - Math.cos(a) * 70, 930 + Math.sin(a) * 78, 330 - Math.cos(a) * 78, 5, '#555'); } const hA = (7 + 40 / 60) * Math.PI / 6, mA = 40 * Math.PI / 30; line(g, 930, 330, 930 + Math.sin(hA) * 42, 330 - Math.cos(hA) * 42, 9, '#222'); line(g, 930, 330, 930 + Math.sin(mA) * 64, 330 - Math.cos(mA) * 64, 6, '#222'); circ(g, 930, 330, 7, KB.red); }
+  fillRR(g, 850, 900, 330, 300, 6, '#8a6a4a'); line(g, 1010, 910, 1010, 1190, 4, '#5e4630'); vgrad(g, -300, 1200, W + 600, 1000, [[0, '#8a857c'], [1, '#3a3834']]);
+}
+// スーツの後ろ姿（かばん）。x,y＝足元
+export function suitBack(g, x, y, s = 1, { t = 0, walk = 1 } = {}) {
+  g.save(); g.translate(x, y - Math.abs(Math.sin(t * 5)) * 6 * walk * s); g.scale(s, s); const st = Math.sin(t * 5) * 26 * walk;
+  ell(g, 0, 6, 120, 16, 'rgba(0,0,0,.25)'); fillRR(g, -62, -290 , 54, 290 - Math.max(0, st), 14, '#1e2434'); fillRR(g, 8, -290, 54, 290 - Math.max(0, -st), 14, '#232a3c'); ell(g, -36, -Math.max(0, st), 36, 14, '#15120f'); ell(g, 36, -Math.max(0, -st), 36, 14, '#15120f');
+  fillRR(g, -142, -590, 54, 300, 26, '#262e40'); fillRR(g, 88, -590, 54, 300, 26, '#262e40'); circ(g, -115, -282, 24, '#f0d3bd'); circ(g, 115, -282, 24, '#f0d3bd');
+  g.beginPath(); g.moveTo(-112, -250); g.lineTo(-120, -560); g.quadraticCurveTo(-110, -640, -40, -650); g.lineTo(40, -650); g.quadraticCurveTo(110, -640, 120, -560); g.lineTo(112, -250); g.closePath(); g.fillStyle = '#2c3448'; g.fill(); g.save(); g.clip(); toneRect(g, 10, -660, 130, 420, 'rgba(0,0,0,.35)', 9, 2.4); g.restore(); line(g, 0, -640, 0, -256, 4, '#1a2030');
+  fillRR(g, -30, -690, 60, 56, 10, '#e4c4ac'); fillRR(g, -46, -662, 92, 24, 10, '#f4f4f0'); ell(g, 0, -752, 72, 80, '#1c1a1c'); ell(g, -72, -738, 11, 18, '#f0d3bd'); ell(g, 72, -738, 11, 18, '#f0d3bd');
+  fillRR(g, 70, -262, 150, 116, 12, '#4a3020'); g.lineWidth = 9; g.strokeStyle = '#3a2416'; g.beginPath(); g.arc(134, -262, 28, Math.PI, 0); g.stroke(); g.restore();
+}
+// ---------- 冬の朝の住宅街の道（遠ざかる夫） ----------
+export function winterRoad(g, { t = 0, k = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, 1200, [[0, '#8ea6bc'], [0.75, '#e8dccb'], [1, '#e8dccb']]);
+  glow(g, 700, 560, 520, 'rgba(255,220,170,1)', 0.35);
+  for (const [x, y, w, c] of [[-120, 420, 360, '#6c7480'], [230, 540, 170, '#8a929c'], [700, 550, 160, '#949aa2'], [840, 400, 420, '#737a86']]) { fillRR(g, x, y, w, 900, 0, c); poly(g, [[x - 26, y + 6], [x + w / 2, y - 100], [x + w + 26, y + 6]], '#4e525c'); fillRR(g, x + w * 0.34, y + 90, w * 0.3, w * 0.26, 3, '#c0ccd4'); }
+  poly(g, [[430, 800], [650, 800], [1500, 2300], [-420, 2300]], '#77787c'); poly(g, [[534, 800], [546, 800], [570, 2300], [510, 2300]], 'rgba(255,255,255,.28)'); poly(g, [[-300, 960], [430, 800], [-420, 2300], [-1200, 2300]], '#9a958c'); poly(g, [[1400, 960], [650, 800], [1500, 2300], [2200, 2300]], '#9a958c');
+  line(g, 240, 960, 240, 160, 14, '#5a5a60'); line(g, 160, 230, 320, 230, 9, '#5a5a60'); line(g, -300, 180, 240, 230, 3, '#5a5a60'); line(g, 240, 230, 1400, 60, 3, '#5a5a60');
+  suitBack(g, 540, lerp(1130, 940, k), lerp(0.72, 0.36, k), { t, walk: 1 });
 }

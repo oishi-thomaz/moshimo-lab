@@ -12,7 +12,9 @@ export const P = {
   yuuji: { hair: 'parted', hairC: '#1c1a1c', top: '#5a6472', top2: '#4c5664', bottom: '#2a2e38', shoes: '#2a2018', tall: 1.02 },
   tokiko: { hair: 'bun2', hairC: '#9a9698', top: '#7a2a3a', top2: '#6a2232', bottom: '#2c2a30', shoes: '#2a2422', tall: 0.9, female: true },
   kanri: { hair: 'parted', hairC: '#5a5654', top: '#4a5a52', top2: '#3e4c46', bottom: '#2a2a2e', shoes: '#222', tall: 1, glasses: true },
-  hana: { hair: 'bob2', hairC: '#3a2418', top: '#ff9ab4', top2: '#e8849e', bottom: '#5a6a9a', shoes: '#fff', tall: 0.62, cheek: 0.35, female: true },
+  yuujiP: { hair: 'parted', hairC: '#1c1a1c', top: '#8a9ab4', top2: '#76869e', bottom: '#76869e', shoes: '#ddd', tall: 1.02 }, // お風呂あがり（寝間着）
+  yuujiS: { hair: 'parted', hairC: '#1c1a1c', top: '#2c3448', top2: '#262e40', bottom: '#1e2434', shoes: '#15120f', tall: 1.02 }, // スーツ
+  hana: { hair: 'bob', hairC: '#3a2418', top: '#ff9ab4', top2: '#e8849e', bottom: '#5a6a9a', shoes: '#fff', tall: 0.62, cheek: 0.35 },
 };
 
 export const talking = (lt, S, ids) => { for (const id of ids) { const a = S.L(id), b = S.Le(id); if (lt >= a && lt <= b) return 0.3 + 0.7 * Math.abs(Math.sin((lt - a) * 13)); } return 0; };
@@ -44,6 +46,25 @@ export const faceS = (g, lt, D0, S, who, ids = [], o = {}) => {
   bg(g, o.bgA || '#2a2a30', o.bgB || '#121216');
   if (o.back) o.back(g);
   g.save(); cam(g, { x: 540, y: 820, z: slow(lt, D0, o.z0 ?? 1.0, o.z1 ?? 1.05) }); torso(g, P[who], 720, 3.6); close(g, P[who], { y: 720, s: 3.6, eyes: 'normal', brow: 0, mouth: 'line', talk: tk * 0.6, lightFrom: 'right', ...o }); g.restore();
+};
+
+// スーツのユウジ：白いシャツとネクタイを重ねる
+export const suitS = (g, lt, D0, S, ids = [], o = {}) => {
+  const tk = ids.length ? talking(lt, S, ids) : 0, r = 66 * 3.6, y = 720; bg(g); if (o.back) o.back(g);
+  g.save(); cam(g, { x: 540, y: 820, z: slow(lt, D0, o.z0 ?? 1.0, o.z1 ?? 1.05) }); torso(g, P.yuujiS, y, 3.6); close(g, P.yuujiS, { y, s: 3.6, eyes: 'normal', brow: 0, mouth: 'line', talk: tk * 0.6, lightFrom: 'right', ...o });
+  poly(g, [[540 - r * 0.5, y + r * 1.03], [540 + r * 0.5, y + r * 1.03], [540, y + r * 2.6]], '#f4f4f0'); poly(g, [[540 - r * 0.12, y + r * 1.16], [540 + r * 0.12, y + r * 1.16], [540 + r * 0.17, y + r * 2.1], [540, y + r * 2.5], [540 - r * 0.17, y + r * 2.1]], '#7a5aa8');
+  for (const sd of [-1, 1]) poly(g, [[540 + sd * r * 0.5, y + r * 1.0], [540 + sd * r * 0.78, y + r * 1.12], [540 + sd * r * 0.5, y + r * 1.8], [540, y + r * 2.6]], '#232a3c');
+  g.restore();
+};
+
+// ハナ（6）の顔のアップ：小さめで低い位置・ほっぺ・髪どめ（母親と見分けがつくように）
+export const kidS = (g, lt, D0, S, ids = [], o = {}) => {
+  const tk = ids.length ? talking(lt, S, ids) : 0, sc = 2.95, r = 66 * sc, y = 800; bg(g); if (o.back) o.back(g);
+  g.save(); cam(g, { x: 540, y: 840, z: slow(lt, D0, o.z0 ?? 1.0, o.z1 ?? 1.05) }); torso(g, P.hana, y, sc);
+  for (const sd of [-1, 1]) { ell(g, 540 + sd * r * 1.16, y - r * 0.02, r * 0.3, r * 0.52, P.hana.hairC, -sd * 0.35); }
+  close(g, P.hana, { y, s: sc, eyes: 'normal', brow: -0.2, mouth: 'smile', talk: tk * 0.7, lightFrom: 'right', ...o });
+  for (const sd of [-1, 1]) { ell(g, 540 + sd * r * 0.56, y + r * 0.38, r * 0.17, r * 0.1, 'rgba(255,120,130,.42)'); circ(g, 540 + sd * r * 1.0, y - r * 0.42, r * 0.12, '#ffd451'); circ(g, 540 + sd * r * 1.0, y - r * 0.42, r * 0.05, '#ff8fb1'); }
+  g.restore();
 };
 
 // 義母（67）の顔のアップ：目じりと口もとのしわ、着物のような えんじの羽織りのえり
