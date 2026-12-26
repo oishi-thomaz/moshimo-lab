@@ -97,7 +97,9 @@ export function voiceMemo(g, lt, { who = 'ゲスト さくら', time = '1:52', a
 // 作品タイトル「見守りカメラ」（前にオレンジのカメラのアイコン）
 export function seriesTitle(g, x, y, size, alpha = 1, gl = 0) {
   g.save(); g.globalAlpha = alpha; g.font = `900 ${size}px "Noto Sans CJK JP", sans-serif`; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  const s = '見守りカメラ', w = g.measureText(s).width, tg = size * 0.55, x0 = x - (w + tg * 1.6) / 2 + tg * 1.6;
+  const s = '見守りカメラ';
+  { const w0 = g.measureText(s).width + size * 0.55 * 1.6; if (w0 > 940) { size = size * 940 / w0; g.font = `900 ${size}px "Noto Sans CJK JP", sans-serif`; } } // 6文字は横幅に収まるよう縮める
+  const w = g.measureText(s).width, tg = size * 0.55, x0 = x - (w + tg * 1.6) / 2 + tg * 1.6;
   camIcon(g, x0 - tg * 0.95, y, tg * 0.62);
   g.save(); g.globalCompositeOperation = 'lighter'; glow(g, x0 - tg * 0.95, y, tg * 2.4, 'rgba(255,138,61,1)', 0.4 * alpha); g.restore();
   g.textAlign = 'left'; g.lineWidth = size * 0.13; g.strokeStyle = '#05060a'; g.strokeText(s, x0, y);
