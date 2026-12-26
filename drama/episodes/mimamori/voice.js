@@ -12,5 +12,6 @@ export const VOICES = {
   HI: { name: 'ひなた', voice: 'Leda', style: STD + '4歳の女の子。保育園の年少。無邪気で、少し舌足らずな話し方。' + PACE, model: m, fx: 'child' },
   SA: { name: '？', voice: 'Achernar', style: STD + '20代前半の女性。小さく、やさしく、ささやくような声。' , model: m },
   S2: { name: 'さくら', voice: 'Achernar', style: STD + '20代前半の女性。小さく、やさしく、ささやくような声。', model: m },
+  RY: { name: 'リョウ', voice: 'Algenib', style: STD + '26歳の男性。低く、乾いた、投げやりな声。脅すように短く言う。', model: m },
   X: { name: '', voice: 'Schedar', style: STD + '感情のない機械の読み上げ音声のように、平坦に、一定の速さで淡々と読む。', model: m, fx: 'robot' },
 };

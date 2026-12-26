@@ -120,6 +120,7 @@ class Stage:
         for a in shot.acts:
             p = self.person(a.who, a.pose)
             p.show(True)
+            p.origin = o
             p.place(tuple(o + Vector(a.at)), a.rot)
             if a.head:
                 d = (o + Vector(a.head)) - p.head_world()

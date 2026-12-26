@@ -75,6 +75,14 @@ export function logCard(g, lt, { title = 'ひなたのへや　記録', rows = [
   g.restore();
 }
 
+// 見ている人のバッジ（赤外線の画面の上）
+export function badge(g, lt, s = '見ている人　1', y = 240) {
+  const k = easeOut(inv(0, 0.3, lt)); if (k <= 0) return;
+  g.save(); g.globalAlpha = k; g.font = `900 46px ${FONT}`; const w = g.measureText(s).width + 120;
+  fillRR(g, 540 - w / 2, y, w, 96, 48, 'rgba(255,59,48,.92)'); circ(g, 540 - w / 2 + 50, y + 48, 14, '#fff');
+  text(g, s, 540 + 20, y + 50, { size: 46, color: '#fff', weight: 900 }); g.restore();
+}
+
 // 声のメッセージ（波形）
 export function voiceMemo(g, lt, { who = 'ゲスト さくら', time = '1:52', amp = 0, y = 520 } = {}) {
   const k = easeOut(inv(0, 0.3, lt));

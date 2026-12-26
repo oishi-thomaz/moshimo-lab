@@ -5,7 +5,8 @@ from mathutils import Vector
 from lib import *
 from person import srgb
 
-ORIGIN = dict(living=(0, 0, 0), dining=(12, 0, 0), kid=(24, 0, 0), hall=(36, 0, 0), work=(48, 0, 0))
+ORIGIN = dict(living=(0, 0, 0), dining=(12, 0, 0), kid=(24, 0, 0), hall=(36, 0, 0), work=(48, 0, 0),
+              genkan=(60, 0, 0), apart=(72, 0, 0), bedroom=(84, 0, 0), park=(100, 0, 0), entry=(120, 0, 0))
 SETS = {}
 
 def _collect(name, fn):
@@ -386,8 +387,131 @@ def build_work(o):
     L['vend'] = area_light('work_vend', V(-1.6, 0.4, 1.1), 0.7, 25, srgb(210, 230, 255), target=V(0, -0.5, 1.2))
     return dict(lights=L, world=world_color('w_work', srgb(6, 8, 12), 0.2))
 
+# ── マンションの外廊下（うちの玄関の前／さくらのアパート）：ドア・植木鉢・手すり・夜の街 ─────────
+def build_corridor(o, door_no='305', pot=True, cam=True, wall=(206, 200, 188), door_col=(120, 96, 78), night=True):
+    V = lambda x, y, z: o + Vector((x, y, z))
+    wm = clay('cw_' + door_no, srgb(*wall), rough=0.9, bump=0.35, prints=0.2, scale=0.6)
+    dm = clay('cd_' + door_no, srgb(*door_col), rough=0.55, bump=0.15)
+    box('c_floor', (8, 1.6, 0.1), V(0, 0, -0.05), M('concrete'), bevel=0.0)
+    box('c_wall', (8, 0.2, 2.6), V(0, 0.9, 1.3), wm, bevel=0.0)
+    box('c_ceil', (8, 1.8, 0.1), V(0, 0, 2.55), wm, bevel=0.0)
+    box('c_parapet', (8, 0.12, 1.05), V(0, -0.8, 0.52), wm, bevel=0.01)
+    cylinder('c_rail', 0.025, 8, V(0, -0.8, 1.1), M('metal'), rot=(0, math.radians(90), 0), seg=12)
+    for i, x in enumerate((-2.6, 0.0, 2.6)):
+        box(f'c_door{i}', (0.9, 0.06, 2.0), V(x, 0.79, 1.0), dm, bevel=0.01)
+        cylinder(f'c_lever{i}', 0.012, 0.13, V(x + 0.32, 0.74, 1.0), M('metal'), rot=(0, math.radians(90), 0), seg=10)
+        box(f'c_plate{i}', (0.16, 0.01, 0.07), V(x - 0.62, 0.79, 1.5), M('white'), bevel=0.003)
+        box(f'c_bell{i}', (0.07, 0.03, 0.11), V(x - 0.62, 0.79, 1.3), M('white'), bevel=0.01)
+        box(f'c_meter{i}', (0.5, 0.06, 0.7), V(x + 0.95, 0.79, 1.2), M('white'), bevel=0.01)
+        box(f'c_lamp{i}', (0.32, 0.12, 0.06), V(x, 0.3, 2.47), M('tube'), bevel=0.01)
+    door = empty_at('c_hinge', V(0.45, 0.76, 0))
+    leaf = box('c_mydoor', (0.9, 0.05, 2.0), V(0.0, 0.76, 1.0), dm, bevel=0.01)
+    lev = cylinder('c_mylever', 0.012, 0.13, V(-0.32, 0.71, 1.0), M('metal'), rot=(0, math.radians(90), 0), seg=10)
+    for x in (leaf, lev):
+        x.parent = door; x.matrix_parent_inverse = door.matrix_world.inverted()
+    box('c_dark', (0.9, 0.05, 2.0), V(0.0, 0.84, 1.0), M('black'), bevel=0.0)
+    if pot:
+        cylinder('c_pot', 0.15, 0.26, V(-0.75, 0.6, 0.13), clay('h_terracotta', srgb(180, 96, 60), rough=0.7), seg=24, bevel=0.01)
+        for i in range(5):
+            a = i / 5 * 2 * math.pi
+            sphere(f'c_leaf{i}', 0.09, V(-0.75 + math.cos(a) * 0.06, 0.6 + math.sin(a) * 0.06, 0.38 + (i % 2) * 0.08), M('green'), scale=(1, 0.6, 1.5), seg=14, rings=7)
+    camh = None
+    if cam:
+        camh = mimamori_cam('c_cam', V(0.75, 0.74, 2.1), math.radians(200), tilt=30)
+    rnd = random.Random(3)
+    win = emissive('c_win', srgb(255, 214, 150), 3.0)
+    for k in range(14):
+        x = -7 + k * 1.1
+        h = 3 + rnd.random() * 6
+        box(f'c_bld{k}', (0.9, 0.9, h), V(x, -8 - rnd.random() * 4, h / 2 - 6), M('concrete'), bevel=0.0)
+        for j in range(int(h / 0.8)):
+            if rnd.random() < 0.45:
+                box(f'c_w{k}_{j}', (0.25, 0.02, 0.18), V(x + rnd.uniform(-0.25, 0.25), -7.5, -6 + 0.5 + j * 0.8), win, bevel=0.0)
+    L = {}
+    L['lamp'] = area_light('c_lamp', V(0, 0.3, 2.42), 0.4, 60, srgb(230, 240, 235), target=V(0, 0.3, 0))
+    L['lamp2'] = area_light('c_lamp2', V(-2.6, 0.3, 2.42), 0.4, 40, srgb(230, 240, 235), target=V(-2.6, 0.3, 0))
+    L['sky'] = area_light('c_sky', V(0, -4, 3), 4, 30 if night else 400, srgb(120, 140, 200) if night else srgb(255, 200, 150), target=V(0, 0.5, 1))
+    return dict(lights=L, door=door, cam=camh, world=world_color('w_c' + door_no, srgb(12, 16, 30) if night else srgb(240, 170, 120), 0.5 if night else 1.0))
+
+def build_genkan(o):
+    return build_corridor(o, '305')
+
+def build_apart(o):
+    return build_corridor(o, '102', pot=False, cam=False, wall=(190, 178, 160), door_col=(96, 110, 120), night=False)
+
+# ── 寝室（3人で寝る）：大きなベッドと布団 ─────────
+def build_bedroom(o):
+    W, D, H = 3.4, 3.2, 2.4
+    room(o, W, D, H, M('wall'), door=('S', 1.0, 0.8))
+    V = lambda x, y, z: o + Vector((x, y, z))
+    box('bbed', (1.9, 2.1, 0.32), V(-0.3, 0.45, 0.16), M('wood'), bevel=0.02)
+    box('bmat', (1.86, 2.04, 0.18), V(-0.3, 0.45, 0.41), M('sheet'), bevel=0.06)
+    box('bhead', (1.9, 0.08, 0.9), V(-0.3, 1.52, 0.45), M('wood'), bevel=0.02)
+    for x in (-0.9, -0.3, 0.3):
+        box('bpillow', (0.5, 0.3, 0.1), V(x, 1.3, 0.55), M('sheet'), bevel=0.04)
+    blob('bblanket', [('CUBE', tuple(V(-0.3, 0.25, 0.53)), 0.08, (1.15, 0.85, 0.05), (0, 0, 0)),
+                      ('ELLIPSOID', tuple(V(-0.6, 0.35, 0.56)), 0.12, (1.6, 2.6, 0.5), (0, 0, 0)),
+                      ('ELLIPSOID', tuple(V(0.1, 0.35, 0.56)), 0.12, (1.6, 2.6, 0.5), (0, 0, 0))], M('blanket'), res=0.02)
+    box('bside', (0.4, 0.4, 0.5), V(1.0, 1.25, 0.25), M('wood'), bevel=0.01)
+    lamp = sphere('blamp', 0.08, V(1.0, 1.25, 0.6), M('star'), seg=20, rings=10)
+    L = {}
+    L['lamp'] = point_light('b_lamp', V(1.0, 1.2, 0.65), 2, srgb(255, 170, 100), radius=0.08)
+    L['moon'] = area_light('b_moon', V(1.8, 0.0, 1.8), 1.0, 20, srgb(140, 160, 230), target=V(-0.3, 0.6, 0.5))
+    L['fill'] = area_light('b_fill', V(0, -1.3, 2.3), 1.2, 4, srgb(150, 160, 210), target=V(-0.3, 0.6, 0.4))
+    return dict(lights=L, world=world_color('w_bed', srgb(10, 12, 22), 0.25))
+
+# ── 家の玄関（内側）：少しだけ開いたドア・靴・上がりかまち ─────────
+def build_entry(o):
+    W, D, H = 1.4, 2.4, 2.4
+    room(o, W, D, H, M('wall'), door=('S', 0.0, 0.9))
+    V = lambda x, y, z: o + Vector((x, y, z))
+    box('e_tile', (W, 0.9, 0.02), V(0, -D / 2 + 0.45, 0.01), M('concrete'), bevel=0.0)
+    box('e_step', (W, 0.12, 0.15), V(0, -D / 2 + 0.96, 0.075), M('wood'), bevel=0.01)
+    hinge = empty_at('e_hinge', V(-0.45, -D / 2 - 0.05, 0))
+    leaf = box('e_door', (0.9, 0.06, 2.0), V(0, -D / 2 - 0.05, 1.0), clay('e_doorm', srgb(120, 96, 78), rough=0.55), bevel=0.01)
+    box('e_chain', (0.02, 0.1, 0.02), V(0.38, -D / 2 - 0.01, 1.4), M('metal'), bevel=0.0)
+    leaf.parent = hinge; leaf.matrix_parent_inverse = hinge.matrix_world.inverted()
+    hinge.rotation_euler = (0, 0, math.radians(-14))
+    for i, (x, c) in enumerate(((-0.35, 'pink'), (-0.2, 'pink'), (0.15, 'black'), (0.32, 'black'))):
+        box(f'e_shoe{i}', (0.09, 0.22 if c == 'black' else 0.14, 0.07), V(x, -D / 2 + 0.4, 0.05), M(c), bevel=0.02)
+    box('e_cab', (0.35, 0.9, 1.0), V(W / 2 - 0.18, -0.2, 0.5), M('white'), bevel=0.01)
+    L = {}
+    L['out'] = area_light('e_out', V(0.3, -D / 2 - 0.7, 1.4), 0.4, 60, srgb(160, 190, 255), target=V(0, 0, 0.5))
+    L['in'] = point_light('e_in', V(0, 0.8, 2.2), 6, srgb(255, 200, 150), radius=0.1)
+    return dict(lights=L, door=hinge, world=world_color('w_entry', srgb(8, 10, 18), 0.2))
+
+# ── 団地の公園（夜）：街灯・ベンチ・すべり台・木 ─────────
+def build_park(o):
+    V = lambda x, y, z: o + Vector((x, y, z))
+    ground = clay('p_ground', srgb(120, 104, 84), rough=0.95, bump=0.6, prints=0.2, scale=1.5)
+    box('p_ground', (20, 20, 0.1), V(0, 3, -0.05), ground, bevel=0.0)
+    cylinder('p_pole', 0.05, 3.4, V(0.9, 0.6, 1.7), M('metal'), seg=12)
+    box('p_head', (0.4, 0.2, 0.08), V(0.75, 0.6, 3.4), M('metal'), bevel=0.01)
+    box('p_bulb', (0.3, 0.14, 0.02), V(0.75, 0.6, 3.355), M('tube'), bevel=0.0)
+    box('p_bench', (1.5, 0.45, 0.06), V(-0.6, 1.3, 0.44), M('wood'), bevel=0.01)
+    box('p_bback', (1.5, 0.05, 0.35), V(-0.6, 1.52, 0.68), M('wood'), bevel=0.01)
+    for sx in (1, -1):
+        box('p_bleg', (0.06, 0.4, 0.42), V(-0.6 + sx * 0.65, 1.3, 0.21), M('metal'), bevel=0.0)
+    box('p_slide', (0.5, 2.2, 0.06), V(2.6, 3.2, 0.7), M('yellow'), bevel=0.02, rot=(math.radians(-22), 0, 0))
+    box('p_tower', (0.9, 0.9, 1.4), V(2.6, 4.6, 0.7), M('red'), bevel=0.03)
+    rnd = random.Random(5)
+    for i in range(9):
+        x, y = rnd.uniform(-5, 5), rnd.uniform(3.5, 9)
+        cylinder(f'p_trunk{i}', 0.1, 1.6, V(x, y, 0.8), M('dark'), seg=10)
+        sphere(f'p_crown{i}', 0.9 + rnd.random() * 0.4, V(x, y, 2.2), clay(f'p_leafm{i % 3}', srgb(40 + i % 3 * 10, 70, 50), rough=0.9, bump=0.7, scale=3), scale=(1, 1, 0.85), seg=16, rings=10)
+    for k in range(10):
+        h = 6 + rnd.random() * 8
+        box(f'p_dan{k}', (3, 1.5, h), V(-12 + k * 2.8, 14, h / 2), M('concrete'), bevel=0.0)
+    L = {}
+    L['street'] = area_light('p_street', V(0.75, 0.6, 3.3), 0.4, 260, srgb(230, 236, 220), target=V(0.75, 0.6, 0))
+    L['sky'] = area_light('p_sky', V(0, -5, 6), 6, 40, srgb(110, 130, 200), target=V(0, 2, 0))
+    L['police'] = point_light('p_police', V(-3.0, -4.0, 1.4), 0, srgb(255, 40, 40), radius=0.2)
+    L['police2'] = point_light('p_police2', V(-2.6, -4.0, 1.4), 0, srgb(60, 90, 255), radius=0.2)
+    return dict(lights=L, world=world_color('w_park', srgb(8, 12, 26), 0.35))
+
 def build_all(which=('living', 'dining', 'kid', 'hall', 'work')):
-    fns = dict(living=build_living, dining=build_dining, kid=build_kid, hall=build_hall, work=build_work)
+    fns = dict(living=build_living, dining=build_dining, kid=build_kid, hall=build_hall, work=build_work,
+               genkan=build_genkan, apart=build_apart, bedroom=build_bedroom, park=build_park, entry=build_entry)
     for n in which:
         _collect(n, fns[n])
     return SETS
