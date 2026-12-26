@@ -18,13 +18,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a1": {
-  "dur": 3.435,
+  "dur": 3.225,
   "voice": "Aoede",
   "text": "かぎを、かえられるのは、あしたの、あさ。",
   "model": "gemini-3.8-flash-tts"
  },
  "a2": {
-  "dur": 3.608,
+  "dur": 3.258,
   "voice": "Aoede",
   "text": "夫が、夜勤を抜けて、帰ってきた。",
   "model": "gemini-3.8-flash-tts"
@@ -36,13 +36,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a3b": {
-  "dur": 3.176,
+  "dur": 2.976,
   "voice": "Aoede",
   "text": "でも、ひなたの部屋が、見えなくなる…",
   "model": "gemini-3.8-flash-tts"
  },
  "a4": {
-  "dur": 2.578,
+  "dur": 2.338,
   "voice": "Aoede",
   "text": "さんだいの、カメラの、でんげんを、ぬいた。",
   "model": "gemini-3.8-flash-tts"
@@ -54,7 +54,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a5b": {
-  "dur": 1.92,
+  "dur": 1.53,
   "voice": "Orus",
   "text": "あさまで、おれが、おきてる。",
   "model": "gemini-3.8-flash-tts"
@@ -66,19 +66,19 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a6b": {
-  "dur": 3.518,
+  "dur": 3.238,
   "voice": "Aoede",
   "text": "ひなたの寝息を聞いているうちに、眠ってしまった。",
   "model": "gemini-3.8-flash-tts"
  },
  "a7": {
-  "dur": 4.46,
+  "dur": 3.4,
   "voice": "Aoede",
   "text": "夜中に、目が覚めた。歌が、聞こえた。",
   "model": "gemini-3.8-flash-tts"
  },
  "a8": {
-  "dur": 4.603,
+  "dur": 3.283,
   "voice": "Achernar",
   "text": "♪ねんねの、おふねに、のって…",
   "model": "gemini-3.8-flash-tts"
@@ -90,25 +90,25 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a10": {
-  "dur": 1.929,
+  "dur": 1.789,
   "voice": "Aoede",
   "text": "でんげん、ぬいたのに…！",
   "model": "gemini-3.8-flash-tts"
  },
  "a11": {
-  "dur": 3.021,
+  "dur": 2.861,
   "voice": "Aoede",
   "text": "カメラの中の、電池で動いていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "b0": {
-  "dur": 3.387,
+  "dur": 3.167,
   "voice": "Aoede",
   "text": "切ったはずのカメラが、電池で、歌っていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "b1": {
-  "dur": 3.707,
+  "dur": 3.227,
   "voice": "Aoede",
   "text": "さくらの声だった。でも、さくらじゃない。",
   "model": "gemini-3.8-flash-tts"
@@ -132,7 +132,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b3": {
-  "dur": 3.82,
+  "dur": 3.65,
   "voice": "Aoede",
   "text": "リョウが、さくらの声の録音を、カメラから流していた。",
   "model": "gemini-3.8-flash-tts"
@@ -168,7 +168,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b6": {
-  "dur": 2.008,
+  "dur": 1.748,
   "voice": "Aoede",
   "text": "ひなた…？ ひなた！",
   "model": "gemini-3.8-flash-tts"
@@ -192,7 +192,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b8": {
-  "dur": 3.366,
+  "dur": 3.196,
   "voice": "Aoede",
   "text": "玄関のドアが、少しだけ開いていた。",
   "model": "gemini-3.8-flash-tts"
@@ -216,7 +216,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c2": {
-  "dur": 5.558,
+  "dur": 5.128,
   "voice": "Schedar",
   "text": "いちじ、よんじっぷん。げんかん。うごきを、けんち、しました。",
   "model": "gemini-3.8-flash-tts"
@@ -246,7 +246,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c6": {
-  "dur": 3.189,
+  "dur": 2.829,
   "voice": "Aoede",
   "text": "ドアの外から、あの歌が聞こえていた。",
   "model": "gemini-3.8-flash-tts"
@@ -270,19 +270,19 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c9": {
-  "dur": 3.728,
+  "dur": 3.518,
   "voice": "Aoede",
   "text": "がいとうの、したに、しろい、パーカーの、うしろすがた。",
   "model": "gemini-3.8-flash-tts"
  },
  "c10": {
-  "dur": 5.512,
+  "dur": 4.892,
   "voice": "Aoede",
   "text": "その手に引かれて、ひなたが、歩いていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "x1": {
-  "dur": 3.347,
+  "dur": 3.147,
   "voice": "Schedar",
   "text": "じかい。さいしゅうわ。みまもりカメラ。",
   "model": "gemini-3.8-flash-tts"
