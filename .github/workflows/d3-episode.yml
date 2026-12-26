@@ -153,13 +153,21 @@ jobs:
           for R in $(echo "${{ github.event.inputs.frames_from }}" | tr ',' ' '); do
             gh run download "$R" -R "$GITHUB_REPOSITORY" -p 'frames-*' -D "prev_$R"
             find "prev_$R" -name 'f*.jpg' -exec cp -n {} d3frames/ \;
+            gh run download "$R" -R "$GITHUB_REPOSITORY" -n meta -D "prevmeta_$R"
           done
           echo "コマ $(ls d3frames | wc -l) 枚"
-      - name: 字幕・題名・音を重ねて書き出す
+      - name: 字幕・題名・音を重ねて書き出す（前後で声と映像のズレを点検）
         run: |
           NAME="${{ needs.meta.outputs.name }}"; NN=$(printf %02d "$EPN")
           echo "コマ $(ls d3frames | wc -l) 枚"
+          # 描いたときのタイムライン（このrunで描いたなら自分の、frames_from の run のもの）を控えておく。build.sh は out/drama/$NAME.json を書き直すため
+          RM=""
+          if [ "${{ github.event.inputs.render }}" != "false" ]; then cp "out/drama/$NAME.json" meta_render_self.json; RM="meta_render_self.json"; fi
+          for f in prevmeta_*/out/drama/$NAME.json; do [ -f "$f" ] && RM="$RM${RM:+,}$f"; done
+          echo "$RM" > render_metas.txt
+          python3 drama3d/check_sync.py --meta "out/drama/$NAME.json" --render-meta "$RM" --frames d3frames
           D3=d3frames FPS=24 CHROME_PATH=$(command -v google-chrome || command -v chromium) bash drama/tools/build.sh "$WORK/ep$NN" "tts/$NAME" "out/drama/$NAME"
+          python3 drama3d/check_sync.py --meta "out/drama/$NAME.json" --render-meta "$(cat render_metas.txt)" --frames d3frames --mp4 "out/drama/$NAME.mp4"
           ffmpeg -v error -y -i "out/drama/$NAME.mp4" -vf "fps=1/6,scale=270:480,tile=8x4" -frames:v 1 "out/drama/${NAME}_sheet.jpg"
       - uses: actions/upload-artifact@v4
         with:

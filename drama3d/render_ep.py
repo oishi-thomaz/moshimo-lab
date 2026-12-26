@@ -72,7 +72,9 @@ for n, (s, t, path) in enumerate(todo):
     if cur != s[0]:
         stage.prepare(spec)
         cur = s[0]
-    stage.update(spec, t - s[1], s[2] - s[1], t)
+    # 1コマは i/24〜(i+1)/24 秒のあいだ映るので、口パクなどはその真ん中の時刻で決める（声とのずれを ±1/48 秒以内に）
+    tc = t + 0.5 / ST.FPS
+    stage.update(spec, tc - s[1], s[2] - s[1], tc)
     scn.render.filepath = path
     t0 = time.time()
     bpy.ops.render.render(write_still=True)
