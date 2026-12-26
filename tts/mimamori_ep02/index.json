@@ -1,6 +1,6 @@
 {
  "k1": {
-  "dur": 5.141,
+  "dur": 4.431,
   "voice": "Aoede",
   "text": "娘に歌っていた女は、最後に、返してと言った。",
   "model": "gemini-3.8-flash-tts"
@@ -12,13 +12,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "k3": {
-  "dur": 2.498,
+  "dur": 2.168,
   "voice": "Aoede",
   "text": "なにを、かえすの…？",
   "model": "gemini-3.8-flash-tts"
  },
  "a1": {
-  "dur": 3.668,
+  "dur": 3.538,
   "voice": "Aoede",
   "text": "あさ、しちじ。やきんあけの、おっとが、かえってきた。",
   "model": "gemini-3.8-flash-tts"
@@ -30,7 +30,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a3": {
-  "dur": 2.605,
+  "dur": 2.235,
   "voice": "Aoede",
   "text": "さくらって、誰？全部話して。",
   "model": "gemini-3.8-flash-tts"
@@ -42,13 +42,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a5": {
-  "dur": 3.246,
+  "dur": 2.556,
   "voice": "Orus",
   "text": "さいごの、こえ。さいごまで、きいてくれ。",
   "model": "gemini-3.8-flash-tts"
  },
  "a6": {
-  "dur": 3.418,
+  "dur": 3.148,
   "voice": "Aoede",
   "text": "途中で切れたと思っていた。続きがあった。",
   "model": "gemini-3.8-flash-tts"
@@ -60,19 +60,19 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a7": {
-  "dur": 6.37,
+  "dur": 5.33,
   "voice": "Achernar",
   "text": "ひなたちゃんを、返してって、言いそうになる自分が、こわい。",
   "model": "gemini-3.8-flash-tts"
  },
  "a8": {
-  "dur": 5.293,
+  "dur": 4.223,
   "voice": "Achernar",
   "text": "だから、もう見ません。アカリさん、ありがとう。",
   "model": "gemini-3.8-flash-tts"
  },
  "a9": {
-  "dur": 3.035,
+  "dur": 2.875,
   "voice": "Aoede",
   "text": "こえの、あとに、きろくが、いちぎょう。",
   "model": "gemini-3.8-flash-tts"
@@ -90,25 +90,25 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a11": {
-  "dur": 5.06,
+  "dur": 4.23,
   "voice": "Aoede",
   "text": "返して、じゃなかった。さくらは、自分から消えた。",
   "model": "gemini-3.8-flash-tts"
  },
  "b0": {
-  "dur": 6.179,
+  "dur": 4.509,
   "voice": "Aoede",
   "text": "娘を返してと、言いそうになる女。どうして、そう思うのか。",
   "model": "gemini-3.8-flash-tts"
  },
  "b1": {
-  "dur": 2.905,
+  "dur": 2.405,
   "voice": "Aoede",
   "text": "あのひとは、なにものなの。",
   "model": "gemini-3.8-flash-tts"
  },
  "b2": {
-  "dur": 2.432,
+  "dur": 1.972,
   "voice": "Orus",
   "text": "アカリ。ひなたの話だ。",
   "model": "gemini-3.8-flash-tts"
@@ -120,49 +120,49 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b3b": {
-  "dur": 2.097,
+  "dur": 1.867,
   "voice": "Aoede",
   "text": "…病院の、あの人？",
   "model": "gemini-3.8-flash-tts"
  },
  "b4": {
-  "dur": 5.816,
+  "dur": 5.136,
   "voice": "Aoede",
   "text": "よねんまえの、しがつここのか。わたしたちが、ひなたを、むかえたひ。",
   "model": "gemini-3.8-flash-tts"
  },
  "b4b": {
-  "dur": 2.874,
+  "dur": 2.724,
   "voice": "Aoede",
   "text": "小さな手を、初めて握った日。",
   "model": "gemini-3.8-flash-tts"
  },
  "b5": {
-  "dur": 3.142,
+  "dur": 2.822,
   "voice": "Aoede",
   "text": "ひなたは、私が産んだ子じゃない。",
   "model": "gemini-3.8-flash-tts"
  },
  "b6": {
-  "dur": 3.633,
+  "dur": 3.053,
   "voice": "Aoede",
   "text": "うまれて、いつかめに、わたしたちの、こに、なった。",
   "model": "gemini-3.8-flash-tts"
  },
  "b6b": {
-  "dur": 4.462,
+  "dur": 4.192,
   "voice": "Aoede",
   "text": "ひなたには、まだ、話していない。大きくなったら、話すと決めていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "b7": {
-  "dur": 3.268,
+  "dur": 2.968,
   "voice": "Orus",
   "text": "さくらさんは、ひなたを産んだ人だ。",
   "model": "gemini-3.8-flash-tts"
  },
  "b8": {
-  "dur": 6.613,
+  "dur": 6.043,
   "voice": "Orus",
   "text": "むかえにいったひ、びょういんで、たのまれた。ねがおを、いちどだけ、って。",
   "model": "gemini-3.8-flash-tts"
@@ -174,7 +174,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b9": {
-  "dur": 4.354,
+  "dur": 2.814,
   "voice": "Orus",
   "text": "ことわれなかった。よねんかん、いえなかった。",
   "model": "gemini-3.8-flash-tts"
@@ -186,7 +186,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c0": {
-  "dur": 4.861,
+  "dur": 4.291,
   "voice": "Aoede",
   "text": "娘を産んだ人が、4年間、毎晩、娘を見ていた。",
   "model": "gemini-3.8-flash-tts"
@@ -210,31 +210,31 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c3": {
-  "dur": 2.516,
+  "dur": 2.136,
   "voice": "Aoede",
   "text": "消えたなら、もう終わりだよね。",
   "model": "gemini-3.8-flash-tts"
  },
  "c4": {
-  "dur": 4.123,
+  "dur": 2.993,
   "voice": "Orus",
   "text": "ああ。もう誰も、見てない。",
   "model": "gemini-3.8-flash-tts"
  },
  "c4b": {
-  "dur": 3.08,
+  "dur": 2.91,
   "voice": "Aoede",
   "text": "その言葉で、少しだけ、ほっとした。",
   "model": "gemini-3.8-flash-tts"
  },
  "c5": {
-  "dur": 2.772,
+  "dur": 2.592,
   "voice": "Aoede",
   "text": "念のため、カメラの、見られる人を開いた。",
   "model": "gemini-3.8-flash-tts"
  },
  "c6": {
-  "dur": 4.762,
+  "dur": 4.352,
   "voice": "Schedar",
   "text": "みられるひと。かぞく、ふたり。ゲスト、ひとり。",
   "model": "gemini-3.8-flash-tts"
@@ -246,13 +246,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c8": {
-  "dur": 4.526,
+  "dur": 3.926,
   "voice": "Schedar",
   "text": "ゲスト、さくら。さいごに、みたひ、きょう。",
   "model": "gemini-3.8-flash-tts"
  },
  "c9": {
-  "dur": 3.658,
+  "dur": 3.138,
   "voice": "Aoede",
   "text": "消えたはずのさくらが、まだ、残っていた。",
   "model": "gemini-3.8-flash-tts"
@@ -264,19 +264,19 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c10": {
-  "dur": 4.051,
+  "dur": 3.761,
   "voice": "Aoede",
   "text": "そのよる。リビングの、カメラに、みているひと、ひとり。",
   "model": "gemini-3.8-flash-tts"
  },
  "c11": {
-  "dur": 3.278,
+  "dur": 2.738,
   "voice": "Aoede",
   "text": "見ていたのは、娘の部屋じゃなかった。",
   "model": "gemini-3.8-flash-tts"
  },
  "x1": {
-  "dur": 1.731,
+  "dur": 1.321,
   "voice": "Schedar",
   "text": "じかい。もうひとり。",
   "model": "gemini-3.8-flash-tts"
