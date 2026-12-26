@@ -1,0 +1,260 @@
+{
+ "k1": {
+  "dur": 2.698,
+  "voice": "Aoede",
+  "text": "娘を産んだ人に、会いに行った。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 2.443,
+  "voice": "Achernar",
+  "text": "私、もう見てません。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k3": {
+  "dur": 1.974,
+  "voice": "Aoede",
+  "text": "じゃあ、誰が…？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 3.475,
+  "voice": "Aoede",
+  "text": "おっとに、きいた、じゅうしょは、でんしゃで、よんじっぷんの、アパートだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 4.023,
+  "voice": "Aoede",
+  "text": "ドアを、あけたのは、にじゅうさんさいの、ほそい、おんなのひと。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 1.936,
+  "voice": "Achernar",
+  "text": "アカリさん…ですよね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 3.918,
+  "voice": "Aoede",
+  "text": "声で、わかった。毎晩、娘に歌っていた声。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4b": {
+  "dur": 4.519,
+  "voice": "Aoede",
+  "text": "部屋の奥に、小さな写真が見えた。赤ちゃんの、写真だった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 5.316,
+  "voice": "Achernar",
+  "text": "ごめんなさい。もう、見ません。招待も、消しました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 5.658,
+  "voice": "Aoede",
+  "text": "でも、きのうの夜も、誰かが見てた。名前は、さくら。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 1.725,
+  "voice": "Achernar",
+  "text": "それ、私じゃないです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 4.416,
+  "voice": "Achernar",
+  "text": "スマホ、にだいあって。ふるいほうを、なくしたんです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 3.952,
+  "voice": "Aoede",
+  "text": "古いスマホには、カメラのアプリが、入ったままだった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 5.54,
+  "voice": "Achernar",
+  "text": "はんとしまえ。わかれたひとの、へやに、おいてきた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 5.256,
+  "voice": "Aoede",
+  "text": "娘の家を見ていたのは、さくらの、別れた男。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 2.305,
+  "voice": "Aoede",
+  "text": "いえに、かえって、きろくを、ぜんぶ、みた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 5.187,
+  "voice": "Schedar",
+  "text": "ゲスト、さくら。みたカメラ。リビング。げんかん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 5.295,
+  "voice": "Aoede",
+  "text": "娘の部屋だけじゃない。家じゅうを、見ていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3b": {
+  "dur": 2.692,
+  "voice": "Aoede",
+  "text": "リビングのソファで、眠る私まで。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 3.919,
+  "voice": "Schedar",
+  "text": "はじめて、みたひ。はんとしまえの、ろくがつ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 4.532,
+  "voice": "Aoede",
+  "text": "おっとの、やきんは、げつようと、もくよう。そのよるだけ、ながく、みていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5b": {
+  "dur": 4.692,
+  "voice": "Aoede",
+  "text": "夫がいない夜の、私と娘を、ずっと見ていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 2.837,
+  "voice": "Aoede",
+  "text": "げんかんの、ろくがを、はやおくり、した。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6b": {
+  "dur": 3.475,
+  "voice": "Aoede",
+  "text": "ろくがつ、よっか。ゆうがたの、しちじ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 3.93,
+  "voice": "Aoede",
+  "text": "わたしが、かぎを、うえきばちの、したに、かくすところが、うつっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 3.86,
+  "voice": "Aoede",
+  "text": "かぎの、ばしょまで…しってる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8b": {
+  "dur": 3.814,
+  "voice": "Aoede",
+  "text": "あの日から、植木鉢の下は、一度も変えていない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 5.747,
+  "voice": "Aoede",
+  "text": "男は、私たちの夜を、半年かけて、覚えていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 4.745,
+  "voice": "Aoede",
+  "text": "夜勤の曜日も、鍵の場所も、全部、知られていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 1.324,
+  "voice": "Aoede",
+  "text": "さくらに、電話をかけた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 1.899,
+  "voice": "Aoede",
+  "text": "その人、誰なの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 1.71,
+  "voice": "Achernar",
+  "text": "…リョウ、っていいます。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 2.711,
+  "voice": "Achernar",
+  "text": "ひなたちゃんの、ちちおや、です。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 5.184,
+  "voice": "Aoede",
+  "text": "むすめの、もうひとりの、おや。よねんかん、いちども、でてこなかった、ひと。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5b": {
+  "dur": 4.443,
+  "voice": "Achernar",
+  "text": "別れたのは、ひなたちゃんを、産んですぐです。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 4.537,
+  "voice": "Achernar",
+  "text": "お金に困ってて。ひなたちゃんのこと、何度も聞かれた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 2.976,
+  "voice": "Achernar",
+  "text": "アカリさん。こんや、やきんの、ひですよね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 2.644,
+  "voice": "Aoede",
+  "text": "きょうは、もくよう。おっとは、もう、でかけた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8b": {
+  "dur": 2.724,
+  "voice": "Aoede",
+  "text": "ひなたは、子ども部屋で、眠っている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 5.558,
+  "voice": "Schedar",
+  "text": "いちじ、よんじっぷん。げんかん。うごきを、けんち、しました。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c10": {
+  "dur": 5.66,
+  "voice": "Aoede",
+  "text": "げんかんの、まえに、しらない、おとこ。うえきばちの、まえに、しゃがんだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c11": {
+  "dur": 2.289,
+  "voice": "Aoede",
+  "text": "鍵を動かすのを、忘れていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 2.236,
+  "voice": "Schedar",
+  "text": "じかい。よるのママ。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
