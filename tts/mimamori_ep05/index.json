@@ -12,7 +12,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "k3": {
-  "dur": 3.246,
+  "dur": 2.686,
   "voice": "Achernar",
   "text": "アカリさん…！ よかった。",
   "model": "gemini-3.8-flash-tts"
@@ -24,7 +24,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a2": {
-  "dur": 4.012,
+  "dur": 3.802,
   "voice": "Achernar",
   "text": "リョウが、こんや、くるって、わかって。とめに、きたんです。",
   "model": "gemini-3.8-flash-tts"
@@ -42,7 +42,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a5": {
-  "dur": 3.281,
+  "dur": 3.081,
   "voice": "Aoede",
   "text": "むすめは、さくらの、てを、にぎったまま、だった。",
   "model": "gemini-3.8-flash-tts"
@@ -54,43 +54,43 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a6": {
-  "dur": 4.245,
+  "dur": 3.655,
   "voice": "Aoede",
   "text": "その時、公園の奥の、暗がりが動いた。",
   "model": "gemini-3.8-flash-tts"
  },
  "a7": {
-  "dur": 2.57,
+  "dur": 1.94,
   "voice": "Algenib",
   "text": "そのこ、こっちに、わたせ。",
   "model": "gemini-3.8-flash-tts"
  },
  "a8": {
-  "dur": 2.905,
+  "dur": 2.205,
   "voice": "Aoede",
   "text": "リョウだった。手には、うちの鍵。",
   "model": "gemini-3.8-flash-tts"
  },
  "a8b": {
-  "dur": 2.812,
+  "dur": 2.622,
   "voice": "Algenib",
   "text": "そのこの、かねは、おれのもんだ。",
   "model": "gemini-3.8-flash-tts"
  },
  "a9": {
-  "dur": 1.904,
+  "dur": 1.694,
   "voice": "Orus",
   "text": "もう、警察を呼んだ。",
   "model": "gemini-3.8-flash-tts"
  },
  "a10": {
-  "dur": 3.339,
+  "dur": 3.079,
   "voice": "Aoede",
   "text": "おっとの、うしろで、あかい、ひかりが、まわった。",
   "model": "gemini-3.8-flash-tts"
  },
  "a11": {
-  "dur": 2.398,
+  "dur": 2.038,
   "voice": "Aoede",
   "text": "リョウは、逃げられなかった。",
   "model": "gemini-3.8-flash-tts"
@@ -102,49 +102,49 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b1": {
-  "dur": 3.919,
+  "dur": 3.519,
   "voice": "Aoede",
   "text": "ひなたは、さくらの腕の中で、眠そうだった。",
   "model": "gemini-3.8-flash-tts"
  },
  "b2": {
-  "dur": 2.82,
+  "dur": 2.51,
   "voice": "Achernar",
   "text": "最後に、歌ってもいいですか。",
   "model": "gemini-3.8-flash-tts"
  },
  "b3": {
-  "dur": 1.88,
+  "dur": 1.56,
   "voice": "Aoede",
   "text": "私は、うなずいた。",
   "model": "gemini-3.8-flash-tts"
  },
  "b3b": {
-  "dur": 3.104,
+  "dur": 2.965,
   "voice": "Aoede",
   "text": "ひなたが、さくらの胸に、耳をつけた。",
   "model": "gemini-3.8-flash-tts"
  },
  "b4": {
-  "dur": 4.603,
+  "dur": 3.283,
   "voice": "Achernar",
   "text": "♪ねんねの、おふねに、のって…",
   "model": "gemini-3.8-flash-tts"
  },
  "b5": {
-  "dur": 6.683,
+  "dur": 5.113,
   "voice": "Achernar",
   "text": "♪あしたの、あさまで、ゆらゆら、ひなた…",
   "model": "gemini-3.8-flash-tts"
  },
  "b5b": {
-  "dur": 3.236,
+  "dur": 2.896,
   "voice": "Aoede",
   "text": "ひなたの目が、ゆっくり閉じていく。",
   "model": "gemini-3.8-flash-tts"
  },
  "b6": {
-  "dur": 4.538,
+  "dur": 3.758,
   "voice": "Achernar",
   "text": "♪ひかりの、ほうへ、ゆらゆら…",
   "model": "gemini-3.8-flash-tts"
@@ -156,19 +156,19 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b7b": {
-  "dur": 3.287,
+  "dur": 3.147,
   "voice": "Aoede",
   "text": "でも、知っている。どこかで聞いたことがある。",
   "model": "gemini-3.8-flash-tts"
  },
  "b8": {
-  "dur": 5.672,
+  "dur": 5.092,
   "voice": "Achernar",
   "text": "これ、わたしが、びょういんで、いつかかんだけ、うたった、うたなんです。",
   "model": "gemini-3.8-flash-tts"
  },
  "b9": {
-  "dur": 5.092,
+  "dur": 4.102,
   "voice": "Aoede",
   "text": "迎えに行った日。病室から、この歌が、聞こえていた。",
   "model": "gemini-3.8-flash-tts"
@@ -180,25 +180,25 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b10": {
-  "dur": 4.812,
+  "dur": 4.082,
   "voice": "Aoede",
   "text": "私が作ったと思っていた歌は、さくらの歌だった。",
   "model": "gemini-3.8-flash-tts"
  },
  "c0": {
-  "dur": 4.178,
+  "dur": 3.938,
   "voice": "Aoede",
   "text": "むすめの、こもりうたは、ふたりの、ははの、うただった。",
   "model": "gemini-3.8-flash-tts"
  },
  "c1": {
-  "dur": 2.759,
+  "dur": 2.409,
   "voice": "Aoede",
   "text": "はる。カメラは、ぜんぶ、はずした。",
   "model": "gemini-3.8-flash-tts"
  },
  "c2": {
-  "dur": 4.988,
+  "dur": 3.498,
   "voice": "Aoede",
   "text": "さくらは、遠くの町で、働き始めた。",
   "model": "gemini-3.8-flash-tts"
@@ -210,13 +210,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c3": {
-  "dur": 4.877,
+  "dur": 4.487,
   "voice": "Aoede",
   "text": "かわりに、かぞくの、カレンダーに、ひとつだけ、よていを、いれた。",
   "model": "gemini-3.8-flash-tts"
  },
  "c4": {
-  "dur": 4.006,
+  "dur": 3.616,
   "voice": "Schedar",
   "text": "しがつ、ここのか。さくらさんが、うたいに、くるひ。",
   "model": "gemini-3.8-flash-tts"
@@ -240,7 +240,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c7": {
-  "dur": 6.019,
+  "dur": 5.299,
   "voice": "Aoede",
   "text": "しがつ、ここのか。げんかんの、チャイムが、なった。",
   "model": "gemini-3.8-flash-tts"
@@ -252,13 +252,13 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c9": {
-  "dur": 6.28,
+  "dur": 5.48,
   "voice": "Leda",
   "text": "♪ねんねの、おふねに、のって…ひかりの、ほうへ…",
   "model": "gemini-3.8-flash-tts"
  },
  "c10": {
-  "dur": 4.202,
+  "dur": 3.832,
   "voice": "Aoede",
   "text": "見守っていたのは、カメラじゃない。私たちだった。",
   "model": "gemini-3.8-flash-tts"
