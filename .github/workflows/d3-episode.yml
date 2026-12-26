@@ -37,8 +37,9 @@ permissions:
   actions: write
 
 concurrency:
-  group: d3-episode-${{ github.event.inputs.work }}-${{ github.event.inputs.ep }}
-  cancel-in-progress: true
+  # 同じ話の描き直し（range 違い）が走っていても止めない。前の run を消すと描きかけのコマが全部なくなる
+  group: d3-episode-${{ github.event.inputs.work }}-${{ github.event.inputs.ep }}-${{ github.event.inputs.range }}-${{ github.event.inputs.frames_from }}
+  cancel-in-progress: false
 
 env:
   WORK: ${{ github.event.inputs.work }}
