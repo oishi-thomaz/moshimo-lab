@@ -75,7 +75,7 @@ jobs:
           path: |
             out/drama/*.json
             tts/
-          retention-days: 3
+          retention-days: 14
 
   render:
     needs: meta
@@ -114,7 +114,7 @@ jobs:
         with:
           name: frames-${{ matrix.part }}
           path: frames/
-          retention-days: 3
+          retention-days: 14   # 作り置きを投稿日まで描き直しなしで仕上げ直せるように
           if-no-files-found: warn
 
   assemble:
