@@ -2,6 +2,7 @@
 //   K.big / grid / bars / cols / two / line / paper / chat / steam：よく使う図解（HTML）。毎フレーム wrap が消すので、場面の中で呼ぶだけ
 //   film({ dir, bg, sp, bubs, css, html, ids, shot0, plan, narr, send, note, src, meta })：字幕の時間割・読みがな・キャプション・素材の読み込みまでまとめてやる
 //   K.four：4つの組のカード（研究の組分け。2026/12/25 0867〜）
+//   K.batt（電池）・K.rain（小銭が降る）・K.sheet（足し算の紙）：2026/12/26 0872〜
 //   two(f)：字幕2つにまたがる場面（[a, b] を返す）。three(f) は3つ
 import { clamp, lerp, ease, easeOut, easeBack, fade } from './lib.js';
 import { runStory, endCard, setTop, setHud } from './story.js';
@@ -51,6 +52,16 @@ const CSS = `
 #gfx .kchat h4{margin:0 0 14px;text-align:center;font-size:32px;font-weight:900;color:#c8d0e0}
 #gfx .kchat p{margin:12px 0 0;padding:14px 26px;border-radius:28px;font-size:40px;font-weight:700;line-height:1.3;width:max-content;max-width:480px;opacity:0;background:#2c3546}
 #gfx .kchat p.me{margin-left:auto;background:#3f7f5a}
+#gfx .kbat{position:absolute;opacity:0;border:12px solid #fff;border-radius:30px;box-sizing:border-box;background:rgba(14,18,28,.72);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+#gfx .kbat:after{content:"";position:absolute;right:-32px;top:28%;width:18px;height:44%;border-radius:0 10px 10px 0;background:#fff}
+#gfx .kbat s{position:absolute;left:10px;top:10px;bottom:10px;border-radius:12px;display:block}
+#gfx .kbat u{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-weight:900;${SH}}
+#gfx .kbat em{position:absolute;left:-200px;right:-200px;top:-74px;text-align:center;font-style:normal;color:#fff;font-weight:900;font-size:44px;${SH}}
+#gfx .kcoin{position:absolute;width:76px;height:76px;margin:-38px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff3c4,#e8bc4a 46%,#b8862a);border:5px solid #a87820;box-sizing:border-box;box-shadow:0 8px 18px rgba(0,0,0,.35);opacity:0}
+#gfx .ksheet{position:absolute;left:50%;width:860px;margin-left:-430px;background:#fbfaf4;border-radius:14px;box-shadow:0 22px 48px rgba(0,0,0,.5);opacity:0;color:#2a2f3a;font-weight:900;box-sizing:border-box;padding:26px 40px 22px}
+#gfx .ksheet h5{margin:0 0 8px;text-align:center;font-size:42px;border-bottom:4px dashed #b8b4a4;padding-bottom:16px}
+#gfx .ksheet p{margin:0;height:104px;display:flex;justify-content:space-between;align-items:center;font-size:42px;border-bottom:2px solid #dedaca;white-space:nowrap}
+#gfx .ksheet p b{font-size:58px}#gfx .ksheet p.go{border:0;height:124px;color:#c8322e;font-size:50px}#gfx .ksheet p.go b{font-size:80px}
 #gfx .kst{position:absolute;width:90px;height:90px;margin:-45px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 68%);opacity:0;filter:blur(6px)}
 `;
 const N = 100, ST = 18;
@@ -63,8 +74,11 @@ const HTML = `<div class="kbig" id="kbig"><i id="kbL"></i><b id="kbB"></b><span 
 <svg class="kline" id="kline" viewBox="0 0 960 680"></svg>
 <div class="kpaper" id="kpaper"></div>
 <div class="kchat" id="kchat"></div>
+<div class="ksheet" id="ksheet"></div>
+${[0, 1, 2, 3, 4].map(i => `<div class="kbat" id="kb${i}"><s></s><u></u><em></em></div>`).join('')}
+${Array.from({ length: 26 }, (_, i) => `<div class="kcoin" id="kco${i}"></div>`).join('')}
 ${Array.from({ length: ST }, (_, i) => `<div class="kst" id="kst${i}"></div>`).join('')}`;
-const IDS = ['kbig', 'kgrid', 'kbars', 'kcols', 'ktwo', 'kfour', 'kline', 'kpaper', 'kchat', ...Array.from({ length: ST }, (_, i) => 'kst' + i)];
+const IDS = ['kbig', 'kgrid', 'kbars', 'kcols', 'ktwo', 'kfour', 'kline', 'kpaper', 'kchat', 'ksheet', ...[0, 1, 2, 3, 4].map(i => 'kb' + i), ...Array.from({ length: 26 }, (_, i) => 'kco' + i), ...Array.from({ length: ST }, (_, i) => 'kst' + i)];
 const html = (id, h) => { const e = $g(id); if (e._h !== h) { e.innerHTML = h; e._h = h; } return e; };
 let stUsed = 0;
 
@@ -139,6 +153,21 @@ export const K = {
   chat(t, head, msgs, y = 560) {
     const e = html('kchat', `<h4>${head}</h4>` + msgs.map(m => `<p class="${m[2] ? 'me' : ''}">${m[1]}</p>`).join('')); e.style.top = y + 'px'; e.style.opacity = fade(t, 0.02, 99, 0.2);
     msgs.forEach((m, i) => { const p = e.children[i + 1], u = clamp((t - m[0]) / 0.25); p.style.opacity = u; p.style.transform = `translateY(${(1 - easeOut(u)) * 26}px)`; });
+  },
+  // 電池（i＝0〜4 の何個目か、x・y＝まん中、lv＝残り 0〜1）。少ないと赤く点滅する。lab＝上の説明、tx＝中の文字
+  batt(t, i, x, y, lv, { w = 320, lab = '', tx = '', op = 1 } = {}) {
+    const e = $g('kb' + i), h = w * 0.46, low = lv < 0.3; Object.assign(e.style, { left: x - w / 2 + 'px', top: y - h / 2 + 'px', width: w + 'px', height: h + 'px', opacity: op, borderColor: low ? '#ffd8d0' : '#fff' });
+    const f = e.children[0]; f.style.width = Math.max(0.05, low ? lv + 0.05 : lv) * (w - 44) + 'px'; f.style.background = low ? '#ff4a3a' : lv < 0.6 ? '#ffc23a' : '#5ae07a'; f.style.opacity = low ? 0.8 + 0.2 * Math.sin(t * 9) : 1;
+    e.children[1].textContent = tx; e.children[1].style.fontSize = w * 0.2 + 'px'; e.children[2].textContent = lab;
+  },
+  // 小銭が降る（x0〜x1 の間を y0 から y1 へ。n＝26枚まで）
+  rain(t, x0, x1, y0, y1, { n = 26, k = 1, v = 0.75 } = {}) {
+    for (let i = 0; i < n; i++) { const e = $g('kco' + i), ph = (t * v + i * 0.618) % 1, r = Math.abs(Math.sin(i * 12.9898 + 1.7) * 437.58) % 1; e.style.opacity = k * (ph < 0.05 ? ph * 20 : ph > 0.9 ? (1 - ph) * 10 : 1); e.style.left = lerp(x0, x1, r) + 'px'; e.style.top = lerp(y0, y1, ph * ph * 0.6 + ph * 0.4) + 'px'; e.style.transform = `scale(${(0.7 + (i % 4) * 0.13) * Math.max(0.2, Math.abs(Math.cos(t * 5 + i)))},${0.7 + (i % 4) * 0.13})`; }
+  },
+  // 足し算の紙。rows＝[[説明, 数字], ...]、n＝出ている行、go＝[説明, 数字] の合計（赤）、last＝最後の行が出てからの秒
+  sheet(t, head, rows, { n = 9, go = null, y = 320, last = 9 } = {}) {
+    const e = html('ksheet', `<h5>${head}</h5>` + rows.slice(0, n).map((r, i) => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('') + (go ? `<p class="go"><span>${go[0]}</span><b>${go[1]}</b></p>` : '')); e.style.opacity = 1; e.style.top = y + 'px';
+    const q = e.children[e.children.length - 1], u = clamp(last / 0.25); q.style.opacity = u; q.style.transform = `translateX(${(1 - easeOut(u)) * 60}px)`;
   },
   // 湯気（x・y＝出どころ、k＝濃さ、s＝大きさ）。1場面で3か所まで
   steam(t, x, y, k = 1, s = 1) {
