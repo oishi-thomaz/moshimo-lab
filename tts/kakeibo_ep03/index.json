@@ -168,9 +168,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c2": {
-  "dur": 2.785,
+  "dur": 2.337,
   "voice": "Achird",
-  "text": "ええ。ごしゅじんに、おかし、してるんです。",
+  "text": "今は、ご主人に、貸しているんです。",
   "model": "gemini-3.8-flash-tts"
  },
  "c3": {
@@ -228,9 +228,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "d4": {
-  "dur": 2.823,
+  "dur": 3.637,
   "voice": "Sulafat",
-  "text": "げんかんを、あけると、だれも、いない。",
+  "text": "玄関を開けると、誰も、いない。",
   "model": "gemini-3.8-flash-tts"
  },
  "d5": {
