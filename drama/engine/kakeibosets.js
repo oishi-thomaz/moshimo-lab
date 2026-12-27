@@ -22,7 +22,7 @@ function header(p, w, title, sub = null, back = true) {
   if (sub) text(p, sub, w / 2, 117, { size: 22, color: 'rgba(255,255,255,.85)', weight: 700 });
 }
 const box = (p, x, y, w, h, r, k, t) => { if (k <= 0) return; p.save(); p.globalAlpha = clamp(k) * (0.72 + 0.25 * Math.sin(t * 6)); fillRR(p, x, y, w, h, r, 'rgba(255,75,85,.13)'); p.lineWidth = 6; p.strokeStyle = KB.red; rr(p, x, y, w, h, r); p.stroke(); p.restore(); };
-const yen = n => (n > 0 ? '+' : '−') + Math.abs(n).toLocaleString('ja-JP') + '円';
+const yen = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString('ja-JP') + '円';
 
 // ---------- 1日の画面。rows＝[{s, n, who, c, t}]。hi＝赤く囲む行 ----------
 export const DAY25 = [
