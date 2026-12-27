@@ -11,6 +11,8 @@ export const VOICES = {
   YU: { name: 'ユウジ', voice: 'Iapetus', style: STD + '38歳の男性。サチの夫。やさしいが、大事なことほど言えない。' + PACE, model: m },
   HA: { name: 'ハナ', voice: 'Leda', style: STD + '6歳の女の子。保育園の年長。明るく、少し舌足らずな話し方。' + PACE, model: m, fx: 'child' },
   TO: { name: '義母', voice: 'Gacrux', style: STD + '67歳の女性。サチの夫の母親。背すじの伸びた、低くてきつい話し方。言葉は少ない。' + PACE, model: m },
+  ON: { name: '女の人', voice: 'Autonoe', style: STD + '32歳の女性。知らない家の庭に立っている。明るくて感じのいい、悪気のない話し方。' + PACE, model: m },
+  OT: { name: '男の人', voice: 'Achird', style: STD + '34歳の男性。知らない家の庭に立っている。ていねいで感じのいい、悪気のない話し方。' + PACE, model: m },
   KA: { name: '管理会社', voice: 'Sadaltager', style: STD + '50代の男性。アパートの管理会社の社員。事務的で、ていねいで、親切。' + PACE, model: m },
   X: { name: '', voice: 'Schedar', style: STD + '感情のない機械の読み上げ音声のように、平坦に、一定の速さで淡々と読む。', model: m, fx: 'robot' },
 };
