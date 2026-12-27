@@ -1,9 +1,36 @@
 // 見守りカメラ の共通部品（クレイ風3Dの上に重ねる2D）：表紙（第◯話を大きく）・エンドカード・見出しチップ・アプリ みまもりん（架空）の画面・赤外線の画面の飾り
 import { W, H, clamp, lerp, inv, ease, easeOut, back, noise1, rr, fillRR, circ, ell, line, vgrad, glow, rgba, seriesColor, text, poly, FONT, SERIF, cam } from '../../engine/core.js';
+import { close, toneRect, figure } from '../../engine/noir.js';
+import { phoneFrame } from '../../engine/sns.js';
 
 // この作品の差し色（オレンジ）。警告は赤のまま
 const AC = seriesColor('mimamori');
 export const MM = { app: AC, bg: '#f7f3ee', text: '#1d1b22', sub: '#7d7884', red: '#ff4b4b', line: '#e6e0d8' };
+
+// 人物（2Dイラスト）
+export const P = {
+  akari: { hair: 'bob2', hairC: '#3e2a20', top: '#d8a848', top2: '#c4943a', bottom: '#4a4e5a', shoes: '#e8e4dc', tall: 0.95, female: true },
+  akariP: { hair: 'bob2', hairC: '#3e2a20', top: '#9ab0c8', top2: '#869cb4', bottom: '#869cb4', shoes: '#e8e4dc', tall: 0.95, female: true }, // 寝間着
+  takumi: { hair: 'parted', hairC: '#1a1818', top: '#2e3a56', top2: '#26304a', bottom: '#30323a', shoes: '#2a2420', tall: 1.03 },
+  hinata: { hair: 'bob', hairC: '#4a2e20', top: '#f6b4c2', top2: '#e8a0b0', bottom: '#f6b4c2', shoes: '#f6dcd0', tall: 0.62, cheek: 0.5 },
+  sakura: { hair: 'long2', hairC: '#241c1a', top: '#ecebe6', top2: '#d6d4ce', bottom: '#5a5a68', shoes: '#ddd', tall: 0.93, female: true, hood: true },
+  ryo: { hair: 'messy', hairC: '#141212', top: '#3a3c42', top2: '#2e3036', bottom: '#1e1e22', shoes: '#1a1a1a', tall: 1.04, stubble: true },
+};
+export const talking = (lt, S, ids) => { for (const id of ids) { const a = S.L(id), b = S.Le(id); if (lt >= a && lt <= b) return 0.3 + 0.7 * Math.abs(Math.sin((lt - a) * 13)); } return 0; };
+// 肩から下を画面の下まで続ける
+const torso = (g, who, y, s) => { const r = 66 * s, y0 = y + r * 3.19; g.fillStyle = who.top; g.fillRect(540 - r * 2.1, y0, r * 4.2, H); toneRect(g, 540 - r * 2.1, y0, r * 2.1, H, 'rgba(0,0,0,.45)', 10, 2.6); };
+// 顔のアップ（who＝P のキー）。back＝背景、z0/z1＝寄り、ids＝口を動かす行
+export const faceS = (g, lt, D0, S, who, ids = [], o = {}) => {
+  const tk = ids.length ? talking(lt, S, ids) : 0;
+  bg(g, o.bgA || '#2a2a30', o.bgB || '#121216');
+  if (o.back) { g.save(); if (o.blurBack !== false) g.filter = 'blur(6px)'; o.back(g); g.restore(); }
+  if (o.night) { g.fillStyle = `rgba(6,8,18,${o.night})`; g.fillRect(0, 0, W, H); }
+  g.save(); cam(g, { x: 540, y: 820, z: slow(lt, D0, o.z0 ?? 1.0, o.z1 ?? 1.05) }); torso(g, P[who], 720, 3.6); close(g, P[who], { y: 720, s: 3.6, eyes: 'normal', brow: 0, mouth: 'line', talk: tk * 0.6, lightFrom: o.lightFrom || 'left', ...o }); g.restore();
+  if (o.glow) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, 540, 1240, 520, 'rgba(170,200,255,1)', 0.28 * o.glow); g.restore(); }
+};
+// スマホの画面（字幕より上に収める）
+export const phone = (g, lt, D0, draw, o = {}) => { bg(g, o.bgA || '#14121a', o.bgB || '#0a0a0e'); g.save(); cam(g, { x: o.x ?? 540, y: o.y ?? 960, z: slow(lt, D0, o.z0 ?? 1.0, o.z1 ?? 1.04) }); phoneFrame(g, 140, 80, 800, 1000, draw, { rot: o.rot || 0 }); g.restore(); };
+export { figure };
 
 export const bg = (g, a = '#0c0e14', b = '#14171e') => vgrad(g, -300, -300, W + 600, H + 600, [[0, a], [1, b]]);
 export const slow = (lt, D0, a = 1, b = 1.08) => lerp(a, b, ease(clamp(lt / Math.max(D0, 0.1))));
@@ -155,4 +182,21 @@ export function endCard(g, lt, { SERIES, EPISODE }) {
   const d = easeOut(inv(2.2, 2.6, lt));
   text(g, SERIES.account, 540, 1210, { size: 56, color: '#f4f6f8', alpha: d, spacing: 8 });
   text(g, 'フォローして続きを待ってて', 540, 1280, { size: 30, color: '#8a8f9c', alpha: d, weight: 500 });
+}
+
+// 後ろ姿（長い髪・パーカー）：赤外線の画面のベッドの横に座る女など
+export function backView(g, x, y, s, who, { lean = 0, arm = 0 } = {}) {
+  const Pp = P[who]; g.save(); g.translate(x, y); g.rotate(lean); g.scale(s, s);
+  if (arm) { line(g, 60, -250, 60 + arm * 120, -200 - arm * 40, 34, Pp.top2); circ(g, 60 + arm * 130, -200 - arm * 44, 20, '#e8c8b0'); }
+  g.beginPath(); g.moveTo(-110, 0); g.quadraticCurveTo(-120, -230, -70, -300); g.lineTo(70, -300); g.quadraticCurveTo(120, -230, 110, 0); g.closePath(); g.fillStyle = Pp.top; g.fill();
+  toneRect(g, 0, -300, 110, 300, 'rgba(0,0,0,.3)', 8, 2);
+  circ(g, 0, -360, 74, Pp.hairC); fillRR(g, -74, -370, 148, Pp.hair === 'long2' ? 190 : 80, 40, Pp.hairC);
+  g.restore();
+}
+// 寝ている子どもの頭（枕の上・目を閉じて）
+export function sleepHead(g, x, y, s = 1, who = 'hinata') {
+  const Pp = P[who]; circ(g, x, y, 62 * s, Pp.hairC); circ(g, x + 8 * s, y + 10 * s, 52 * s, '#f3dcc2');
+  fillRR(g, x - 50 * s, y - 52 * s, 100 * s, 40 * s, 20 * s, Pp.hairC);
+  for (const d of [-18, 22]) { g.beginPath(); g.arc(x + d * s + 8 * s, y + 6 * s, 9 * s, 0.2, Math.PI - 0.2); g.lineWidth = 3.5 * s; g.strokeStyle = '#3a2a24'; g.stroke(); }
+  circ(g, x - 14 * s, y + 26 * s, 9 * s, 'rgba(240,150,150,.5)'); circ(g, x + 36 * s, y + 26 * s, 9 * s, 'rgba(240,150,150,.5)');
 }

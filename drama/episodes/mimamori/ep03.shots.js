@@ -1,50 +1,51 @@
-// 見守りカメラ 第3話「もう1人」— 映像（クレイ風3D＋2Dの重ね）・効果音・BGM。3Dは drama3d/episodes/mimamori/ep03.py
-import { W, H, inv } from '../../engine/core.js';
+// 見守りカメラ 第3話「もう1人」— 映像（2Dイラスト）・効果音・BGM
+import { W, H, inv, clamp, lerp } from '../../engine/core.js';
 import { runEpisode } from '../../engine/player.js';
 import { heads, irLook, notice, logCard, voiceMemo, badge, MM, cover as coverBase, endCard } from './common.js';
+import { pan, BK, A, AP, T, Hn, Sk, R, feed, livFeed, gkFeed, sofa, kidRoom, camShelf, livingM, diningM, breakRoom, corridorM, bedroomM, blanket, parkM, genkanYoru, figure, backView, sleepHead, P } from './kit2d.js';
 import { SERIES, EPISODE, CAST, LINES } from './ep03.script.js';
 
 export function cover(g, lt = 9) {
-  coverBase(g, lt, { no: 3, title: 'もう1人', back: () => {}, face: g2 => { logCard(g2, 9, { title: 'ゲスト　さくら', rows: [['見たカメラ', 'リビング　玄関', MM.red]], hi: 0, y: 1290, h: 300 }); } });
+  coverBase(g, lt, { no: 3, title: 'もう1人', back: g2 => corridorM(g2, { night: 0.15, plate: '102', pot: 0, cam: 0, wall: '#d8cdb8', doorC: '#5a6a78', door: 0.8, draw: g3 => figure(g3, P.sakura, { x: 510, y: 1400, s: 1.0, t: 0 }) }), face: g2 => { logCard(g2, 9, { title: 'ゲスト　さくら', rows: [['見たカメラ', 'リビング　玄関', MM.red]], hi: 0, y: 1290, h: 300 }); } });
 }
 const amp = (S, lt, ids) => ids.some(id => lt >= S.L(id) && lt <= S.Le(id)) ? 0.6 + 0.4 * Math.abs(Math.sin(lt * 11)) : 0;
 const after = (S, lt, id) => lt - S.L(id);
 
 const SHOTS = [
-  { at: 'cold', off: -0.3, d3: true, finish: { vignette: 0.5 } },
-  { at: 'k2', d3: true, finish: { vignette: 0.5 } },
-  { at: 'k3', d3: true, finish: { vignette: 0.5 } },
-  { at: 'title', d3: 'still', noSubs: true, finish: { vignette: 0.5, grainA: 0.1 }, draw(g, lt) { cover(g, lt); } },
-  { at: 'a1', d3: true, finish: { vignette: 0.5 } },
-  { at: 'a2', d3: true, finish: { vignette: 0.5 } },
-  { at: 'a3', d3: true, finish: { vignette: 0.5 } },
-  { at: 'a4', d3: true, finish: { vignette: 0.5 } },
-  { at: 'a4b', d3: true, finish: { vignette: 0.5 } },
-  { at: 'a5', d3: true, finish: { vignette: 0.5 } },
-  { at: 'a6', d3: true, finish: { vignette: 0.5 } },
-  { at: 'a7', d3: true, finish: { vignette: 0.5 } },
-  { at: 'a8', d3: true, finish: { vignette: 0.5 } },
-  { at: 'a9', d3: true, finish: { vignette: 0.5 } },
-  { at: 'a10', d3: true, finish: { vignette: 0.5 } },
-  { at: 'b0', d3: true, finish: { vignette: 0.5 } },
-  { at: 'b1', d3: true, finish: { vignette: 0.5 } },
-  { at: 'b2', d3: true, finish: { vignette: 0.5 }, draw(g, lt, D, S) { if (lt < S.L('b3') - 0.05) logCard(g, lt + 0.05, { title: 'ゲスト　さくら', rows: [['見たカメラ', 'ひなたのへや'], ['見たカメラ', 'リビング', MM.red], ['見たカメラ', '玄関', MM.red]], hi: 1, hiK: inv(0.8, 1.2, lt), h: 560 }); const t = after(S, lt, 'b4'); if (t > -0.05) logCard(g, t + 0.05, { title: 'ゲスト　さくら', rows: [['はじめて見た日', '2026年6月4日', MM.red], ['見た回数', '月曜と木曜の夜']], hi: 0, hiK: inv(0.6, 1.0, t), h: 440 }); } },
-  { at: 'b3b', d3: true, noFinish: true, draw(g, lt, D, S) { irLook(g, lt + 2, { clock: '23:48', room: 'リビング' }); badge(g, lt - 0.5); } },
-  { at: 'b5', d3: true, finish: { vignette: 0.5 } },
-  { at: 'b6', d3: true, noFinish: true, draw(g, lt, D, S) { irLook(g, lt + 4, { clock: '2026/06/04 19:12', room: '玄関', live: false }); } },
-  { at: 'b8', d3: true, finish: { vignette: 0.5 } },
-  { at: 'b9', d3: true, noFinish: true, draw(g, lt, D, S) { irLook(g, lt + 6, { clock: '01:22', room: 'リビング' }); badge(g, lt - 0.3); } },
-  { at: 'c0', d3: true, finish: { vignette: 0.5 } },
-  { at: 'c1', d3: true, finish: { vignette: 0.5 } },
-  { at: 'c2', d3: true, finish: { vignette: 0.5 } },
-  { at: 'c3', d3: true, finish: { vignette: 0.5 } },
-  { at: 'c5', d3: true, finish: { vignette: 0.5 } },
-  { at: 'c5b', d3: true, finish: { vignette: 0.5 } },
-  { at: 'c7', d3: true, finish: { vignette: 0.5 } },
-  { at: 'c8', d3: true, finish: { vignette: 0.5 } },
-  { at: 'c9', d3: true, noFinish: true, draw(g, lt, D, S) { irLook(g, lt + 1, { clock: '01:40', room: '玄関' }); notice(g, lt - 0.2, { title: 'みまもりん', body: '玄関　動きを検知しました', time: '1:40' }); } },
-  { at: 'c10', d3: true, noFinish: true, draw(g, lt, D, S) { irLook(g, lt + 3, { clock: '01:40', room: '玄関' }); } },
-  { at: 'c11', d3: true, finish: { vignette: 0.5 } },
+  { at: 'cold', off: -0.3, finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('apart', { eyes: 'normal', glow: 0, z0: 1.0, z1: 1.06 }))(g, lt, D, S); } },
+  { at: 'k2', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (Sk('apart', { eyes: 'normal', brow: 0.4 }, ['k2']))(g, lt, D, S); } },
+  { at: 'k3', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('apart', { glow: 0, z0: 1.08, z1: 1.16 }, ['k3']))(g, lt, D, S); } },
+  { at: 'title', noSubs: true, finish: { vignette: 0.5, grainA: 0.1 }, draw(g, lt) { cover(g, lt); } },
+  { at: 'a1', finish: { vignette: 0.5 }, draw(g, lt, D, S) { ((g, lt, D) => pan(g, lt, D, [540, 960, 1.0], [540, 960, 1.06], g2 => corridorM(g2, { t: lt, night: 0.15, plate: '102', pot: 0, cam: 0, wall: '#d8cdb8', doorC: '#5a6a78', draw: g3 => { figure(g3, P.akari, { x: lerp(-100, 520, clamp(lt / D)), y: 1450, s: 1.0, arms: [20, 30, 20, 30], turn: 0.6, t: lt, walk: lt * 1.6 }) } })))(g, lt, D, S); } },
+  { at: 'a2', finish: { vignette: 0.5 }, draw(g, lt, D, S) { ((g, lt, D) => pan(g, lt, D, [540, 960, 1.0], [540, 960, 1.06], g2 => corridorM(g2, { t: lt, night: 0.15, plate: '102', pot: 0, cam: 0, wall: '#d8cdb8', doorC: '#5a6a78', door: clamp(lt / 0.8), draw: g3 => { figure(g3, P.sakura, { x: 510, y: 1400, s: 1.0, arms: [10, 10, 10, 10], turn: 0, t: lt }) } })))(g, lt, D, S); } },
+  { at: 'a3', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (Sk('apart', { eyes: 'wide' }, ['a3']))(g, lt, D, S); } },
+  { at: 'a4', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('apart', { eyes: 'normal', glow: 0 }))(g, lt, D, S); } },
+  { at: 'a4b', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (Sk('apart', { eyes: 'narrow', look: 0.5 }))(g, lt, D, S); } },
+  { at: 'a5', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (Sk('apart', { eyes: 'closed', brow: 0.6 }, ['a5']))(g, lt, D, S); } },
+  { at: 'a6', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('apart', { eyes: 'normal', brow: 0.4, glow: 0 }, ['a6']))(g, lt, D, S); } },
+  { at: 'a7', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (Sk('apart', { eyes: 'wide', brow: 0.3 }, ['a7']))(g, lt, D, S); } },
+  { at: 'a8', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (Sk('apart', { eyes: 'narrow', look: -0.4 }, ['a8']))(g, lt, D, S); } },
+  { at: 'a9', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('apart', { eyes: 'narrow', glow: 0 }))(g, lt, D, S); } },
+  { at: 'a10', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (Sk('apart', { eyes: 'wide', brow: 0.6, z0: 1.1, z1: 1.22 }, ['a10']))(g, lt, D, S); } },
+  { at: 'b0', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('liv', { eyes: 'narrow', brow: 0.4 }))(g, lt, D, S); } },
+  { at: 'b1', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (sofa(1.0, 1.06))(g, lt, D, S); } },
+  { at: 'b2', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('liv', { eyes: 'normal', brow: 0.3 }))(g, lt, D, S); if (lt < S.L('b3') - 0.05) logCard(g, lt + 0.05, { title: 'ゲスト　さくら', rows: [['見たカメラ', 'ひなたのへや'], ['見たカメラ', 'リビング', MM.red], ['見たカメラ', '玄関', MM.red]], hi: 1, hiK: inv(0.8, 1.2, lt), h: 560 }); const t = after(S, lt, 'b4'); if (t > -0.05) logCard(g, t + 0.05, { title: 'ゲスト　さくら', rows: [['はじめて見た日', '2026年6月4日', MM.red], ['見た回数', '月曜と木曜の夜']], hi: 0, hiK: inv(0.6, 1.0, t), h: 440 });  } },
+  { at: 'b3b', noFinish: true, draw(g, lt, D, S) { (livFeed({ off: 2, clock: '23:48' }))(g, lt, D, S);  badge(g, lt - 0.5);  } },
+  { at: 'b5', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('liv', { eyes: 'wide', brow: 0.5 }))(g, lt, D, S); } },
+  { at: 'b6', noFinish: true, draw(g, lt, D, S) { (gkFeed({ night: 0.2, off: 4, clock: '2026/06/04 19:12', live: false, draw: (g3, lt) => figure(g3, P.akari, { x: 230, y: 1300, s: 1.0, arms: [60, 40, 20, 20], turn: -0.6, t: lt }) }))(g, lt, D, S);   } },
+  { at: 'b8', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('liv', { eyes: 'wide', brow: 0.6, z0: 1.1, z1: 1.22 }, ['b8']))(g, lt, D, S); } },
+  { at: 'b9', noFinish: true, draw(g, lt, D, S) { (livFeed({ off: 6, clock: '01:22', z0: 1.1, z1: 1.3 }))(g, lt, D, S);  badge(g, lt - 0.3);  } },
+  { at: 'c0', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('liv', { eyes: 'narrow', brow: 0.5 }))(g, lt, D, S); } },
+  { at: 'c1', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (sofa(1.0, 1.05))(g, lt, D, S); } },
+  { at: 'c2', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('liv', { eyes: 'normal', brow: 0.5, glow: 0.3 }, ['c2']))(g, lt, D, S); } },
+  { at: 'c3', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (Sk('apart', { eyes: 'narrow', brow: 0.5, night: 0.35 }, ['c3', 'c4']))(g, lt, D, S); } },
+  { at: 'c5', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('liv', { eyes: 'wide', brow: 0.5, glow: 0.3 }))(g, lt, D, S); } },
+  { at: 'c5b', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (Sk('apart', { eyes: 'narrow', brow: 0.6, night: 0.35 }, ['c5b', 'c6']))(g, lt, D, S); } },
+  { at: 'c7', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (Sk('apart', { eyes: 'wide', brow: 0.5, night: 0.35 }, ['c7']))(g, lt, D, S); } },
+  { at: 'c8', finish: { vignette: 0.5 }, draw(g, lt, D, S) { ((g, lt, D) => pan(g, lt, D, [680, 330, 2.0], [680, 330, 2.4], g2 => livingM(g2, { lamp: 0.3, clock: [1, 38] })))(g, lt, D, S); } },
+  { at: 'c9', noFinish: true, draw(g, lt, D, S) { (gkFeed({ off: 1 }))(g, lt, D, S);  notice(g, lt - 0.2, { title: 'みまもりん', body: '玄関　動きを検知しました', time: '1:40' });  } },
+  { at: 'c10', noFinish: true, draw(g, lt, D, S) { (gkFeed({ off: 3, z0: 1.1, z1: 1.3, draw: (g3, lt, D) => figure(g3, P.ryo, { x: 260, y: 1350, s: 1.05, arms: [60, 40, 30, 30], turn: -0.6, t: lt }) }))(g, lt, D, S);   } },
+  { at: 'c11', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('liv', { eyes: 'wide', brow: 0.7, z0: 1.2, z1: 1.4 }))(g, lt, D, S); } },
   { at: 'end', noSubs: true, draw(g, lt) { endCard(g, lt, { SERIES, EPISODE }); } },
 ];
 

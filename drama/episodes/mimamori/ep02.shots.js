@@ -1,52 +1,53 @@
-// 見守りカメラ 第2話「ゲスト」— 映像（クレイ風3D＋2Dの重ね）・効果音・BGM。3Dは drama3d/episodes/mimamori/ep02.py
-import { W, H, inv } from '../../engine/core.js';
+// 見守りカメラ 第2話「ゲスト」— 映像（2Dイラスト）・効果音・BGM
+import { W, H, inv, clamp, lerp } from '../../engine/core.js';
 import { runEpisode } from '../../engine/player.js';
 import { heads, irLook, notice, logCard, voiceMemo, badge, MM, cover as coverBase, endCard } from './common.js';
+import { pan, BK, A, AP, T, Hn, Sk, R, feed, livFeed, gkFeed, sofa, kidRoom, camShelf, livingM, diningM, breakRoom, corridorM, bedroomM, blanket, parkM, genkanYoru, figure, backView, sleepHead, P } from './kit2d.js';
 import { SERIES, EPISODE, CAST, LINES } from './ep02.script.js';
 
 export function cover(g, lt = 9) {
-  coverBase(g, lt, { no: 2, title: 'ゲスト', back: () => {}, face: g2 => logCard(g2, 9, { title: 'カメラを見られる人', rows: [['ゲスト', 'さくら　招待を消しました', MM.red]], hi: 0, y: 1290, h: 300 }) });
+  coverBase(g, lt, { no: 2, title: 'ゲスト', back: g2 => camShelf(g2, { t: 3 }), face: g2 => logCard(g2, 9, { title: 'カメラを見られる人', rows: [['ゲスト', 'さくら　招待を消しました', MM.red]], hi: 0, y: 1290, h: 300 }) });
 }
 const amp = (S, lt, ids) => ids.some(id => lt >= S.L(id) && lt <= S.Le(id)) ? 0.6 + 0.4 * Math.abs(Math.sin(lt * 11)) : 0;
 const on = (S, lt, id) => lt >= S.L(id) - 0.05 && lt < S.Le(id) + 0.25;
 
 const SHOTS = [
-  { at: 'cold', off: -0.3, d3: true, finish: { vignette: 0.55 } },
-  { at: 'k2', d3: true, finish: { vignette: 0.6 }, draw(g, lt, D, S) { voiceMemo(g, lt + 0.3, { time: '1:52', amp: amp(S, lt, ['k2']) }); } },
-  { at: 'k3', d3: true, finish: { vignette: 0.6 } },
-  { at: 'title', d3: 'still', noSubs: true, finish: { vignette: 0.5, grainA: 0.1 }, draw(g, lt) { cover(g, lt); } },
-  { at: 'a1', d3: true, finish: { vignette: 0.35 } },
-  { at: 'a2', d3: true, finish: { vignette: 0.4 } },
-  { at: 'a3', d3: true, finish: { vignette: 0.4 } },
-  { at: 'a4', d3: true, finish: { vignette: 0.4 } },
-  { at: 'a5', d3: true, finish: { vignette: 0.4 } },
-  { at: 'a6', d3: true, finish: { vignette: 0.45 } },
-  { at: 'a7', d3: true, finish: { vignette: 0.5 }, draw(g, lt, D, S) { voiceMemo(g, lt + 0.3, { time: '1:52', amp: amp(S, lt, ['a7', 'a8']) }); } },
-  { at: 'a9', d3: true, finish: { vignette: 0.5 }, draw(g, lt, D, S) { const t = lt - S.L('a10'); if (t > -0.05) logCard(g, t + 0.05, { title: 'ゲスト　さくら', rows: [['1:53', '自分で、招待を消しました', MM.red], ['1:52', '声のメッセージ']], hi: 0, hiK: inv(0.6, 1.0, t), h: 440 }); } },
-  { at: 'a11', d3: true, finish: { vignette: 0.6 } },
-  { at: 'b0', d3: true, finish: { vignette: 0.45 } },
-  { at: 'b1', d3: true, finish: { vignette: 0.45 } },
-  { at: 'b2', d3: true, finish: { vignette: 0.45 } },
-  { at: 'b3', d3: true, finish: { vignette: 0.5 } },
-  { at: 'b4', d3: true, finish: { vignette: 0.55, grainA: 0.12 } },
-  { at: 'b5', d3: true, finish: { vignette: 0.6 } },
-  { at: 'b6', d3: true, finish: { vignette: 0.5 } },
-  { at: 'b7', d3: true, finish: { vignette: 0.45 } },
-  { at: 'b8', d3: true, finish: { vignette: 0.5 } },
-  { at: 'b9', d3: true, finish: { vignette: 0.55 } },
-  { at: 'c0', d3: true, finish: { vignette: 0.45 } },
-  { at: 'c1', d3: true, finish: { vignette: 0.5 } },
-  { at: 'c2', d3: true, finish: { vignette: 0.5 } },
-  { at: 'c3', d3: true, finish: { vignette: 0.45 } },
-  { at: 'c4', d3: true, finish: { vignette: 0.45 } },
-  { at: 'c5', d3: true, finish: { vignette: 0.45 } },
-  { at: 'c6', d3: true, finish: { vignette: 0.5 }, draw(g, lt, D, S) {
+  { at: 'cold', off: -0.3, finish: { vignette: 0.55 }, draw(g, lt, D, S) { (A('liv', { eyes: 'normal', z0: 1.0, z1: 1.08 }))(g, lt, D, S); } },
+  { at: 'k2', finish: { vignette: 0.6 }, draw(g, lt, D, S) { (A('liv', { eyes: 'narrow', z0: 1.04, z1: 1.1 }))(g, lt, D, S); voiceMemo(g, lt + 0.3, { time: '1:52', amp: amp(S, lt, ['k2']) });  } },
+  { at: 'k3', finish: { vignette: 0.6 }, draw(g, lt, D, S) { (A('liv', { z0: 1.1, z1: 1.18 }, ['k3']))(g, lt, D, S); } },
+  { at: 'title', noSubs: true, finish: { vignette: 0.5, grainA: 0.1 }, draw(g, lt) { cover(g, lt); } },
+  { at: 'a1', finish: { vignette: 0.35 }, draw(g, lt, D, S) { ((g, lt, D) => pan(g, lt, D, [540, 960, 1.0], [540, 960, 1.06], g2 => diningM(g2, { t: lt, draw: g3 => { figure(g3, P.akari, { x: 300, y: 1500, s: 1.05, arms: [20, 30, 20, 30], turn: 0, t: lt }); figure(g3, P.takumi, { x: 800, y: 1450, s: 1.0, arms: [10, 10, 30, 40], turn: -0.4, t: lt }) } })))(g, lt, D, S); } },
+  { at: 'a2', finish: { vignette: 0.4 }, draw(g, lt, D, S) { (T('din', {}, ['a2']))(g, lt, D, S); } },
+  { at: 'a3', finish: { vignette: 0.4 }, draw(g, lt, D, S) { (A('din', { look: -0.5, glow: 0 }, ['a3']))(g, lt, D, S); } },
+  { at: 'a4', finish: { vignette: 0.4 }, draw(g, lt, D, S) { ((g, lt, D) => pan(g, lt, D, [540, 960, 1.0], [540, 960, 1.06], g2 => diningM(g2, { t: lt, draw: g3 => { figure(g3, P.takumi, { x: 700, y: 1450, s: 1.1, arms: [40, 70, 40, 70], turn: -0.2, t: lt, phone: true }); figure(g3, P.akari, { x: 280, y: 1500, s: 1.05, arms: [20, 30, 20, 30], turn: 0, t: lt }) } })))(g, lt, D, S); } },
+  { at: 'a5', finish: { vignette: 0.4 }, draw(g, lt, D, S) { (T('din', { eyes: 'normal' }, ['a5']))(g, lt, D, S); } },
+  { at: 'a6', finish: { vignette: 0.45 }, draw(g, lt, D, S) { (A('din', { eyes: 'normal', glow: 0.6 }))(g, lt, D, S); } },
+  { at: 'a7', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('din', { eyes: 'narrow', glow: 0.6 }))(g, lt, D, S); voiceMemo(g, lt + 0.3, { time: '1:52', amp: amp(S, lt, ['a7', 'a8']) });  } },
+  { at: 'a9', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('din', { eyes: 'wide', glow: 0.6 }))(g, lt, D, S); const t = lt - S.L('a10'); if (t > -0.05) logCard(g, t + 0.05, { title: 'ゲスト　さくら', rows: [['1:53', '自分で、招待を消しました', MM.red], ['1:52', '声のメッセージ']], hi: 0, hiK: inv(0.6, 1.0, t), h: 440 });  } },
+  { at: 'a11', finish: { vignette: 0.6 }, draw(g, lt, D, S) { (A('din', { eyes: 'wide', brow: 0.6, z0: 1.15, z1: 1.3, glow: 0.6 }))(g, lt, D, S); } },
+  { at: 'b0', finish: { vignette: 0.45 }, draw(g, lt, D, S) { (A('din', { eyes: 'narrow', glow: 0 }))(g, lt, D, S); } },
+  { at: 'b1', finish: { vignette: 0.45 }, draw(g, lt, D, S) { (A('din', { glow: 0 }, ['b1']))(g, lt, D, S); } },
+  { at: 'b2', finish: { vignette: 0.45 }, draw(g, lt, D, S) { (T('din', { eyes: 'normal' }, ['b2']))(g, lt, D, S); } },
+  { at: 'b3', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('din', { eyes: 'wide', brow: 0.5, glow: 0 }, ['b3b']))(g, lt, D, S); } },
+  { at: 'b4', finish: { vignette: 0.55, grainA: 0.12 }, draw(g, lt, D, S) { ((g, lt, D) => pan(g, lt, D, [900, 600, 2.6], [900, 600, 3.1], g2 => livingM(g2, { day: 1 })))(g, lt, D, S); } },
+  { at: 'b5', finish: { vignette: 0.6 }, draw(g, lt, D, S) { (A('din', { eyes: 'narrow', brow: 0.6, z0: 1.15, z1: 1.3, glow: 0 }))(g, lt, D, S); } },
+  { at: 'b6', finish: { vignette: 0.5 }, draw(g, lt, D, S) { ((g, lt, D) => pan(g, lt, D, [240, 860, 2.1], [230, 860, 2.4], g2 => kidRoom(g2, { t: lt, bed: 'sleep', cam: 0, day: 0.5, drawBed: g3 => sleepHead(g3, 190, 850, 1) })))(g, lt, D, S); } },
+  { at: 'b7', finish: { vignette: 0.45 }, draw(g, lt, D, S) { (T('din', { eyes: 'normal' }, ['b7']))(g, lt, D, S); } },
+  { at: 'b8', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (T('din', { eyes: 'closed', brow: 0.5 }, ['b8', 'b8b']))(g, lt, D, S); } },
+  { at: 'b9', finish: { vignette: 0.55 }, draw(g, lt, D, S) { (T('din', { eyes: 'narrow', brow: 0.6 }, ['b9']))(g, lt, D, S); } },
+  { at: 'c0', finish: { vignette: 0.45 }, draw(g, lt, D, S) { (A('din', { eyes: 'narrow', brow: 0.5, glow: 0 }))(g, lt, D, S); } },
+  { at: 'c1', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('din', { eyes: 'closed', brow: 0.6, glow: 0 }))(g, lt, D, S); } },
+  { at: 'c2', finish: { vignette: 0.5 }, draw(g, lt, D, S) { ((g, lt, D) => pan(g, lt, D, [240, 860, 2.1], [230, 860, 2.4], g2 => kidRoom(g2, { t: lt, bed: 'sleep', cam: 0, day: 0.5, drawBed: g3 => sleepHead(g3, 190, 850, 1) })))(g, lt, D, S); } },
+  { at: 'c3', finish: { vignette: 0.45 }, draw(g, lt, D, S) { (A('din', { eyes: 'normal', glow: 0 }, ['c3']))(g, lt, D, S); } },
+  { at: 'c4', finish: { vignette: 0.45 }, draw(g, lt, D, S) { (T('din', { eyes: 'normal', mouth: 'smile' }, ['c4']))(g, lt, D, S); } },
+  { at: 'c5', finish: { vignette: 0.45 }, draw(g, lt, D, S) { (A('din', { eyes: 'narrow', glow: 0.6 }))(g, lt, D, S); } },
+  { at: 'c6', finish: { vignette: 0.5 }, draw(g, lt, D, S) { (A('din', { eyes: 'normal', glow: 0.6 }, ['c7']))(g, lt, D, S);
     if (lt >= S.L('c6') - 0.05 && lt < S.L('c8') - 0.05) logCard(g, lt - S.L('c6') + 0.05, { title: 'カメラを見られる人', rows: [['家族', 'アカリ（あなた）'], ['家族', 'タクミ'], ['ゲスト', 'さくら', MM.red]], hi: 2, hiK: inv(1.0, 1.4, lt - S.L('c6')), h: 560 });
     if (on(S, lt, 'c8') || lt >= S.L('c8')) logCard(g, lt - S.L('c8') + 0.05, { title: 'ゲスト　さくら', rows: [['最後に見た日', 'きょう 7:12', MM.red], ['見たカメラ', 'リビング']], hi: 0, hiK: inv(0.6, 1.0, lt - S.L('c8')), h: 440 });
-  } },
-  { at: 'c9', d3: true, finish: { vignette: 0.6 } },
-  { at: 'c10', d3: true, noFinish: true, draw(g, lt, D, S) { irLook(g, lt + 3, { clock: '01:40', room: 'リビング' }); badge(g, lt - 0.8); } },
-  { at: 'c11', d3: true, finish: { vignette: 0.65 } },
+   } },
+  { at: 'c9', finish: { vignette: 0.6 }, draw(g, lt, D, S) { (A('din', { eyes: 'wide', brow: 0.6, glow: 0.6, z0: 1.1, z1: 1.25 }))(g, lt, D, S); } },
+  { at: 'c10', noFinish: true, draw(g, lt, D, S) { (livFeed({ akari: false, off: 3 }))(g, lt, D, S);  badge(g, lt - 0.8);  } },
+  { at: 'c11', finish: { vignette: 0.65 }, draw(g, lt, D, S) { ((g, lt, D) => pan(g, lt, D, [1000, 610, 2.6], [1000, 610, 3.4], g2 => livingM(g2, { lamp: 0.1, t: lt })))(g, lt, D, S); } },
   { at: 'end', noSubs: true, draw(g, lt) { endCard(g, lt, { SERIES, EPISODE }); } },
 ];
 
