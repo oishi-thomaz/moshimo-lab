@@ -23,7 +23,7 @@ const torso = (g, who, y, s) => { const r = 66 * s, y0 = y + r * 3.19; g.fillSty
 export const faceS = (g, lt, D0, S, who, ids = [], o = {}) => {
   const tk = ids.length ? talking(lt, S, ids) : 0;
   bg(g, o.bgA || '#2a2a30', o.bgB || '#121216');
-  if (o.back) { g.save(); if (o.blurBack !== false) g.filter = 'blur(6px)'; o.back(g); g.restore(); }
+  if (o.back) { g.save(); if (o.blurBack) g.filter = 'blur(6px)'; o.back(g); g.restore(); g.fillStyle = 'rgba(10,10,16,.18)'; g.fillRect(0, 0, W, H); }
   if (o.night) { g.fillStyle = `rgba(6,8,18,${o.night})`; g.fillRect(0, 0, W, H); }
   g.save(); cam(g, { x: 540, y: 820, z: slow(lt, D0, o.z0 ?? 1.0, o.z1 ?? 1.05) }); torso(g, P[who], 720, 3.6); close(g, P[who], { y: 720, s: 3.6, eyes: 'normal', brow: 0, mouth: 'line', talk: tk * 0.6, lightFrom: o.lightFrom || 'left', ...o }); g.restore();
   if (o.glow) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, 540, 1240, 520, 'rgba(170,200,255,1)', 0.28 * o.glow); g.restore(); }
