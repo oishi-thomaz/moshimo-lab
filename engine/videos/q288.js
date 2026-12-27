@@ -139,7 +139,7 @@ runStory({
   meta: {
     id: 'q288', v2: true, answer: 'ワイルド・スピード／ジェットブレイク',
     title: 'この映画のタイトルは？', titleHtml: 'この映画の<br>タイトルは？',
-    mood: 'tense', seed: 28810,
+    mood: 'tension', seed: 28810,
     hits: [4.6, 13.2, 21.0, 29.0, 45.6, 56.4], risers: [37.4, 52.0],
     impacts: [0.3, 2.2, 4.6, 9.4, 13.3, 17.4, 21.1, 25.5, 29.1, 33.5, 37.5, 42.4, 45.7, 56.4],
     sfx: [[0.2, 'whoosh'], [2.1, 'bubble'], [4.6, 'whoosh'], [5.8, 'bubble'], [9.0, 'whoosh'], [10.2, 'bubble'], [13.2, 'whoosh'], [14.4, 'bubble'], [17.0, 'whoosh'], [18.2, 'bubble'], [21.0, 'whoosh'], [25.0, 'whoosh'], [26.2, 'bubble'], [29.0, 'whoosh'], [30.2, 'bubble'], [33.0, 'whoosh'], [34.0, 'bubble'], [37.4, 'whoosh'], [38.6, 'bubble'], [42.0, 'whoosh'], [45.6, 'whoosh'], [46.4, 'bubble'], [49.0, 'whoosh'], [49.4, 'meter', 0.5]],
