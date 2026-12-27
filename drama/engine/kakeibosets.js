@@ -356,3 +356,158 @@ export function winterRoad(g, { t = 0, k = 0 } = {}) {
   line(g, 240, 960, 240, 160, 14, '#5a5a60'); line(g, 160, 230, 320, 230, 9, '#5a5a60'); line(g, -300, 180, 240, 230, 3, '#5a5a60'); line(g, 240, 230, 1400, 60, 3, '#5a5a60');
   suitBack(g, 540, lerp(1130, 940, k), lerp(0.72, 0.36, k), { t, walk: 1 });
 }
+
+// ================= 第3話 この家 =================
+const ROOF = '#3f6f9c'; // うちの屋根（青）。公園から見える屋根と、庭から見る家で同じ色にする
+const bareTree = (g, x, y, s, c = '#5a4a3e') => { line(g, x, y, x, y - 560 * s, 24 * s, c); for (let k = 0; k < 6; k++) { const yy = y - (230 + k * 58) * s, d = (k % 2 ? 1 : -1) * (120 - k * 8) * s; line(g, x, yy, x + d, yy - 120 * s, 10 * s, c); line(g, x + d * 0.6, yy - 72 * s, x + d * 0.75, yy - 180 * s, 5 * s, c); } };
+// 2階建ての家（小さく・大きく）。x,y＝下の真ん中
+function house(g, x, y, s, { wall = '#efe7d6', roof = ROOF, lit = 0 } = {}) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  fillRR(g, -170, -300, 340, 300, 3, wall); toneRect(g, 20, -300, 150, 300, 'rgba(90,70,50,.16)', 9, 2);
+  poly(g, [[-205, -292], [-120, -410], [120, -410], [205, -292]], roof); for (let i = 1; i < 4; i++) line(g, -205 + i * 22, -292 - i * 29, 205 - i * 22, -292 - i * 29, 3, 'rgba(0,0,0,.2)');
+  poly(g, [[-190, -140], [-170, -168], [170, -168], [190, -140]], roof);
+  const wc = lit ? '#ffe9a8' : '#a9c0ce'; for (const wx of [-120, 40]) { fillRR(g, wx, -266, 80, 74, 3, '#fff'); fillRR(g, wx + 6, -260, 68, 62, 2, wc); }
+  fillRR(g, -130, -118, 130, 100, 3, '#fff'); fillRR(g, -124, -112, 118, 88, 2, wc); fillRR(g, 60, -112, 70, 112, 3, '#4e625c'); g.restore();
+}
+// ---------- 坂の上の公園（冬）。man＝ベンチの夫の後ろ姿、hi＝うちの屋根を囲む、sun 0..1＝朝から昼へ、couple 0..1＝2人が近づく ----------
+export function parkHill(g, { t = 0, man = 1, hi = 0, sun = 0, draw = null } = {}) {
+  vgrad(g, -300, -300, W + 600, 1200, [[0, mix('#9fb6cc', '#b9d0e2', sun)], [1, mix('#f0dcc4', '#eaf0f0', sun)]]);
+  glow(g, lerp(160, 760, sun), lerp(420, 130, sun), 460, 'rgba(255,240,205,1)', 0.4);
+  // 坂の下の街（屋根が並ぶ。うちだけ青）
+  vgrad(g, -300, 640, W + 600, 500, [[0, '#b4bcc0'], [1, '#8e979a']]);
+  const R = rng(9), RC = ['#8a6a5c', '#7a7470', '#9a7a62', '#6c6a70', '#8a8278'];
+  for (let r = 0; r < 4; r++) for (let i = 0; i < 9; i++) { const s = 0.26 + r * 0.075, x = -80 + i * 152 + (r % 2) * 70 + R() * 26, y = 720 + r * 78; if (r === 2 && Math.abs(x - 600) < 95) continue; house(g, x, y, s, { wall: '#d8d2c6', roof: RC[Math.floor(R() * 5)] }); }
+  house(g, 600, 884, 0.5);
+  if (hi > 0) { glow(g, 600, 780, 240, 'rgba(255,240,200,1)', 0.35 * hi); g.save(); g.globalAlpha = clamp(hi) * (0.8 + 0.2 * Math.sin(t * 6)); g.lineWidth = 9; g.strokeStyle = KB.red; g.beginPath(); g.ellipse(600, 788, 150, 135, 0, 0, 7); g.stroke(); g.restore(); }
+  // 手前の公園
+  poly(g, [[-300, 1010], [540, 960], [W + 300, 1010], [W + 300, 2400], [-300, 2400]], '#a99a7c'); vgrad(g, -300, 1010, W + 600, 1300, [[0, 'rgba(120,104,78,0)'], [1, 'rgba(50,42,30,.75)']]);
+  for (let i = -4; i < 14; i++) line(g, i * 110, 920, i * 110, 1010, 9, '#6a727a'); line(g, -400, 926, W + 400, 926, 11, '#6a727a');
+  bareTree(g, 90, 1090, 1.15); bareTree(g, 1010, 1080, 1.05);
+  if (man) benchBack(g, 330, 1130, 1, { t });
+  if (draw) draw(g);
+}
+// ベンチに座るスーツの後ろ姿
+export function benchBack(g, x, y, s = 1, { t = 0 } = {}) {
+  g.save(); g.translate(x, y); g.scale(s, s); ell(g, 0, 90, 300, 26, 'rgba(0,0,0,.25)'); const br = Math.sin(t * 1.6) * 2;
+  g.save(); g.translate(0, br); g.beginPath(); g.moveTo(-112, 20); g.lineTo(-118, -170); g.quadraticCurveTo(-108, -244, -40, -252); g.lineTo(40, -252); g.quadraticCurveTo(108, -244, 118, -170); g.lineTo(112, 20); g.closePath(); g.fillStyle = '#2c3448'; g.fill(); g.save(); g.clip(); toneRect(g, 10, -260, 130, 300, 'rgba(0,0,0,.35)', 9, 2.4); g.restore(); line(g, 0, -240, 0, 10, 4, '#1a2030');
+  fillRR(g, -28, -290, 56, 50, 10, '#e4c4ac'); fillRR(g, -44, -266, 88, 24, 10, '#f4f4f0'); ell(g, 0, -350, 68, 76, '#1c1a1c'); ell(g, -68, -336, 11, 18, '#f0d3bd'); ell(g, 68, -336, 11, 18, '#f0d3bd'); g.restore();
+  for (let k = 0; k < 3; k++) fillRR(g, -270, -110 + k * 44, 540, 30, 6, k % 2 ? '#8a6444' : '#7a5638'); fillRR(g, -230, 20, 22, 80, 4, '#2a2a2e'); fillRR(g, 208, 20, 22, 80, 4, '#2a2a2e');
+  fillRR(g, 140, -66, 120, 90, 12, '#4a3020'); g.restore();
+}
+// ---------- ひざの上のお弁当（上から）。eat 0..1＝減っていく ----------
+export function bentoBox(g, x, y, s, { eat = 0, wash = 0 } = {}) {
+  g.save(); g.translate(x, y); g.scale(s, s); fillRR(g, -330, -210, 660, 420, 60, '#2c3a5c'); fillRR(g, -304, -184, 608, 368, 44, wash ? '#d8dde6' : '#e9ecf0');
+  if (!wash) {
+    g.save(); rr(g, -304, -184, 608, 368, 44); g.clip(); const e = clamp(eat);
+    g.save(); g.beginPath(); g.rect(-304, -184 + 368 * e, 300, 400); g.clip(); fillRR(g, -304, -184, 296, 368, 0, '#fdfcf6'); const R = rng(4); for (let i = 0; i < 60; i++) ell(g, -296 + R() * 280, -176 + R() * 350, 9, 5, '#ecebe2', R() * 3); circ(g, -156, 0, 34, '#c8323a'); g.restore();
+    if (e < 0.75) { for (let i = 0; i < 3; i++) { fillRR(g, 20 + i * 88, -160, 80, 130, 20, '#f6cf4a'); line(g, 38 + i * 88, -100, 80 + i * 88, -100, 6, '#e0ac2a'); } }
+    if (e < 0.45) for (const [cx, cy] of [[70, 60], [160, 86], [246, 50]]) { ell(g, cx, cy, 56, 44, '#a8622e'); ell(g, cx - 12, cy - 12, 24, 14, '#c98a4a'); }
+    if (e < 0.9) { circ(g, 90, 138, 27, '#d8323a'); circ(g, 236, 140, 24, '#5a9a48'); circ(g, 262, 122, 22, '#6aae54'); }
+    line(g, 4, -184, 4, 184, 8, '#cfd6de'); g.restore();
+  }
+  g.restore();
+}
+export function bentoLap(g, { t = 0, eat = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#a99a7c'], [1, '#6a5e48']]);
+  fillRR(g, 90, 300, 430, 1700, 120, '#1e2434'); fillRR(g, 560, 300, 430, 1700, 120, '#232a3c'); toneRect(g, 560, 420, 430, 1500, 'rgba(0,0,0,.35)', 10, 2.4);
+  poly(g, [[110, 640], [540, 470], [980, 640], [540, 1130]], '#8f7ab8'); g.save(); g.globalAlpha = 0.35; for (let i = 0; i < 7; i++) line(g, 190 + i * 60, 610 - i * 22, 540 + i * 60, 1080 - i * 65, 6, '#fff'); g.restore();
+  bentoBox(g, 540, 730, 1.12, { eat });
+  const k = Math.sin(t * 2.6) * 26; g.save(); g.translate(840 + k, 900 + k * 0.7); g.rotate(-0.7); line(g, -330, -10, 40, -4, 13, '#6a3a2a'); line(g, -326, 22, 40, 8, 13, '#6a3a2a'); fillRR(g, -20, -60, 170, 130, 56, '#f0d3bd'); fillRR(g, 110, -76, 120, 160, 20, '#f4f4f0'); fillRR(g, 170, -90, 700, 190, 40, '#2c3448'); g.restore();
+}
+// ---------- 夫の手から、知らない手へ。k 0..1＝渡っていく。case＝夫のキーケースから外した鍵 ----------
+export function keyHand(g, { t = 0, k = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#cfd6d4'], [0.55, '#a8a896'], [1, '#6e6650']]); for (let i = 0; i < 5; i++) glow(g, 120 + i * 220, 360 + (i % 2) * 160, 170, 'rgba(255,250,235,1)', 0.22);
+  const e = ease(clamp(k));
+  // 右：知らない男の人の手のひら（ベージュの上着）
+  g.save(); g.translate(lerp(900, 760, e), 960); g.rotate(-0.12); fillRR(g, 150, -110, 900, 260, 40, '#c2a878'); fillRR(g, 110, -96, 80, 230, 20, '#efe9dc'); fillRR(g, -170, -80, 320, 190, 80, '#eccbb2'); for (let i = 0; i < 4; i++) fillRR(g, -330 + (i === 0 || i === 3 ? 34 : 0), -84 + i * 47, 230, 42, 21, i % 2 ? '#efd0b8' : '#eccbb2'); fillRR(g, -90, -128, 190, 52, 26, '#efd0b8'); g.restore();
+  // 左上：夫の手（スーツの袖）と鍵
+  const hx = lerp(330, 470, e), hy = lerp(560, 640, e);
+  g.save(); g.translate(hx, hy); g.rotate(0.42); fillRR(g, -900, -130, 760, 260, 40, '#2c3448'); fillRR(g, -180, -112, 80, 224, 18, '#f4f4f0'); fillRR(g, -120, -92, 220, 180, 74, '#f0d3bd'); g.restore();
+  const kx = lerp(430, 575, e), ky = lerp(690, 780, e); glow(g, kx, ky + 90, 330, 'rgba(255,235,170,1)', 0.4);
+  key1(g, kx, ky, 1.35, { c: '#d0d4da', c2: '#8a8e96', tagS: '家', rot: -0.35 + Math.sin(t * 3) * 0.05 * (1 - e) });
+  g.save(); g.translate(hx, hy); g.rotate(0.62); fillRR(g, 20, -56, 190, 54, 27, '#f0d3bd'); fillRR(g, 10, 26, 176, 52, 26, '#e6c4ac'); g.restore();
+}
+// ---------- うちの庭（冬の昼）。draw＝庭の人。room 0..1＝2階の右の窓（ハナの部屋）を囲む、tape 0..1＝巻き尺がのびる ----------
+export function gardenDay(g, { t = 0, room = 0, tape = 0, draw = null } = {}) {
+  vgrad(g, -300, -300, W + 600, 1500, [[0, '#a8c0d4'], [1, '#e8ecea']]);
+  // 家
+  fillRR(g, 130, 210, 1100, 880, 4, '#efe7d6'); toneRect(g, 780, 210, 450, 880, 'rgba(90,70,50,.14)', 10, 2.2);
+  poly(g, [[60, 230], [240, -40], [1260, -40], [1400, 230]], ROOF); for (let i = 1; i < 6; i++) line(g, 60 + i * 30, 230 - i * 45, 1400, 230 - i * 45, 4, 'rgba(0,0,0,.18)');
+  poly(g, [[90, 660], [150, 590], [1300, 590], [1300, 660]], ROOF);
+  const win = (x, y, w, h, c1) => { fillRR(g, x - 12, y - 12, w + 24, h + 24, 5, '#fff'); fillRR(g, x, y, w, h, 3, '#b8ccd8'); if (c1) { fillRR(g, x, y, w * 0.27, h, 3, c1); fillRR(g, x + w * 0.73, y, w * 0.27, h, 3, c1); } line(g, x + w / 2, y, x + w / 2, y + h, 7, '#fff'); };
+  win(220, 310, 230, 210, '#c8c0b0'); win(620, 310, 270, 210, '#ffb0c4');
+  // ハナの部屋の窓：くまのぬいぐるみと、星の飾り
+  circ(g, 800, 484, 30, '#b07a4a'); circ(g, 778, 456, 12, '#b07a4a'); circ(g, 822, 456, 12, '#b07a4a'); circ(g, 791, 480, 4, '#222'); circ(g, 809, 480, 4, '#222'); for (const [x, y] of [[716, 350], [752, 372], [790, 346]]) circ(g, x, y, 10, '#ffd451');
+  win(240, 730, 460, 330, '#9a86b4');
+  if (room > 0) { g.save(); g.globalAlpha = clamp(room) * (0.8 + 0.2 * Math.sin(t * 6)); g.lineWidth = 12; g.strokeStyle = KB.red; rr(g, 592, 282, 326, 266, 16); g.stroke(); g.restore(); }
+  // 庭：芝・ブロックべい・ハナの三輪車
+  vgrad(g, -300, 1080, W + 600, 1200, [[0, '#b0a878'], [1, '#5c563c']]); const R = rng(7); for (let i = 0; i < 90; i++) { const x = R() * 1200 - 60, y = 1100 + R() * 760; line(g, x, y, x + 4, y - 14, 3, 'rgba(90,96,50,.4)'); }
+  fillRR(g, -80, 760, 190, 330, 3, '#b8b4aa'); for (let i = 0; i < 4; i++) line(g, -80, 840 + i * 80, 110, 840 + i * 80, 4, '#95918a');
+  if (tape > 0) { const x2 = lerp(210, 900, clamp(tape)); fillRR(g, 210, 1118, x2 - 210, 20, 2, '#ffd23f'); for (let x = 222; x < x2; x += 26) line(g, x, 1118, x, x % 104 < 26 ? 1136 : 1128, 3, '#6a5410', 'butt'); fillRR(g, x2 - 10, 1096, 58, 58, 12, '#d8323a'); }
+  if (draw) draw(g);
+}
+// ---------- 居間の中から見た庭（へい・となりの家・ハナの三輪車）。draw＝庭の人 ----------
+export function gardenIn(g, { t = 0, tape = 0, draw = null } = {}) {
+  vgrad(g, -300, -300, W + 600, 1500, [[0, '#a8c0d4'], [1, '#e8ecea']]);
+  house(g, 170, 900, 1.35, { roof: '#8a6a5c', wall: '#d8d2c6' }); house(g, 900, 900, 1.25, { roof: '#6c6a70', wall: '#e0d8c8' }); bareTree(g, 560, 960, 1.05);
+  fillRR(g, -300, 800, W + 600, 260, 0, '#c4beb2'); for (let r = 0; r < 4; r++) { line(g, -300, 800 + r * 65, W + 300, 800 + r * 65, 4, '#a19b8f'); for (let i = -2; i < 9; i++) line(g, i * 150 + (r % 2) * 75, 800 + r * 65, i * 150 + (r % 2) * 75, 865 + r * 65, 4, '#a19b8f'); }
+  vgrad(g, -300, 1050, W + 600, 1200, [[0, '#b0a878'], [1, '#5c563c']]); const R = rng(7); for (let i = 0; i < 90; i++) { const x = R() * 1200 - 60, y = 1070 + R() * 760; line(g, x, y, x + 4, y - 14, 3, 'rgba(90,96,50,.4)'); }
+  if (tape > 0) { const x2 = lerp(340, 760, clamp(tape)); fillRR(g, 340, 1172, x2 - 340, 20, 2, '#ffd23f'); for (let x = 352; x < x2; x += 26) line(g, x, 1172, x, x % 104 < 26 ? 1190 : 1182, 3, '#6a5410', 'butt'); fillRR(g, x2 - 10, 1150, 58, 58, 12, '#d8323a'); }
+  if (draw) draw(g);
+}
+// カーテンのかげから見る（まわりが暗い）
+export function curtainPeek(g, { t = 0, open = 1 } = {}) {
+  const w = lerp(150, 330, open), sw = Math.sin(t * 1.4) * 6;
+  for (const sd of [-1, 1]) { const x = 540 + sd * w + (sd < 0 ? -900 : 0) + sw; vgrad(g, x, -300, 900, H + 600, [[0, '#5a4c70'], [1, '#2a2238']]); for (let k = 0; k < 8; k++) { const lx = sd < 0 ? x + 900 - 30 - k * 60 : x + 30 + k * 60; line(g, lx, -300, lx + 6, H + 300, 12, 'rgba(12,8,24,.32)'); } }
+  g.fillStyle = 'rgba(10,8,18,.18)'; g.fillRect(-300, -300, W + 600, H + 600);
+}
+// ---------- うちの表（表札 高瀬）。fade 0..1＝表札の字が消えていく ----------
+export function homeFront(g, { t = 0, fade = 0, night = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, 1500, night ? [[0, '#141a2c'], [1, '#2c3044']] : [[0, '#a8c0d4'], [1, '#e8ecea']]);
+  house(g, 540, 1010, 1.75, { lit: night }); vgrad(g, -300, 1000, W + 600, 1200, [[0, '#8f8d88'], [1, '#3e3d3b']]);
+  fillRR(g, -60, 860, 330, 300, 4, '#c8c0b0'); fillRR(g, 820, 860, 330, 300, 4, '#c8c0b0'); for (let i = 1; i < 4; i++) { line(g, -60, 860 + i * 75, 270, 860 + i * 75, 4, '#a49c8c'); line(g, 820, 860 + i * 75, 1150, 860 + i * 75, 4, '#a49c8c'); }
+  g.save(); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 16; fillRR(g, 835, 905, 200, 100, 6, '#f8f4ea'); g.restore(); text(g, '高瀬', 935, 957, { size: 66, color: '#2a2622', font: SERIF, weight: 900, alpha: 1 - clamp(fade) });
+}
+// ---------- 家を売ったお金 → 毎月25日の 給料。n＝出た行の数 ----------
+export function soldSalary(g, { t = 0, n = 9 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#241c34'], [1, '#0c0a12']]); glow(g, 540, 330, 560, 'rgba(184,132,255,1)', 0.2);
+  house(g, 540, 500, 0.92); g.save(); g.translate(540, 370); g.rotate(-0.12); g.globalAlpha = 0.95; g.lineWidth = 9; g.strokeStyle = KB.red; rr(g, -150, -56, 300, 112, 14); g.stroke(); text(g, '売却済み', 0, 3, { size: 64, color: KB.red, weight: 900 }); g.restore();
+  for (let i = 0; i < 9; i++) { const a = clamp(n - i); if (a <= 0) break; const c = i % 3, r = Math.floor(i / 3), x = 70 + c * 320, y = 590 + r * 176; g.save(); g.globalAlpha = a; g.translate(0, (1 - a) * -60); fillRR(g, x, y, 300, 156, 20, '#fff'); fillRR(g, x, y, 12, 156, 6, KB.plus); text(g, `${i + 4}月25日`, x + 36, y + 42, { size: 30, color: KB.sub, align: 'left', weight: 800 }); text(g, '給料', x + 36, y + 104, { size: 46, color: KB.text, align: 'left', weight: 900 }); text(g, '31.2万', x + 282, y + 106, { size: 42, color: KB.plus, align: 'right', weight: 900 }); g.restore(); }
+}
+// ---------- 夜の食卓：ラップをかけた夕飯と、空いた椅子。時計 ----------
+export function dinnerCold(g, { t = 0, h = 9, m = 20 } = {}) {
+  livingK(g, { table: 0, lamp: 0.6 });
+  circ(g, 560, 330, 92, '#5a4636'); circ(g, 560, 330, 78, '#fbf8f0'); const hA = (h + m / 60) * Math.PI / 6, mA = m * Math.PI / 30; line(g, 560, 330, 560 + Math.sin(hA) * 38, 330 - Math.cos(hA) * 38, 9, '#222'); line(g, 560, 330, 560 + Math.sin(mA) * 58, 330 - Math.cos(mA) * 58, 6, '#222'); circ(g, 560, 330, 6, KB.red);
+  fillRR(g, 380, 560, 330, 50, 20, '#7a5638'); for (const x of [396, 500, 590, 670]) fillRR(g, x, 590, 24, 260, 6, '#6a4a30');
+  vgrad(g, -300, 800, W + 600, 1500, [[0, '#a87f58'], [1, '#4a3322']]); line(g, -300, 802, W + 300, 802, 6, '#c69a70');
+  const wrap = (x, y, rx, ry) => { g.save(); g.globalAlpha = 0.34; ell(g, x, y - 8, rx, ry, '#fff'); g.globalAlpha = 0.7; line(g, x - rx * 0.5, y - ry * 0.4, x + rx * 0.1, y - ry * 0.62, 5, '#fff'); line(g, x - rx * 0.2, y + ry * 0.1, x + rx * 0.5, y - ry * 0.2, 4, '#fff'); g.restore(); };
+  ell(g, 560, 940, 200, 74, '#f4f2ec'); ell(g, 560, 934, 150, 50, '#b8703a'); ell(g, 510, 924, 46, 22, '#8a4a22'); ell(g, 610, 930, 50, 24, '#d8903a'); ell(g, 560, 948, 34, 15, '#5a9a48'); wrap(560, 934, 192, 68);
+  ell(g, 290, 1030, 108, 46, '#e8eef6'); ell(g, 290, 1020, 84, 32, '#fdfcf6'); wrap(290, 1020, 102, 42); ell(g, 820, 1030, 104, 46, '#3a2622'); ell(g, 820, 1020, 82, 32, '#8a5a34'); wrap(820, 1020, 98, 42);
+  line(g, 400, 1086, 700, 1080, 11, '#2c3a5c'); line(g, 400, 1102, 700, 1098, 11, '#2c3a5c');
+}
+// ---------- 家計簿の1件：お弁当 0円。shown 1..3＝出た段、whoK・memoK＝光らせる ----------
+export function bentoEntry(p, w, h, { t = 9, whoK = 0, memoK = 0, memo = 1 } = {}) {
+  p.fillStyle = KB.bg; p.fillRect(0, 0, w, h); header(p, w, '支出');
+  fillRR(p, 24, 170, w - 48, 250, 26, '#fff'); text(p, '12月28日（月）', 64, 222, { size: 32, color: KB.sub, align: 'left', weight: 800 }); text(p, 'お弁当', 64, 330, { size: 74, color: KB.text, align: 'left', weight: 900 }); text(p, '0円', w - 60, 334, { size: 96, color: KB.text, align: 'right', weight: 900 });
+  const y1 = 444, y2 = 654; fillRR(p, 24, y1, w - 48, 190, 24, '#fff'); text(p, '入れた人', 60, y1 + 46, { size: 30, color: KB.sub, align: 'left', weight: 800 }); circ(p, 92, y1 + 126, 34, KB.hus); text(p, 'ユ', 92, y1 + 127, { size: 38, color: '#fff', weight: 900 }); text(p, 'ユウジ', 146, y1 + 126, { size: 60, color: whoK > 0.4 ? KB.red : KB.text, align: 'left', weight: 900 }); box(p, 24, y1, w - 48, 190, 24, whoK, t);
+  if (memo > 0) { p.save(); p.globalAlpha = clamp(memo); fillRR(p, 24, y2, w - 48, 270, 24, '#fff'); text(p, 'メモ', 60, y2 + 46, { size: 30, color: KB.sub, align: 'left', weight: 800 }); text(p, 'ごちそうさま。', 60, y2 + 118, { size: 50, color: KB.text, align: 'left', weight: 900 }); text(p, 'もう、作らなくていいよ。', 60, y2 + 200, { size: 50, color: memoK > 0.4 ? KB.red : KB.text, align: 'left', weight: 900 }); box(p, 24, y2, w - 48, 270, 24, memoK, t); p.restore(); }
+}
+// ---------- 夜の玄関先。box＝洗ったお弁当箱（紫の包みの上）。寄り ----------
+export function doorstepBento(g, { t = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, 1200, [[0, '#121622'], [1, '#22283a']]); house(g, 170, 640, 0.6, { wall: '#3a3c48', roof: '#2a2c36', lit: 1 }); house(g, 900, 620, 0.55, { wall: '#343642', roof: '#26282f' }); line(g, 640, 640, 640, 130, 14, '#2e323e'); line(g, 640, 136, 560, 150, 10, '#2e323e'); glow(g, 548, 170, 260, 'rgba(255,235,190,1)', 0.6);
+  vgrad(g, -300, 640, W + 600, 1700, [[0, '#5e5a58'], [1, '#242220']]); for (let i = 0; i < 5; i++) line(g, -300, 720 + i * 150, W + 300, 720 + i * 150, 4, 'rgba(0,0,0,.25)'); for (let i = -2; i < 8; i++) line(g, 540 + (i - 3) * 130, 640, 540 + (i - 3) * 330, 2000, 4, 'rgba(0,0,0,.25)');
+  poly(g, [[120, 640], [960, 640], [1300, 2400], [-220, 2400]], 'rgba(255,225,160,.2)');
+  ell(g, 540, 1040, 380, 60, 'rgba(0,0,0,.4)'); poly(g, [[170, 900], [560, 760], [920, 890], [560, 1080]], '#8f7ab8'); poly(g, [[170, 900], [560, 1080], [560, 1100], [170, 918]], '#6a5890');
+  // 箱（ななめ上から）とふた、はし箱
+  fillRR(g, 290, 770, 500, 200, 40, '#1e2a48'); fillRR(g, 290, 730, 500, 190, 44, '#2c3a5c'); fillRR(g, 316, 748, 448, 146, 34, '#3a4c76'); line(g, 360, 780, 560, 774, 9, 'rgba(255,255,255,.4)'); fillRR(g, 330, 930, 420, 40, 18, '#c8323a');
+  for (const [x, y] of [[430, 850], [610, 820], [690, 866], [520, 880]]) { ell(g, x, y, 9, 12, 'rgba(220,235,255,.75)'); }
+  if (t > 0) for (let i = 0; i < 16; i++) { const x = (i * 137 + 40) % 1080, y = (i * 211 + t * 90) % 1300; circ(g, x + Math.sin(t + i) * 14, y, 4 + (i % 3), 'rgba(255,255,255,.5)'); }
+}
+// 夜の玄関（内側から）。open＝ドアが開く。外にはだれもいない
+export function genkanYoru(g, { t = 0, open = 0 } = {}) {
+  vgrad(g, -300, -300, W + 600, H + 600, [[0, '#6a5e50'], [1, '#2e2820']]); fillRR(g, 250, 170, 560, 1030, 6, '#3e3228'); g.save(); g.beginPath(); g.rect(274, 194, 512, 1006); g.clip();
+  vgrad(g, 274, 194, 512, 1006, [[0, '#0e1220'], [1, '#1e2436']]); house(g, 420, 900, 0.75, { wall: '#343642', roof: '#26282f', lit: 1 }); line(g, 690, 940, 690, 330, 14, '#2e323e'); glow(g, 690, 340, 260, 'rgba(255,235,190,1)', 0.6); poly(g, [[274, 900], [786, 900], [786, 1200], [274, 1200]], '#383634');
+  for (let i = 0; i < 12; i++) circ(g, 274 + (i * 97) % 512, 194 + (i * 173 + t * 100) % 1000, 5, 'rgba(255,255,255,.55)');
+  const dw = 512 * (1 - ease(clamp(open)) * 0.84); fillRR(g, 274, 194, dw, 1006, 3, '#34443f'); fillRR(g, 274 + dw * 0.2, 280, dw * 0.12, 560, 3, '#5a6a70'); circ(g, 274 + dw * 0.88, 720, 18, '#d8c890'); g.restore();
+  fillRR(g, 850, 900, 330, 300, 6, '#6a4e36'); vgrad(g, -300, 1200, W + 600, 1000, [[0, '#6a655c'], [1, '#22201c']]);
+}
