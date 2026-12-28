@@ -54,9 +54,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a8": {
-  "dur": 9.025,
+  "dur": 4.99,
   "voice": "Sulafat",
-  "text": "開けると、誰も、いない。古いノートが、ぎっしり。",
+  "text": "開けると、誰もいない。古いノートが、ぎっしり。",
   "model": "gemini-3.8-flash-tts"
  },
  "a9": {
@@ -114,9 +114,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b5": {
-  "dur": 7.611,
+  "dur": 7.745,
   "voice": "Sulafat",
-  "text": "最後のページ。トラック代、8千円。赤い線で、消してある。",
+  "text": "最後のページ。トラック代、8千円。赤いペンで、消してある。",
   "model": "gemini-3.8-flash-tts"
  },
  "b6": {
