@@ -16,6 +16,7 @@ export const P = {
   yuujiS: { hair: 'parted', hairC: '#1c1a1c', top: '#2c3448', top2: '#262e40', bottom: '#1e2434', shoes: '#15120f', tall: 1.02 }, // スーツ
   onna: { hair: 'long2', hairC: '#8a5630', top: '#7fa89a', top2: '#6c9486', bottom: '#5a6a8a', shoes: '#fff', tall: 0.94, female: true }, // この家を買った夫婦（女の人）
   otoko: { hair: 'messy', hairC: '#3a2a20', top: '#c2a878', top2: '#ae9468', bottom: '#3a4456', shoes: '#e8e8e8', tall: 1.02 }, // 同（男の人）
+  yuujiK: { hair: 'messy', hairC: '#1c1a1c', top: '#4a7ab8', top2: '#3c6aa4', bottom: '#3a4054', shoes: '#4a7ab8', tall: 0.7 }, // 30年前・8歳のユウジ
   hana: { hair: 'bob', hairC: '#3a2418', top: '#ff9ab4', top2: '#e8849e', bottom: '#5a6a9a', shoes: '#fff', tall: 0.62, cheek: 0.35 },
 };
 
