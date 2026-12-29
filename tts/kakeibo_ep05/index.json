@@ -1,0 +1,260 @@
+{
+ "k1": {
+  "dur": 4.87,
+  "voice": "Sulafat",
+  "text": "いえを、うって、きえた、おっとが、わたしの、へやに、かくれていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2": {
+  "dur": 2.379,
+  "voice": "Sulafat",
+  "text": "いつから、ここに、いたの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a1": {
+  "dur": 4.753,
+  "voice": "Sulafat",
+  "text": "いちがつ、にじゅうごにち。いなくなった、おっとが、やちんを、はらっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a2": {
+  "dur": 3.654,
+  "voice": "Sulafat",
+  "text": "わたしの、なまえで、かりてある、ひよりそう、にごうしつ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a3": {
+  "dur": 3.356,
+  "voice": "Sulafat",
+  "text": "おっとは、コートの、まま、たたみに、すわっていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a4": {
+  "dur": 3.814,
+  "voice": "Sulafat",
+  "text": "ふとんも、ちゃわんも、つかっていない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a5": {
+  "dur": 3.163,
+  "voice": "Sulafat",
+  "text": "さむいのに…。どうして、つかわないの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a6": {
+  "dur": 4.189,
+  "voice": "Iapetus",
+  "text": "それは、サチと、ハナの、だから。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a7": {
+  "dur": 2.409,
+  "voice": "Sulafat",
+  "text": "このへやの、こと、しってたの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a8": {
+  "dur": 3.169,
+  "voice": "Iapetus",
+  "text": "しがつから。さいしょから、ぜんぶ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a9": {
+  "dur": 7.117,
+  "voice": "Iapetus",
+  "text": "かあさんが、サチに、おくった、ふうとう。おれが、さきに、あけたんだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10": {
+  "dur": 3.265,
+  "voice": "Iapetus",
+  "text": "かぎが、にほん、はいってた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a11": {
+  "dur": 4.918,
+  "voice": "Sulafat",
+  "text": "わたしの、キーケースの、なんの、かぎか、しらない、いっぽん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a12": {
+  "dur": 3.456,
+  "voice": "Iapetus",
+  "text": "それ、つけたの…。おれ、なんだ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b0": {
+  "dur": 6.067,
+  "voice": "Sulafat",
+  "text": "おっとは、わたしに、かくれて、しらない、へやの、かぎを、わたしの、キーケースに、つけていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b1": {
+  "dur": 2.494,
+  "voice": "Sulafat",
+  "text": "どうして、いってくれなかったの？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b2": {
+  "dur": 8.307,
+  "voice": "Iapetus",
+  "text": "かいしゃが、なくなって、いえも、うって…。いえなかった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b3": {
+  "dur": 5.253,
+  "voice": "Iapetus",
+  "text": "おれが、いなくても、ふたりが、こまらないようにって。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b4": {
+  "dur": 3.651,
+  "voice": "Sulafat",
+  "text": "おっとの、かけいぼに、しがつからの、よさんが、あった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b5": {
+  "dur": 5.856,
+  "voice": "Sulafat",
+  "text": "やちん。しょくひ。ハナの、きゅうしょくひ。ぜんぶ、ふたりぶん。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b6": {
+  "dur": 3.626,
+  "voice": "Sulafat",
+  "text": "おっとだけが、どこにも、いない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b7": {
+  "dur": 4.967,
+  "voice": "Sulafat",
+  "text": "うその、きゅうりょうより、かってに、きめたのが、くやしい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b8": {
+  "dur": 5.54,
+  "voice": "Iapetus",
+  "text": "…ごめん。さんじゅういちにちには、おれは、ここを、でるから。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b9": {
+  "dur": 4.334,
+  "voice": "Sulafat",
+  "text": "いちがつ、さんじゅういちにち。わたしたちが、いえを、でるひ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b10": {
+  "dur": 3.813,
+  "voice": "Sulafat",
+  "text": "トラックに、にもつは、ぜんぶ、つんだ。でも、ハナが、こない。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b11": {
+  "dur": 2.853,
+  "voice": "Leda",
+  "text": "パパが、かえるまで、ここで、まってる。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "b12": {
+  "dur": 6.064,
+  "voice": "Sulafat",
+  "text": "さんじゅうねんまえの、おっとと、おなじ、ことば、だった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c0": {
+  "dur": 5.579,
+  "voice": "Sulafat",
+  "text": "いえを、でるひ。ろくさいの、むすめが、きえた、おっとを、げんかんで、まっている。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c1": {
+  "dur": 4.998,
+  "voice": "Gacrux",
+  "text": "さんじゅうねんまえ、わたしは、まつだけ、だった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c2": {
+  "dur": 2.463,
+  "voice": "Gacrux",
+  "text": "サチさん。むかえに、いきなさい。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c3": {
+  "dur": 5.346,
+  "voice": "Sulafat",
+  "text": "さかの、うえの、こうえん。おっとは、うちの、やねを、みていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c4": {
+  "dur": 2.453,
+  "voice": "Leda",
+  "text": "パパ！ おむかえ、きたよ！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c5": {
+  "dur": 3.025,
+  "voice": "Sulafat",
+  "text": "はい、おべんとう。あしたも、つくるからね。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c6": {
+  "dur": 3.777,
+  "voice": "Iapetus",
+  "text": "おれ…、かえっても、いいのか？",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c7": {
+  "dur": 6.48,
+  "voice": "Sulafat",
+  "text": "ひよりそう、にごうしつ。ぎぼが、ふるい、はこから、なにかを、だした。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c8": {
+  "dur": 5.225,
+  "voice": "Sulafat",
+  "text": "さんにんめの、スリッパ。なまえは、ユウジ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c9": {
+  "dur": 5.891,
+  "voice": "Iapetus",
+  "text": "かあさん。これ、ちいさすぎるよ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "c10": {
+  "dur": 3.726,
+  "voice": "Gacrux",
+  "text": "さんじゅうねん、すてられなかったのよ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d1": {
+  "dur": 7.173,
+  "voice": "Schedar",
+  "text": "にがつ、にじゅうごにち。きゅうりょう、じゅうまん、よんせんえん。いれたひと、ユウジ。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d2": {
+  "dur": 6.086,
+  "voice": "Sulafat",
+  "text": "まえの、さんぶんの、いち。でも、ほんものの、きゅうりょう、だった。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d3": {
+  "dur": 4.902,
+  "voice": "Schedar",
+  "text": "やちん、ろくまん、はっせんえん。いれたひと、みんな。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "d4": {
+  "dur": 6.516,
+  "voice": "Sulafat",
+  "text": "かかないと、なかったことに、なる。だから、さんにんで、かいていく。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "x1": {
+  "dur": 1.721,
+  "voice": "Schedar",
+  "text": "かけいぼ。かん。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
