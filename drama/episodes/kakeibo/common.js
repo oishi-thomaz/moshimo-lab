@@ -14,6 +14,7 @@ export const P = {
   kanri: { hair: 'parted', hairC: '#5a5654', top: '#4a5a52', top2: '#3e4c46', bottom: '#2a2a2e', shoes: '#222', tall: 1, glasses: true },
   yuujiP: { hair: 'parted', hairC: '#1c1a1c', top: '#8a9ab4', top2: '#76869e', bottom: '#76869e', shoes: '#ddd', tall: 1.02 }, // お風呂あがり（寝間着）
   yuujiS: { hair: 'parted', hairC: '#1c1a1c', top: '#2c3448', top2: '#262e40', bottom: '#1e2434', shoes: '#15120f', tall: 1.02 }, // スーツ
+  yuujiC: { hair: 'parted', hairC: '#1c1a1c', top: '#4a463f', top2: '#3c3933', bottom: '#2a2e38', shoes: '#15120f', tall: 1.02 }, // 最終話：コートのまま
   onna: { hair: 'long2', hairC: '#8a5630', top: '#7fa89a', top2: '#6c9486', bottom: '#5a6a8a', shoes: '#fff', tall: 0.94, female: true }, // この家を買った夫婦（女の人）
   otoko: { hair: 'messy', hairC: '#3a2a20', top: '#c2a878', top2: '#ae9468', bottom: '#3a4456', shoes: '#e8e8e8', tall: 1.02 }, // 同（男の人）
   yuujiK: { hair: 'messy', hairC: '#1c1a1c', top: '#4a7ab8', top2: '#3c6aa4', bottom: '#3a4054', shoes: '#4a7ab8', tall: 0.7 }, // 30年前・8歳のユウジ
@@ -53,10 +54,10 @@ export const faceS = (g, lt, D0, S, who, ids = [], o = {}) => {
 
 // スーツのユウジ：白いシャツとネクタイを重ねる
 export const suitS = (g, lt, D0, S, ids = [], o = {}) => {
-  const tk = ids.length ? talking(lt, S, ids) : 0, r = 66 * 3.6, y = 720; bg(g); if (o.back) o.back(g);
-  g.save(); cam(g, { x: 540, y: 820, z: slow(lt, D0, o.z0 ?? 1.0, o.z1 ?? 1.05) }); torso(g, P.yuujiS, y, 3.6); close(g, P.yuujiS, { y, s: 3.6, eyes: 'normal', brow: 0, mouth: 'line', talk: tk * 0.6, lightFrom: 'right', ...o });
+  const tk = ids.length ? talking(lt, S, ids) : 0, r = 66 * 3.6, y = 720, K = P[o.who || 'yuujiS'], lap = o.lapel || '#232a3c'; bg(g); if (o.back) o.back(g);
+  g.save(); cam(g, { x: 540, y: 820, z: slow(lt, D0, o.z0 ?? 1.0, o.z1 ?? 1.05) }); torso(g, K, y, 3.6); close(g, K, { y, s: 3.6, eyes: 'normal', brow: 0, mouth: 'line', talk: tk * 0.6, lightFrom: 'right', ...o });
   poly(g, [[540 - r * 0.5, y + r * 1.03], [540 + r * 0.5, y + r * 1.03], [540, y + r * 2.6]], '#f4f4f0'); poly(g, [[540 - r * 0.12, y + r * 1.16], [540 + r * 0.12, y + r * 1.16], [540 + r * 0.17, y + r * 2.1], [540, y + r * 2.5], [540 - r * 0.17, y + r * 2.1]], '#7a5aa8');
-  for (const sd of [-1, 1]) poly(g, [[540 + sd * r * 0.5, y + r * 1.0], [540 + sd * r * 0.78, y + r * 1.12], [540 + sd * r * 0.5, y + r * 1.8], [540, y + r * 2.6]], '#232a3c');
+  for (const sd of [-1, 1]) poly(g, [[540 + sd * r * 0.5, y + r * 1.0], [540 + sd * r * 0.78, y + r * 1.12], [540 + sd * r * 0.5, y + r * 1.8], [540, y + r * 2.6]], lap);
   g.restore();
 };
 
