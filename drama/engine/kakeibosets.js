@@ -186,8 +186,8 @@ function foldFuton(g, x, y, s, c, dim = 0) {
   fillRR(g, 90, -124, 220, 56, 26, mix('#ffffff', '#55525c', dim * 0.7)); g.restore();
 }
 // 布団2組の寄り（大人用・子ども用。まだ袋の折り目と札がついている）
-export function futons(g, { k2 = 1 } = {}) {
-  room2(g, { futon: 0, dim: 0.12 });
+export function futons(g, { k2 = 1, night = 0 } = {}) {
+  room2(g, { futon: 0, dim: 0.12, night });
   g.save(); g.translate(60, 860); g.scale(1.22, 1.22); foldFuton(g, 0, 0, 1, '#c8b4e4'); g.restore(); priceTag(g, 450, 810, '新品', -0.1);
   if (k2 > 0) { g.save(); g.globalAlpha = clamp(k2); foldFuton(g, 620, 960, 0.84, '#ffc0d0'); priceTag(g, 900, 905, '新品', 0.12); g.restore(); }
 }
