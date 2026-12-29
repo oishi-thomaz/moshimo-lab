@@ -108,9 +108,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b4": {
-  "dur": 3.651,
+  "dur": 3.798,
   "voice": "Sulafat",
-  "text": "おっとの、かけいぼに、しがつからの、よさんが、あった。",
+  "text": "夫の家計簿に、4月からの、予算があった。",
   "model": "gemini-3.8-flash-tts"
  },
  "b5": {
@@ -126,9 +126,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "b7": {
-  "dur": 4.967,
+  "dur": 3.493,
   "voice": "Sulafat",
-  "text": "うその、きゅうりょうより、かってに、きめたのが、くやしい。",
+  "text": "ウソの給料より、勝手に決めたのが、くやしい。",
   "model": "gemini-3.8-flash-tts"
  },
  "b8": {
@@ -204,9 +204,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c7": {
-  "dur": 6.48,
+  "dur": 6.441,
   "voice": "Sulafat",
-  "text": "ひよりそう、にごうしつ。ぎぼが、ふるい、はこから、なにかを、だした。",
+  "text": "ひより荘、2号室。義母が、古い箱から、何かを、取り出した。",
   "model": "gemini-3.8-flash-tts"
  },
  "c8": {
@@ -216,9 +216,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c9": {
-  "dur": 5.891,
+  "dur": 3.987,
   "voice": "Iapetus",
-  "text": "かあさん。これ、ちいさすぎるよ。",
+  "text": "母さん。これは、小さすぎるよ。",
   "model": "gemini-3.8-flash-tts"
  },
  "c10": {
