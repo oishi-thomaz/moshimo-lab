@@ -3,6 +3,7 @@
 //   film({ dir, bg, sp, bubs, css, html, ids, shot0, plan, narr, send, note, src, meta })：字幕の時間割・読みがな・キャプション・素材の読み込みまでまとめてやる
 //   K.four：4つの組のカード（研究の組分け。2026/12/25 0867〜）
 //   K.batt（電池）・K.rain（小銭が降る）・K.sheet（足し算の紙）：2026/12/26 0872〜
+//   K.gauge（針のメーター）・K.grid の per を 16 くらいにすると170人まで：2026/12/30 0882〜
 //   two(f)：字幕2つにまたがる場面（[a, b] を返す）。three(f) は3つ
 import { clamp, lerp, ease, easeOut, easeBack, fade } from './lib.js';
 import { runStory, endCard, setTop, setHud } from './story.js';
@@ -62,9 +63,11 @@ const CSS = `
 #gfx .ksheet h5{margin:0 0 8px;text-align:center;font-size:42px;border-bottom:4px dashed #b8b4a4;padding-bottom:16px}
 #gfx .ksheet p{margin:0;height:104px;display:flex;justify-content:space-between;align-items:center;font-size:42px;border-bottom:2px solid #dedaca;white-space:nowrap}
 #gfx .ksheet p b{font-size:58px}#gfx .ksheet p.go{border:0;height:124px;color:#c8322e;font-size:50px}#gfx .ksheet p.go b{font-size:80px}
+#gfx .kgau{position:absolute;opacity:0;overflow:visible;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
+#gfx .kgau text{font-weight:900;font-family:"Noto Sans CJK JP",sans-serif}
 #gfx .kst{position:absolute;width:90px;height:90px;margin:-45px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 68%);opacity:0;filter:blur(6px)}
 `;
-const N = 100, ST = 18;
+const N = 170, ST = 18; // 四角・人は170個まで（0885 の164人。2026/12/30）
 const HTML = `<div class="kbig" id="kbig"><i id="kbL"></i><b id="kbB"></b><span id="kbS"></span></div>
 <div class="kgrid" id="kgrid"><div class="g" id="kgg">${'<i></i>'.repeat(N)}</div><div class="lg" id="kgl"></div></div>
 <div class="kbars" id="kbars">${[0, 1, 2, 3].map(i => `<div class="row" id="kr${i}"><div class="lab"></div><div class="bar"></div><div class="val"></div></div>`).join('')}</div>
@@ -72,13 +75,14 @@ const HTML = `<div class="kbig" id="kbig"><i id="kbL"></i><b id="kbB"></b><span 
 <div class="ktwo" id="ktwo">${[0, 1].map(i => `<div class="p" id="kt${i}"><i></i><b></b><span></span></div>`).join('')}</div>
 <div class="kfour" id="kfour">${[0, 1, 2, 3].map(i => `<div class="p" id="kf${i}"><i></i><b></b></div>`).join('')}</div>
 <svg class="kline" id="kline" viewBox="0 0 960 680"></svg>
+<svg class="kgau" id="kgau" viewBox="0 0 600 430"></svg>
 <div class="kpaper" id="kpaper"></div>
 <div class="kchat" id="kchat"></div>
 <div class="ksheet" id="ksheet"></div>
 ${[0, 1, 2, 3, 4].map(i => `<div class="kbat" id="kb${i}"><s></s><u></u><em></em></div>`).join('')}
 ${Array.from({ length: 26 }, (_, i) => `<div class="kcoin" id="kco${i}"></div>`).join('')}
 ${Array.from({ length: ST }, (_, i) => `<div class="kst" id="kst${i}"></div>`).join('')}`;
-const IDS = ['kbig', 'kgrid', 'kbars', 'kcols', 'ktwo', 'kfour', 'kline', 'kpaper', 'kchat', 'ksheet', ...[0, 1, 2, 3, 4].map(i => 'kb' + i), ...Array.from({ length: 26 }, (_, i) => 'kco' + i), ...Array.from({ length: ST }, (_, i) => 'kst' + i)];
+const IDS = ['kbig', 'kgrid', 'kbars', 'kcols', 'ktwo', 'kfour', 'kline', 'kgau', 'kpaper', 'kchat', 'ksheet', ...[0, 1, 2, 3, 4].map(i => 'kb' + i), ...Array.from({ length: 26 }, (_, i) => 'kco' + i), ...Array.from({ length: ST }, (_, i) => 'kst' + i)];
 const html = (id, h) => { const e = $g(id); if (e._h !== h) { e.innerHTML = h; e._h = h; } return e; };
 let stUsed = 0;
 
@@ -159,6 +163,17 @@ export const K = {
     const e = $g('kb' + i), h = w * 0.46, low = lv < 0.3; Object.assign(e.style, { left: x - w / 2 + 'px', top: y - h / 2 + 'px', width: w + 'px', height: h + 'px', opacity: op, borderColor: low ? '#ffd8d0' : '#fff' });
     const f = e.children[0]; f.style.width = Math.max(0.05, low ? lv + 0.05 : lv) * (w - 44) + 'px'; f.style.background = low ? '#ff4a3a' : lv < 0.6 ? '#ffc23a' : '#5ae07a'; f.style.opacity = low ? 0.8 + 0.2 * Math.sin(t * 9) : 1;
     e.children[1].textContent = tx; e.children[1].style.fontSize = w * 0.2 + 'px'; e.children[2].textContent = lab;
+  },
+  // 針のメーター（x・y＝まん中、w＝幅、v＝0〜1 の針）。marks＝[[0〜1, 文字], ...]、lab＝下の説明、tx＝まん中の文字。左から緑・黄・赤
+  gauge(t, x, y, w, v, { marks = [], lab = '', tx = '', zones = [0.3, 0.5], op = 1 } = {}) {
+    const e = $g('kgau'), h = w * 430 / 600; Object.assign(e.style, { left: x - w / 2 + 'px', top: y - h / 2 + 'px', width: w + 'px', height: h + 'px', opacity: op });
+    const P = (u, r) => { const a = Math.PI * (1 - u); return [300 + Math.cos(a) * r, 300 - Math.sin(a) * r]; };
+    const arc = (a, b, c) => { const [x0, y0] = P(a, 205), [x1, y1] = P(b, 205); return `<path d="M${x0},${y0}A205,205 0 0 1 ${x1},${y1}" fill="none" stroke="${c}" stroke-width="58"/>`; };
+    const [nx, ny] = P(clamp(v), 185), hot = v >= zones[1];
+    e.innerHTML = `<rect x="6" y="14" width="588" height="410" rx="46" fill="#f4f2ea"/><rect x="26" y="34" width="548" height="370" rx="32" fill="#1c212c"/>` + arc(0, zones[0], '#4fc46a') + arc(zones[0], zones[1], '#f2b632') + arc(zones[1], 1, '#e2402f')
+      + marks.map(([u, m]) => { const [a, b] = P(u, 138); return `<text x="${a}" y="${b + 10}" font-size="29" fill="#fff" text-anchor="middle">${m}</text>`; }).join('')
+      + `<line x1="300" y1="300" x2="${nx}" y2="${ny}" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="300" cy="300" r="24" fill="${hot ? '#ff5a48' : '#fff'}"/><text x="300" y="380" font-size="${tx.length > 9 ? 40 : 50}" fill="${hot ? '#ff8a7a' : '#fff'}" text-anchor="middle">${tx}</text>`
+      + (lab ? `<text x="300" y="-14" font-size="40" fill="#fff" text-anchor="middle" stroke="rgba(0,0,0,.6)" stroke-width="8" paint-order="stroke">${lab}</text>` : '');
   },
   // 小銭が降る（x0〜x1 の間を y0 から y1 へ。n＝26枚まで）
   rain(t, x0, x1, y0, y1, { n = 26, k = 1, v = 0.75 } = {}) {
