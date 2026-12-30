@@ -14,10 +14,13 @@ const work = { back: g => breakRoom(g), lightFrom: 'left' };
 const A = (o = {}, ids = []) => (g, lt, D, S) => faceS(g, lt, D, S, 'akari', ids, { ...liv, eyes: 'wide', brow: 0.3, ...o });
 const T = (o = {}, ids = []) => (g, lt, D, S) => faceS(g, lt, D, S, 'takumi', ids, { ...work, eyes: 'narrow', brow: 0.2, ...o });
 const Hn = (o = {}, ids = []) => (g, lt, D, S) => faceS(g, lt, D, S, 'hinata', ids, { ...din, mouth: 'smile', ...o });
+// ベッドの上に座っているひなた（腰から下は布団の中。立って見えないように、布団を体の前に重ねる）
+const kidSit = (g, lt) => { g.save(); g.beginPath(); g.rect(-300, -300, W + 600, 1330); g.clip(); figure(g, P.hinata, { x: 400, y: 1212, s: 1.15, arms: [12, -6, 12, -6], turn: -0.5, look: -0.6, lookY: -0.8, mouth: 'smile', shadow: false, t: lt }); g.restore();
+  g.beginPath(); g.moveTo(230, 1040); g.quadraticCurveTo(400, 965, 540, 1030); g.lineTo(540, 1180); g.lineTo(230, 1180); g.closePath(); g.fillStyle = '#6a5a30'; g.fill(); };
 // 赤外線の画面：ベッドの横に座る女（後ろ姿）と、寝ているひなた
 const feed = (o = {}) => (g, lt, D) => { pan(g, lt, D, [540, 900, o.z0 || 1.0], [o.x1 || 520, 900, o.z1 || 1.12], g2 => kidRoom(g2, { t: lt, bed: o.bed || 'sleep', cam: 0, star: 0.4,
   drawBed: g3 => { if ((o.bed || 'sleep') === 'sleep') sleepHead(g3, 190, 850, 1); },
-  draw: g3 => { if (o.woman !== false) backView(g3, 420, 1180, 1.1, 'sakura', { lean: -0.12 + Math.sin(lt * 1.6) * 0.04, arm: 0.6 }); if (o.bed === 'sit') figure(g3, P.hinata, { x: 300, y: 1130, s: 1.0, arms: [10, 0, 10, 0], turn: -0.5, mouth: 'smile', t: lt }); } })); irLook(g, lt + (o.off || 0), { clock: o.clock || '01:40', live: o.live !== false }); };
+  draw: g3 => { if (o.woman !== false) backView(g3, 420, 1180, 1.1, 'sakura', { lean: -0.12 + Math.sin(lt * 1.6) * 0.04, arm: 0.6 }); if (o.bed === 'sit') kidSit(g3, lt); } })); irLook(g, lt + (o.off || 0), { clock: o.clock || '01:40', live: o.live !== false }); };
 // アカリがソファでスマホを見る（広め）
 const sofa = (z0, z1, x = 540) => (g, lt, D) => pan(g, lt, D, [x, 900, z0], [x, 900, z1], g2 => livingM(g2, { lamp: 0.5, draw: g3 => figure(g3, P.akari, { x: 600, y: 1180, s: 1.0, arms: [40, 70, 40, 70], phone: true, lookY: 1, t: lt }) }));
 
@@ -48,9 +51,9 @@ const SHOTS = [
   { at: 'a6', noFinish: true, draw: feed({ off: 9, z0: 1.25, z1: 1.4, x1: 470 }) },
   { at: 'a7', finish: { vignette: 0.6 }, draw: A({ eyes: 'wide', brow: 0.5, z0: 1.05, z1: 1.12 }) },
   { at: 'a8', finish: { vignette: 0.65 }, draw: A({ eyes: 'wide', brow: 0.6, z0: 1.2, z1: 1.35 }) },
-  { at: 'a9', finish: { vignette: 0.6 }, draw(g, lt, D, S) { vgrad(g, -300, -300, W + 600, H + 600, [[0, '#2a2632'], [1, '#0a090e']]); fillRR(g, 380, 260, 320, 900, 8, '#d8d2c6'); glow(g, 540, 300, 500, 'rgba(255,214,160,1)', 0.3); const k = clamp(lt / D); g.save(); cam(g, { x: 540, y: 900 + Math.sin(lt * 18) * 6, z: lerp(1.0, 1.5, k) }); figure(g, P.akariP, { x: 540, y: 1500, s: 1.3, arms: [30, 40, 30, 40], walk: lt * 2.4, t: lt }); g.restore(); } },
-  { at: 'a10', finish: { vignette: 0.5 }, draw(g, lt, D) { pan(g, lt, D, [540, 900, 1.0], [540, 900, 1.06], g2 => kidRoom(g2, { bed: 'empty', door: clamp(lt / 0.6), star: 1, draw: g3 => { if (lt > 0.3) { g3.save(); g3.globalAlpha = clamp((lt - 0.3) / 0.4); g3.filter = 'brightness(0.35)'; figure(g3, P.akariP, { x: 70, y: 1300, s: 1.05, arms: [20, 10, 30, 60], t: lt }); g3.restore(); } } })); } },
-  { at: 'a11', finish: { vignette: 0.5 }, draw(g, lt, D) { const k = ease(clamp(lt / D / 0.45)); g.save(); cam(g, { x: lerp(850, 300, k), y: lerp(400, 950, k), z: lerp(2.4, 1.3, k) }); kidRoom(g, { bed: 'sit', door: 1, star: 1, drawBed: null, draw: g2 => figure(g2, P.hinata, { x: 300, y: 1130, s: 1.0, arms: [10, 0, 10, 0], turn: -0.5, mouth: 'smile', t: lt }) }); g.restore(); } },
+  { at: 'a9', finish: { vignette: 0.6 }, draw(g, lt, D, S) { vgrad(g, -300, -300, W + 600, H + 600, [[0, '#2a2632'], [1, '#0a090e']]); fillRR(g, 380, 260, 320, 900, 8, '#d8d2c6'); glow(g, 540, 300, 500, 'rgba(255,214,160,1)', 0.3); const k = clamp(lt / D); g.save(); cam(g, { x: 540, y: 900 + Math.sin(lt * 18) * 6, z: lerp(1.0, 1.5, k) }); figure(g, P.akari, { x: 540, y: 1500, s: 1.3, arms: [30, 40, 30, 40], walk: lt * 2.4, t: lt }); g.restore(); } },
+  { at: 'a10', finish: { vignette: 0.5 }, draw(g, lt, D) { pan(g, lt, D, [540, 900, 1.0], [540, 900, 1.06], g2 => kidRoom(g2, { bed: 'empty', door: clamp(lt / 0.6), star: 1, draw: g3 => { if (lt > 0.3) { g3.save(); g3.globalAlpha = clamp((lt - 0.3) / 0.4); g3.filter = 'brightness(0.35)'; figure(g3, P.akari, { x: 70, y: 1300, s: 1.05, arms: [20, 10, 30, 60], t: lt }); g3.restore(); } } })); } },
+  { at: 'a11', finish: { vignette: 0.5 }, draw(g, lt, D) { const k = ease(clamp(lt / D / 0.45)); g.save(); cam(g, { x: lerp(850, 300, k), y: lerp(400, 950, k), z: lerp(2.4, 1.3, k) }); kidRoom(g, { bed: 'sit', door: 1, star: 1, drawBed: null, draw: g2 => kidSit(g2, lt) }); g.restore(); } },
   { at: 'a12', finish: { vignette: 0.5 }, draw: Hn({ back: g => kidRoom(g, { bed: 'sit', door: 1 }), night: 0.25, eyes: 'normal', look: -0.7, lookY: -0.8, lightFrom: 'left' }, ['a12']) },
   { at: 'a13', finish: { vignette: 0.55 }, draw(g, lt, D) { pan(g, lt, D, [540, 820, 1.0], [540, 800, 1.12], g2 => camShelf(g2, { t: lt, look: 0.3 })); } },
   { at: 'a14', finish: { vignette: 0.6 }, draw(g, lt, D) { pan(g, lt, D, [540, 900, 1.3], [540, 950, 1.7], g2 => camShelf(g2, { t: lt })); } },
@@ -80,7 +83,7 @@ const SHOTS = [
   { at: 'c6', finish: { vignette: 0.4 }, draw: Hn({ eyes: 'narrow', look: -0.6, z0: 1.06, z1: 1.14 }, ['c6']) },
   { at: 'c7', finish: { vignette: 0.45 }, draw(g, lt, D, S) {
     A({ ...din, eyes: 'narrow', glow: 0.6 })(g, lt, D, S);
-    const t = lt - S.L('c8'); if (t > -0.05) logCard(g, t + 0.05, { title: 'ゲスト　さくら', rows: [['話した回数', '412回', MM.red], ['はじめて', '2024年12月3日'], ['いちばん新しい', 'きのう 1:38']], hi: 0, hiK: inv(0.7, 1.1, t), h: 560 });
+    const t = lt - S.L('c8'); if (t > -0.05) logCard(g, t + 0.05, { title: 'ゲスト　さくら', rows: [['話した回数', '412回', MM.red], ['はじめて', '2024年12月3日'], ['最後', '今日 1:52']], hi: 0, hiK: inv(0.7, 1.1, t), h: 560 });
   } },
   { at: 'c9', noFinish: true, draw: feed({ bed: 'sit', woman: false, off: 5, clock: '2024/12/03 00:52', live: false }) },
   { at: 'c10', finish: { vignette: 0.5 }, draw: A({ ...din, eyes: 'wide', brow: 0.4, glow: 0.6, z0: 1.05, z1: 1.12 }) },
