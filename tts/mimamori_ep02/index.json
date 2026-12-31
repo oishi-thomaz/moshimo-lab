@@ -240,9 +240,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c7": {
-  "dur": 0.067,
+  "dur": 1.163,
   "voice": "Aoede",
-  "text": "…え？",
+  "text": "え、ゲスト？",
   "model": "gemini-3.8-flash-tts"
  },
  "c8": {
