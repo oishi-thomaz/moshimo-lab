@@ -68,6 +68,7 @@ export function irLook(g, t, { clock = '01:40', room = 'ひなたのへや', liv
   g.globalAlpha = a;
   g.font = `800 40px ${FONT}`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = '#e9f3e6';
   if (rec && (Math.floor(t * 1.6) % 2 === 0)) circ(g, 92, 150, 14, '#ff3b30');
+  g.fillStyle = '#e9f3e6'; // circ が塗りの色を赤に変えるので戻す（字が赤く点滅していた）
   g.fillText(live ? 'LIVE' : 'REC', 120, 151);
   g.textAlign = 'right'; g.fillText(clock, 990, 151);
   g.textAlign = 'left'; g.font = `800 34px ${FONT}`; g.fillText(room, 80, 1020);
