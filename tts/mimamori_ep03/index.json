@@ -204,9 +204,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "c5b": {
-  "dur": 3.763,
+  "dur": 4.21,
   "voice": "Achernar",
-  "text": "別れたのは、ひなたちゃんを、産んですぐです。",
+  "text": "わかれたのに、はんとしまえ、きゅうに、よびだされて。",
   "model": "gemini-3.8-flash-tts"
  },
  "c6": {
