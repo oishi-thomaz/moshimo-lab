@@ -21,7 +21,7 @@ export function camDevice(g, x, y, s = 1, { led = 1, look = 0, t = 0 } = {}) {
 }
 
 // うさぎのぬいぐるみ
-function rabbit(g, x, y, s = 1) {
+export function rabbit(g, x, y, s = 1) {
   ell(g, x, y, 34 * s, 40 * s, '#f2ebe0'); circ(g, x, y - 46 * s, 28 * s, '#f6efe4');
   ell(g, x - 12 * s, y - 86 * s, 8 * s, 26 * s, '#f6efe4'); ell(g, x + 12 * s, y - 86 * s, 8 * s, 26 * s, '#f6efe4');
   ell(g, x - 12 * s, y - 86 * s, 4 * s, 18 * s, '#f0c8c8'); ell(g, x + 12 * s, y - 86 * s, 4 * s, 18 * s, '#f0c8c8');
@@ -29,7 +29,7 @@ function rabbit(g, x, y, s = 1) {
 }
 
 // 子ども部屋（夜）。bed：'sleep'（ひなたが寝ている）・'sit'（起きている）・'empty'。draw=人物（ベッドの横など）。door=0〜1 開き具合（左手前のドア）
-export function kidRoom(g, { t = 0, night = 1, bed = 'sleep', drawBed = null, draw = null, door = 0, cam = 1, led = 1, star = 1, day = 0 } = {}) {
+export function kidRoom(g, { t = 0, night = 1, bed = 'sleep', drawBed = null, draw = null, door = 0, cam = 1, led = 1, star = 1, day = 0, bunny = 1 } = {}) {
   const N = night * (1 - day);
   vgrad(g, -300, -300, W + 600, H + 600, [[0, mix('#cfe0e6', '#18223a', N)], [1, mix('#b9ccd4', '#0c1222', N)]]);
   // 壁の星のシール
@@ -50,7 +50,7 @@ export function kidRoom(g, { t = 0, night = 1, bed = 'sleep', drawBed = null, dr
   fillRR(g, 40, 860, 520, 330, 26, mix('#ffffff', '#4a5068', N)); fillRR(g, 40, 760, 40, 430, 12, mix('#ffffff', '#4a5068', N));
   fillRR(g, 70, 860, 470, 120, 30, mix('#f6f2ea', '#5a6078', N));
   fillRR(g, 100, 820, 170, 80, 36, mix('#ffffff', '#6a7088', N));
-  rabbit(g, 300, 880, 0.8);
+  if (bunny) rabbit(g, 300, 880, 0.8);
   if (drawBed) drawBed(g);
   if (bed !== 'sit') { g.beginPath(); g.moveTo(80, 1010); g.quadraticCurveTo(300, bed === 'sleep' ? 900 : 960, 540, 960); g.lineTo(540, 1180); g.lineTo(80, 1180); g.closePath(); g.fillStyle = mix('#ffd478', '#6a5a30', N); g.fill(); toneRect(g, 80, 1060, 460, 120, 'rgba(0,0,0,.25)', 10, 2); }
   else { fillRR(g, 200, 1000, 340, 180, 40, mix('#ffd478', '#6a5a30', N)); }
