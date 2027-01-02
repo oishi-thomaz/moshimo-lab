@@ -91,22 +91,23 @@ def puffm(q, emit=1.0, al=1.0, col=(1, 1, 1)):
     m = bpy.data.materials.new(k); m.use_nodes = True; n = m.node_tree.nodes; L = m.node_tree.links; n.clear(); o = n.new('ShaderNodeOutputMaterial'); t = n.new('ShaderNodeTexImage'); t.image = img(A + f'gen/d_puff{q}.png'); e = n.new('ShaderNodeEmission'); tr = n.new('ShaderNodeBsdfTransparent'); x = n.new('ShaderNodeMixShader'); mu = n.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; oi = n.new('ShaderNodeObjectInfo'); sc = n.new('ShaderNodeSeparateColor'); L.new(oi.outputs['Color'], sc.inputs[0]); mm = n.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = al; L.new(sc.outputs[0], mm.inputs[0]); L.new(t.outputs[1], mu.inputs[0]); L.new(mm.outputs[0], mu.inputs[1]); tn = n.new('ShaderNodeMix'); tn.data_type = 'RGBA'; tn.blend_type = 'MULTIPLY'; tn.inputs[0].default_value = 1; tn.inputs[7].default_value = (*col, 1); L.new(t.outputs[0], tn.inputs[6]); L.new(tn.outputs[2], e.inputs[0]); e.inputs[1].default_value = emit; L.new(mu.outputs[0], x.inputs[0]); L.new(tr.outputs[0], x.inputs[1]); L.new(e.outputs[0], x.inputs[2]); L.new(x.outputs[0], o.inputs[0]); m.cycles.emission_sampling = 'NONE'; return m
 
 
+SPR = []                                         # いまのコマの煙・水・火の板。shotkit.finish が奥行きを見て重ねる
+
+
 def puffs(n, fn, life, seed=1, emit=1.0, al=1.0, t0=-400, col=(1, 1, 1), streak=None):
     """fn(u, i, rnd値の列)→(位置, 大きさ, 濃さ)。u は 0..1 の一生。毎コマ呼ぶ関数を返す（板はいつもカメラを向く）"""
-    r = random.Random(seed); ms = [puffm(q, emit, al, col) for q in ((5, 6, 7) if streak else range(5))]; me = []; O = []
-    for m in ms: o = quad('pf', (0, 0, -99), 1, 1, m); me.append(o.data); bpy.data.objects.remove(o)
-    for i in range(n): o = link(bpy.data.objects.new('pf', me[i % len(me)])); o.visible_shadow = False; o.visible_diffuse = False; O.append((o, r.random() * life, [r.uniform(-1, 1) for _ in range(8)], r.uniform(0, 6.28)))
-    S_ = bpy.context.scene; S_.cycles.transparent_max_bounces = 64
+    r = random.Random(seed); qs = (5, 6, 7) if streak else range(5); O = [(r.random() * life, [r.uniform(-1, 1) for _ in range(8)], r.uniform(0, 6.28), qs[i % len(qs)]) for i in range(n)]; S_ = bpy.context.scene
     def go_(k):
-        cq = S_.camera.matrix_world.to_quaternion(); cl = S_.camera.matrix_world.translation
-        for o, ph, rr, a0 in O:
-            t = k + ph; c = math.floor(t / life); u = t / life - c; b = k - u * life
-            if b < t0: o.hide_render = True; continue
-            p, s, d = fn(u, c, rr); p = Vector(p); dist = (p - cl).length; d *= max(0, min(1, (dist - s * .25) / (s * .4 + .01))); o.hide_render = d < .01
-            if o.hide_render: continue
-            if streak:                          # 飛ぶ向きにそろえて引き伸ばす
-                w = cq.inverted() @ (Vector(fn(min(1, u + .02), c, rr)[0]) - Vector(fn(max(0, u - .02), c, rr)[0])); o.location = p; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = cq @ Quaternion((0, 0, 1), math.atan2(-w.x, w.y)); f_ = streak * min(1, .35 + w.xy.length / (w.length + 1e-6)); o.scale = (s * .62, s * f_, s); o.color = (d, 0, 0, 1); continue
-            o.location = p; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = cq @ Quaternion((0, 0, 1), a0 * .25 - .7 + rr[6] * .5 * u); o.scale = (s,) * 3; o.color = (d, 0, 0, 1)
+        M = S_.camera.matrix_world; cl = M.translation; cq = M.to_quaternion().inverted()
+        for ph, rr, a0, q in O:
+            t = k + ph; c = math.floor(t / life); u = t / life - c
+            if k - u * life < t0: continue
+            p, s, d = fn(u, c, rr); p = Vector(p); dist = (p - cl).length; d *= al * max(0, min(1, (dist - s * .25) / (s * .4 + .01)))
+            if d < .01: continue
+            v = cq @ (p - cl); w_ = h_ = s; an = a0 * .25 - .7 + rr[6] * .5 * u
+            if v.z > -.05: continue
+            if streak: w = cq @ (Vector(fn(min(1, u + .02), c, rr)[0]) - Vector(fn(max(0, u - .02), c, rr)[0])); an = math.atan2(-w.x, w.y); w_, h_ = s * .62, s * streak * min(1, .35 + w.xy.length / (w.length + 1e-6))
+            SPR.append((-v.z, v.x, v.y, w_, h_, an, min(1, d), (q, emit, col)))
     return go_
 
 
