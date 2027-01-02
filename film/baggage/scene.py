@@ -53,7 +53,7 @@ def hall(y0, y1, lit=5, over=True, pw=34, dark=.35, wx=3.6, hz=4.6, seed=2):
     quad('en', (0, y1, hz / 2), wx * 2, hz, wl, rot=(R(90), 0, 0), uvm=True); quad('en', (0, y0, hz / 2), wx * 2, hz, wl, rot=(R(90), 0, math.pi), uvm=True)
     for i in range(int(L / lit) + 1):
         y = y0 + i * lit + lit / 2
-        for s in (-1, 1): tube((s * 1.75, y, 3.35), 1.25, 0, pw, e=16)
+        for s in (-1, 1): tube((s * (1.75 if hz < 6 else 4.4), y, min(3.35, hz - 1.2) if hz < 6 else hz - .9), 1.25, 0, pw, e=16)
     for i, y in enumerate(np.arange(y0 + 3, y1, 11)): s = 1 if i % 2 else -1; model('utility_box_01', (s * (wx - .12), y, 1.3), R(-90 * s)); model('korean_fire_extinguisher_01', (s * (wx - .25), y + 1.2, 0), R(-90 * s))
 
 
@@ -92,7 +92,7 @@ elif sn == 'dark':                              # カーテンの内側。足も
     V = .55 / 24; hall(-2, 46, lit=6, pw=44); fl, p = flow(V); belt(-3, 46, fl); y = lying(fl, 1.35, arms='grip', head_up=-12, **YOU); bags(fl, (3.0, 4.2, 5.6, 7.2, 9), 8); area('ent', (0, -.8, 1.0), (0, 3, .6), 1.0, 60, (1, .93, .82)); S.view_settings.exposure = -.2
     cam(lambda k: ((.34, -.62 + p(k) * .8, 1.36 + .002 * k), (.0, 3.6 + p(k), .86)), 24, 3.5, .004, lambda k: (0, 1.6 + p(k), .7))
 elif sn == 'maze':                              # 何段ものベルトが交差する迷路を上から。あなたは真ん中の1本の上
-    V = .7 / 24; hall(-9, 13, lit=4, pw=85, over=False, wx=6.5, hz=8.2); fl, p = flow(V); belt(-9, 13, fl, legs=True); y = lying(fl, -1.1, **YOU); bags(fl, (-2.9, -4.2, 1.0, 2.3, 3.9, 5.5), 8); gz = steel('gz', .45, .45); r = random.Random(12)
+    V = .7 / 24; hall(-9, 13, lit=3, pw=210, over=False, wx=6.5, hz=8.2); fl, p = flow(V); belt(-9, 13, fl, legs=True); y = lying(fl, -1.1, **YOU); bags(fl, (-2.9, -4.2, 1.0, 2.3, 3.9, 5.5), 8); gz = steel('gz', .45, .45); r = random.Random(12)
     for i, (yy, z, rz, sl, x0) in enumerate(((3.6, 1.75, 1.25, .05, 0), (6.6, 2.7, 1.75, -.06, 0), (-4.2, 1.5, 1.40, .0, 0), (1.9, .46, 0, 0, 2.6), (2.0, .46, 0, 0, -2.7), (9.3, 1.6, 1.5, .04, 0), (.0, 2.3, .22, .10, -4.4), (4.0, 2.0, -.16, -.06, 4.5))):
         e = empty('mz', (x0, yy, z)); e.rotation_euler = (sl, 0, rz); par(e, box('mb', (0, 0, -.006), (.9, 15, .012), rubber(), .002), *[box('mr', (s * .50, 0, .04), (.05, 15, .26), gz, .004) for s in (-1, 1)], *[box('my', (s * .50, 0, .175), (.055, 15, .02), mat('yel', (.70, .42, .02), .45), .003) for s in (-1, 1)]); sub = empty('ms'); sub.parent = e; sg = 1 if i % 2 else -1; go(sub, lambda k: setattr(sub, 'location', (0, sg * V * 1.3 * k, 0)))
         for j in range(8): suitcase((r.uniform(-.1, .1), -6 + j * 1.55 + r.uniform(-.3, .3), .004), r.choice(list(COL)), h=r.choice((.52, .62, .7)), flow=sub, rot=(0, 0, r.uniform(-.4, .4)), tag=False)

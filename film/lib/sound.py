@@ -28,6 +28,21 @@ def room(d): t = n(d); return lp(noise(t), 260) * .5 + np.sin(2 * np.pi * 100 * 
 def ticks(d=3.5): return many(d, 91 * 2, lambda u: 1) * .5
 def cloth(): t = n(.6); return bp(noise(t), 260, 1700) * np.exp(-((t - .22) / .12) ** 2)
 def low(d=1.6): t = n(d); return np.sin(2 * np.pi * 46 * t) * np.exp(-t * 2.4) + .3 * np.sin(2 * np.pi * 69 * t) * np.exp(-t * 3)
+def env(t, d, a=.15, b=.25): return np.clip(t / a, 0, 1) * np.clip((d - t) / b, 0, 1)
+def belt(d): t = n(d); return (lp(noise(t), 180) * 1.5 + bp(noise(t), 300, 900) * .25 * (1 + .6 * np.sign(np.sin(2 * np.pi * 5.2 * t)))) * env(t, d) + np.sin(2 * np.pi * 98 * t) * .03
+def rub(d=1.1): t = n(d); return bp(noise(t), 240, 1300) * np.exp(-((t - .35) / .24) ** 2) * (.6 + .4 * np.sin(2 * np.pi * 13 * t))
+def beep(): t = n(.34); return np.sin(2 * np.pi * 1320 * t) * .30 * ((t < .10) | ((t > .17) & (t < .29)))
+def alarm(d): t = n(d); return (np.sign(np.sin(2 * np.pi * np.where((t * 2.2) % 1 < .5, 740, 590) * t)) * .10 + np.sin(2 * np.pi * np.where((t * 2.2) % 1 < .5, 740, 590) * t) * .22) * env(t, d, .02, .2)
+def hum(d): t = n(d); return (np.sin(2 * np.pi * 120 * t) * .5 + np.sin(2 * np.pi * 240 * t) * .2 + lp(noise(t), 400) * .3) * env(t, d)
+def rise(d): t = n(d); f = 60 + 220 * (t / d) ** 2; return (np.sin(2 * np.pi * np.cumsum(f) / SR) * .30 + bp(noise(t), 200, 2200) * (t / d) ** 1.6 * 1.1) * env(t, d, .1, .05)
+def speed(d): t = n(d); w = .75 + .25 * np.abs(np.sin(2 * np.pi * 1.1 * t)) ** 6; return (bp(noise(t), 160, 2600) * .9 * w + lp(noise(t), 120) * 1.3) * env(t, d, .05, .2)
+def flut(d=.62): t = n(d); return bp(noise(t), 700, 5200) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 27 * t))) * np.sin(np.pi * t / d)
+def bump(): t = n(.3); return thud(.3, rng.uniform(75, 130)) * .8 + bp(noise(t), 500, 2400) * np.exp(-t * 40) * .5
+def cabin(d): t = n(d); return (lp(noise(t), 240, 3) * 2.2 + np.sin(2 * np.pi * 82 * t) * .14 + np.sin(2 * np.pi * 84.5 * t) * .12) * env(t, d, .3, .3)
+def chime():
+    o = np.zeros(int(1.6 * SR))
+    for i, f in enumerate((659, 831, 988, 1319)): t = n(1.0); i0 = int(i * .17 * SR); o[i0:i0 + len(t)] += (np.sin(2 * np.pi * f * t) + .25 * np.sin(2 * np.pi * 2 * f * t)) * np.exp(-t * 4.5) * .30
+    return o
 def mix(cues, dur, path):
     o = np.zeros(int(dur * SR))
     for name, t, g, *a in cues:
