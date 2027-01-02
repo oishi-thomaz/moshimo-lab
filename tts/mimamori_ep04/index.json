@@ -6,9 +6,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "k2": {
-  "dur": 2.194,
+  "dur": 2.001,
   "voice": "Aoede",
-  "text": "けいさつ…ひゃくとおばん…！",
+  "text": "警察…110番…！",
   "model": "gemini-3.8-flash-tts"
  },
  "k3": {
@@ -90,15 +90,15 @@
   "model": "gemini-3.8-flash-tts"
  },
  "a10": {
-  "dur": 1.789,
+  "dur": 1.781,
   "voice": "Aoede",
-  "text": "でんげん、ぬいたのに…！",
+  "text": "電源、抜いたのに…！",
   "model": "gemini-3.8-flash-tts"
  },
  "a11": {
-  "dur": 2.861,
+  "dur": 3.22,
   "voice": "Aoede",
-  "text": "カメラの中の、電池で動いていた。",
+  "text": "カメラの中の、電池で、動いていた。",
   "model": "gemini-3.8-flash-tts"
  },
  "b0": {
