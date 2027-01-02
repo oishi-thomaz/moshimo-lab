@@ -48,7 +48,7 @@ def knit(col, tex='knitted_fleece'):
 
 
 class Person:
-    def __init__(s, name, sex='male', age='young', cloth='male_casualsuit02', hair='short02', top=None, weight='average', haircol=(.05, .035, .03), scale=1.0, old=0):
+    def __init__(s, name, sex='male', age='young', cloth='male_casualsuit02', hair='short02', top=None, weight='average', haircol=(.05, .035, .03), scale=1.0, old=0, shoes=None):
         V, UV, F, gr, W, RG = base_obj(); P = [list(v) for v in V]
         target(P, f'asian-{sex}-young', 1 - old); target(P, f'asian-{sex}-old', old)
         for a, w in (('young', 1 - old), ('old', old)): target(P, f'universal-{sex}-{a}-averagemuscle-{weight}weight', w)
@@ -73,6 +73,8 @@ class Person:
         # 体（服の下に隠れる面は消す）
         dele = set(); cl = s.clo(f'{MH}mh/clothes/{cloth}/{cloth}') if cloth else None
         if cl: dele = cl['del']
+        sh = s.clo(f'{MH}mh/clothes/{shoes}/{shoes}') if shoes else None
+        if sh: dele = set(dele) | sh['del']
         fs, fu = [], []
         for g, a, b in F:
             if g == 'body' and not all(i in dele for i in a): fs.append(a); fu.append(b)
@@ -83,6 +85,7 @@ class Person:
                 c.data.materials.append(top); zc = P[RG['spine05']['head'].get('vertex_index', 0)].z if 0 else sum((P[i] for i in gr['joint-pelvis']), Vector()).z / len(gr['joint-pelvis'])
                 for f in c.data.polygons:
                     if f.center.z > zc + .005: f.material_index = 1
+        if sh: s.obs.append(s.build('shoes', sh['v'], sh['f'], sh['fu'], sh['uv'], sh['w'](wb), s.clothmat(shoes, None)))
         if hair:
             h = s.clo(f'{MH}mh/hair/{hair}/{hair}'); m = s.clothmat(hair, haircol, 'hair'); s.obs.append(s.build('hair', h['v'], h['f'], h['fu'], h['uv'], h['w'](wb), m, sub=0)); s.strands(h, haircol, hair)
         s.rest = {}
