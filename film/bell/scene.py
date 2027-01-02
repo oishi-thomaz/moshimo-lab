@@ -9,10 +9,10 @@ def site(day=False, lan=1.0):
     wd = belfry(skip=((-1, -1),) if sn in ('open', 'again', 'hit', 'log') else ()); gr = pbr('gr', 'cobblestone_embedded_asphalt', (2.5, 2.5), val=.9, sat=.5); quad('gnd', (0, 0, -.97), 70, 70, gr, uvm=True)
     if day: hdri('ninomaru_teien', .9, 1.2)
     else:
-        night(); lp = mat('lampp', (1, .46, .13), .6, emit=3.2)
+        night(); lp = mat('lampp', (1, .40, .10), .6, emit=1.15)
         for x, y in ((-3.1, -4.5), (3.1, -4.5), (-3.1, 4.5), (3.1, 4.5)):        # 提灯
-            q = lathe('cho', [(.05, -.24), (.13, -.21), (.19, -.10), (.20, 0), (.19, .10), (.13, .21), (.05, .24)], lp, (x, y, 3.0), 28); l = bpy.data.lights.new('cl', 'POINT'); l.energy = 110 * lan; l.color = (1, .62, .30); l.shadow_soft_size = .2; o = link(bpy.data.objects.new('cl', l)); o.location = (x, y * .94, 2.95)
-        area('warm', (-2.2, -4.6, 3.9), (0, 0, 1.9), 1.6, 260 * lan, (1, .74, .46)); area('warm2', (3.6, -3.2, 1.0), (0, 0, 1.6), 1.0, 90 * lan, (1, .66, .38)); area('in', (-.9, -2.4, .25), (0, 0, 1.3), .8, 55 * lan, (1, .78, .52))
+            q = lathe('cho', [(.05, -.24), (.13, -.21), (.19, -.10), (.20, 0), (.19, .10), (.13, .21), (.05, .24)], lp, (x, y, 3.0), 28); [lathe('chc', [(0, z_), (.085, z_), (.085, z_ + .035), (0, z_ + .035)], mat('blackpl', (.02, .02, .022), .4), (x, y, 3.0), 24) for z_ in (-.265, .235)]; rope((x, y, 3.25), (x, y * .7, 4.9), .006); l = bpy.data.lights.new('cl', 'POINT'); l.energy = 110 * lan; l.color = (1, .62, .30); l.shadow_soft_size = .2; o = link(bpy.data.objects.new('cl', l)); o.location = (x, y * .94, 2.95)
+        area('warm', (-2.2, -4.6, 3.9), (0, 0, 1.9), 1.6, 260 * lan, (1, .74, .46)); area('warm2', (3.6, -3.2, 1.0), (0, 0, 1.6), 1.0, 90 * lan, (1, .66, .38)); area('in', (-.9, -2.4, .25), (0, 0, 1.3), .8, 14 * lan, (1, .78, .52))
     return wd
 
 
@@ -60,9 +60,9 @@ def crew(n=17, lean=0, face=1, y0=.55, x0=-3.4, lg=None):
 
 
 if sn == 'open':                                # 0秒：鐘の下から足だけ出てる。丸太がもう動いてる
-    site(); bell(); y = standing(); f = lambda k: -2.55 - .75 * ease(k / 34) + (.95 * ease((k - 44) / 34) if k > 44 else 0); logs(f); snow(); S.view_settings.exposure = .35
-    if a['cover']: cam(lambda k: ((-4.6, -4.7, 1.10), (-.95, 0, 2.05)), 24, 7, 0)
-    else: cam(lambda k: (lerp((-5.3, -4.6, 1.35), (-4.3, -4.5, 1.05), ease(k / N)), lerp((-1.25, 0, 1.75), (-.85, 0, 1.50), ease(k / N))), 25, 5, .003)
+    site(); bell(); y = standing(); f = (lambda k: -1.85) if a['cover'] else lambda k: -2.55 - .75 * ease(k / 34) + (.95 * ease((k - 44) / 34) if k > 44 else 0); logs(f); snow(); S.view_settings.exposure = .35
+    if a['cover']: cam(lambda k: ((-2.55, -3.75, .62), (-.42, 0, 1.78)), 21, 8, 0)
+    else: cam(lambda k: (lerp((-5.3, -4.6, 1.35), (-4.3, -4.5, 1.05), ease(k / N)), lerp((-1.50, 0, 1.75), (-1.0, 0, 1.50), ease(k / N))), 24, 5, .003)
 elif sn == 'log':                               # 丸太の先。正面から
     site(); bell(); logs(lambda k: -3.1 + .9 * ease(k / N)); standing(); S.view_settings.exposure = .35; cam(lambda k: (lerp((-1.05, -1.95, 2.25), (-1.25, -1.35, 2.12), ease(k / N)), (-3.0 + .8 * ease(k / N), .05, CY - .1)), 23, 3.0, .004)
 elif sn in ('monks', 'again'):
@@ -103,7 +103,7 @@ elif sn in ('shake', 'belly', 'mid', 'wave'):   # 鐘を半分に切って、中
     amp = {'shake': lambda k: 1, 'belly': lambda k: 1, 'mid': lambda k: 1 - .0 * k, 'wave': lambda k: 1}[sn]
     def waves(k):
         for i, o in enumerate(RN):
-            u = ((k * (.055 if sn in ('shake', 'belly') else .030) + i / 7) % 1); rr = (BR - BT - .05) * (1 - u) + .30 * u; vis = sn != 'mid' or k < 999; z = (BB + .15 + i * .33) if sn in ('shake', 'belly') else 1.58; o.location = (0, 0, z); o.scale = (rr, rr, 1 if sn in ('shake', 'belly') else 1.6); o.hide_render = u > .93
+            u = ((k * (.055 if sn in ('shake', 'belly') else .030) + i / 7) % 1); rr = (BR - BT - .05) * (1 - u) + .30 * u; vis = sn != 'mid' or k < 999; z = (BB + .15 + i * .33) if sn in ('shake', 'belly') else 2.02; o.location = (0, 0, z); o.scale = (rr, rr, 1 if sn in ('shake', 'belly') else 1.6); o.hide_render = u > .93
     per.append(waves)
     if sn in ('shake', 'belly'):
         r = random.Random(3); J = [(r.uniform(-1, 1), r.uniform(-1, 1)) for _ in range(N + 4)]; go(b, lambda k: setattr(b, 'location', (.010 * math.sin(k * 2.6) * (1 - .3 * k / N), 0, 0))); go(y.arm, lambda k: setattr(y.arm, 'location', (.014 * J[max(0, k)][0], .010 * J[max(0, k)][1], .015)))
