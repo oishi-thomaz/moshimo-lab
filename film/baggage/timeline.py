@@ -2,7 +2,7 @@
 import json, os
 H = os.path.dirname(os.path.abspath(__file__)); FPS = 24; END = 65.0; TALK = 61.30
 p = H + '/len.json'; LEN = json.load(open(p)) if os.path.exists(p) else [3.6, 2.5, 2.9, 3.2, 2.9, 3.3, 3.6, 3.0, 4.0, 2.6, 4.0, 2.0, 2.8, 2.8, 4.0, 3.2, 3.4]
-SHOT = ['in', 'dark', 'maze', 'scale', 'scale', 'alarm', 'xin', 'xray', 'xray', 'accel', 'fast', 'low', 'tag', 'tag2', 'tag2', 'chute', 'pile', 'pile', 'out', 'round', 'round', 'last']
+SHOT = ['in', 'dark', 'maze', 'scale', 'scale', 'alarm', 'xin', 'xray', 'xray', 'accel', 'fast', 'low', 'tag', 'tag2', 'tag3', 'chute', 'pile', 'pile', 'out', 'round', 'round', 'last']
 T0 = .10; gap = (TALK - T0 - sum(LEN)) / len(LEN); st = []; t = T0
 for l in LEN: st.append(round(t, 3)); t += l + gap
 cuts = [0] + [round((st[i] - min(.16, max(0, gap / 2))) * FPS) for i in range(1, len(st))] + [round(END * FPS)]

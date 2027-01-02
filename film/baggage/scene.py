@@ -77,7 +77,7 @@ def gate(y, sign='sign_in', back=1, W=None):
 
 def through(go_, obs, p0, lo, hi):
     """物の高さの地図から、カーテンを毎コマめくる"""
-    bpy.context.view_layer.update(); h = hmap(obs, -.7, .7, lo, hi)
+    S.frame_set(0); bpy.context.view_layer.update(); h = hmap(obs, -.7, .7, lo, hi)
     per.append(lambda k: go_(k, lambda x, y: h(x, y - p0(k))))
 
 
@@ -128,21 +128,21 @@ elif sn == 'xray':                              # 検査の画面：透けたス
     import xray; xray.build(globals())
 elif sn in ('accel', 'fast', 'low'):            # 急に速くなる → 時速36km
     v1 = 10 / 24
-    pos = {'accel': (lambda k: .5 / 24 * k + (0 if k < 20 else v1 * .5 * (k - 20) ** 2 / 34 if k < 54 else v1 * (k - 37))), 'fast': (lambda k: v1 * k), 'low': (lambda k: v1 * k)}[sn]; T = pos(N) + 30; hall(-4, T, lit=4.5, pw=72, over=sn != 'low'); fl, p = flow(pos); belt(-T - 2, T, fl); y = lying(fl, 1.2, arms='grip', knee=.15 if sn != 'low' else 0, **YOU); cs = bags(fl, (-1.6, 3.5, 4.7, 6.3, 8), 13)
+    pos = {'accel': (lambda k: .5 / 24 * k + (0 if k < 20 else v1 * .5 * (k - 20) ** 2 / 34 if k < 54 else v1 * (k - 37))), 'fast': (lambda k: v1 * k), 'low': (lambda k: v1 * k)}[sn]; T = pos(N) + 30; hall(-4 if sn == 'accel' else -32, T, lit=4.5, pw=72, over=sn != 'low'); fl, p = flow(pos); belt(-T - 2, T, fl); y = lying(fl, 1.2, arms='grip', knee=.15 if sn != 'low' else 0, **YOU); cs = bags(fl, (-1.6, 3.5, 4.7, 6.3, 8), 13)
     if sn == 'accel': cam(lambda k: ((.50 + .1 * ease((k - 20) / 30), -1.05 + p(max(0, k - 2.5)) * 1.0, 1.42 - .15 * ease((k - 15) / 30)), (.0, 3.4 + p(k), .72)), 24, 4, .004, lambda k: (0, 1.0 + p(k), .7))
     elif sn == 'fast': cam(lambda k: ((-.46 + .12 * math.sin(k * .03), 3.15 - .006 * k + p(k), 1.02), (.05, .9 + p(k), .62)), 24, 3.5, .010, lambda k: (0, 1.9 + p(k), .62))
     else: cam(lambda k: ((1.02, 1.95 + .35 * math.sin(k * .03) + p(k), 1.12), (-.12, 1.15 + p(k), .62)), 22, 4, .010)
     S.view_settings.exposure = .05
-elif sn in ('tag', 'tag2'):                     # 前の荷物からはがれたタグが飛んできて胸に貼りつく
+elif sn in ('tag', 'tag2', 'tag3'):                     # 前の荷物からはがれたタグが飛んできて胸に貼りつく
     v1 = 10 / 24 if sn == 'tag' else 6 / 24; T = v1 * N + 26; hall(-4, T, lit=4.5, pw=74, over=False); fl, p = flow(v1); belt(-T, T, fl); y = lying(fl, 1.2, arms='side', **YOU); cs = bags(fl, (-1.5, 3.3, 4.6, 6.2), 21)
-    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); nx, ny = 24, 9; tw, th = .255, .095; cx, cy = .0, 1.52
+    S.frame_set(0); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); nx, ny = 24, 9; tw, th = .255, .095; cx, cy = .0, 1.52
     top = max((o.matrix_world @ v.co).z for o in [y.cloth.evaluated_get(dg)] for v in o.data.vertices if abs((o.matrix_world @ v.co).x - cx) < .08 and abs((o.matrix_world @ v.co).y - cy - p(-1) * 0) < .12) if 0 else None
     hm = hmap(y.obs, -.5, .5, .2, 2.4, .02); H_ = [[hm(cx + (i / nx - .5) * tw, cy + (j / ny - .5) * th) + .004 for i in range(nx + 1)] for j in range(ny + 1)]; H_ = [[sum(H_[max(0, min(ny, j + b))][max(0, min(nx, i + a_))] for a_ in (-2, -1, 0, 1, 2) for b in (-1, 0, 1)) / 15 + .004 for i in range(nx + 1)] for j in range(ny + 1)]; v = [(0, 0, 0)] * ((nx + 1) * (ny + 1)); f = []; uv = []
     for j in range(ny):
         for i in range(nx): q = [j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i]; f.append(q); uv += [((t % (nx + 1)) / nx, (t // (nx + 1)) / ny) for t in q]
     tg = mesh('tag', v, f, imat('tag', G + 'tag.png', .42, coat=.25), uv, True); tg.modifiers.new('s', 'SOLIDIFY').thickness = .0005; tg.parent = fl; K0 = 46
     def tagf(k):
-        u = 1 if sn == 'tag2' else max(0, min(1, (k - K0) / 13)); e = ease(u) ; cz = lerp((.30, 3.25, 1.06), (cx, cy, 0), u ** .8); co = []; fl_ = (1 - e)
+        u = 1 if sn != 'tag' else max(0, min(1, (k - K0) / 13)); e = ease(u) ; cz = lerp((.30, 3.25, 1.06), (cx, cy, 0), u ** .8); co = []; fl_ = (1 - e)
         for j in range(ny + 1):
             for i in range(nx + 1):
                 a_, b_ = (i / nx - .5) * tw, (j / ny - .5) * th; r1 = fl_ * (2.2 * math.sin(k * .55) + 1.3); c_, s_ = math.cos(r1), math.sin(r1); wv = fl_ * .035 * math.sin(i * .5 + k * 1.1); fz = (a_ * s_ + b_ * .8 * fl_ + wv); edge = .006 * (.5 + .5 * math.sin(k * 1.9)) * max(0, i / nx - .8) * 5 * (1 if sn == 'tag' else .4)
@@ -150,6 +150,7 @@ elif sn in ('tag', 'tag2'):                     # 前の荷物からはがれた
         tg.data.vertices.foreach_set('co', co); tg.data.update(); tg.hide_render = sn == 'tag' and k < K0
     per.append(tagf)
     if sn == 'tag': cam(lambda k: (lerp((-.50, .15 + p(k), 1.30), (-.20, .78 + p(k), 1.20), ease((k - 30) / 35)), lerp((.05, 2.2 + p(k), .72), (0, 1.60 + p(k), .70), ease((k - 30) / 35))), 28, 3.2, .008, lambda k: (0, 1.6 + p(k), .70))
+    elif sn == 'tag3': cam(lambda k: (lerp((.28, -1.15 + p(k), 2.05), (.18, -1.55 + p(k), 2.30), ease(k / N)), (.0, 2.1 + p(k), .55)), 25, 5, .006)
     else: cam(lambda k: (lerp((-.06, 1.24 + p(k), 1.17), (-.03, 1.22 + p(k), 1.14), ease(k / N)), (0, 1.53 + p(k), .70)), 38, 4, .004)
 elif sn == 'chute':                             # 滑り台の上から、コンテナへ
     hall(-3, 16, lit=4.5, pw=80, over=False); st = steel('sl', .68, .16); AN = R(-31); ZT = 2.15; e0 = empty('sl', (0, 1.0, ZT)); e0.rotation_euler = (AN, 0, 0); LN = 4.3
@@ -173,7 +174,7 @@ elif sn == 'pile':                              # コンテナの中。上から
             q = P_[int(f(max(k, 0)))][i]; g.location = q[:3]; g.rotation_quaternion = q[3:]; g.keyframe_insert('location', frame=k); g.keyframe_insert('rotation_quaternion', frame=k)
     L_ = area('top', (-.3, -1.5, 2.9), (0, 0, .4), 1.2, 120, (1, .97, .92)); tube((.9, -2.2, 2.7), 1.25, 0, 30)
     M_ = MARK[0]; TB = [o for o in bpy.data.objects if o.type == 'LIGHT' and o.name.startswith('tubeL')]; TE = [o for o in bpy.data.objects if o.name.startswith('tb')]; BL_ = area('blu', (-.6, -2.0, 2.2), (0, 0, .4), .5, 0, (.35, .55, 1))
-    def dim(k): q = 1 - ease((k - M_ + 3) / 6); L_.data.energy = 120 * q; [setattr(o.data, 'energy', 30 * q) for o in TB]; [setattr(o, 'hide_render', q < .5) for o in TE]; BL_.data.energy = 7 * (1 - q); BG.inputs[1].default_value = q
+    def dim(k): q = 1 - ease((k - M_ + 3) / 6); L_.data.energy = 120 * q; [setattr(o.data, 'energy', 30 * q) for o in TB]; [setattr(o, 'hide_render', q < .5) for o in TE]; BL_.data.energy = 26 * (1 - q); BG.inputs[1].default_value = q
     per.append(dim); cam(lambda k: (lerp((.42, -2.35, 1.72), (.24, -2.05, 1.50), ease(k / N)), (0, -.05, .58 + .10 * k / N)), 30, 5, .004)
 elif sn in ('out', 'round', 'last'):            # 沖縄の受け取りレーン（楕円）
     import carousel; carousel.build(globals())

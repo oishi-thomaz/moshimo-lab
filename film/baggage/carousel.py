@@ -42,7 +42,7 @@ def build(g):
     Zs = 2.35; box('sb', (0, 0, 2.35), (2.5, .16, .66), mat('sgb', (.02, .025, .04), .4), .02, 3); [quad('sg', (0, s * .085, 2.35), 2.4, .56, imat('sign_out', G + 'sign_out.png', .35, emit=1.4), rot=(R(90), 0, 0 if s < 0 else math.pi)) for s in (-1, 1)]
     quad('fl', (0, 0, 0), 26, 22, pbr('tr', 'terrazzo_tiles', (1.6, 1.6), rough=.30, val=1.5, sat=.12), uvm=True); wl = mat('panel', (.64, .64, .63), .5); quad('wb', (0, 7.5, 2), 26, 4.4, wl, rot=(R(90), 0, 0)); quad('wr', (11, 0, 2), 22, 4.4, wl, rot=(R(90), 0, R(-90))); quad('wl2', (-11, 0, 2), 22, 4.4, wl, rot=(R(90), 0, R(90)))
     y = lying(None, 0, z=0, arms='side', rz=R(90) if 1 else 0, **YOU); rt = empty('yr'); y.root.parent = rt
-    s_you = {'out': 2.2, 'round': 1.2, 'last': -1.2}[sn]; y.root.rotation_euler = (0, 0, R(-90)); ride(rt, s_you, Z + .01, 0)
+    s_you = {'out': 2.2, 'round': 1.2, 'last': -2.1}[sn]; y.root.rotation_euler = (0, 0, R(-90)); ride(rt, s_you, Z + .01, 0)
     tg = quad('tag', (.40, 0, .245), .255, .095, imat('tag', G + 'tag.png', .42, coat=.25), rot=(0, 0, R(-90))); tg.parent = rt; tg.hide_render = True
     if sn != 'last':
         r = random.Random(3); cs = list(COL)
@@ -53,7 +53,7 @@ def build(g):
         for yy in (-4.4, -1.4, 1.6, 4.6): b = box('dl', (x * 3, yy, 4.15), (1.2, .30, .03), mat('dlm%d%d' % (x, int(yy * 10)), (1, .96, .90), .5, emit=9), .004); l = area('dll', (x * 3, yy, 4.10), (x * 3, yy, 0), 1.2, 62, (1, .96, .90), .30); LS.append((l, b.data.materials[0], x, yy))
     quad('ce', (0, 0, 4.2), 26, 22, mat('ceil', (.55, .55, .54), .9), rot=(R(180), 0, 0))
     if sn in ('out', 'round'):                     # 待ってる人（後ろ姿・上から）
-        sp = [((-2.3, -2.05), R(178), 'male', 'short02', 'male_casualsuit05', None), ((-1.05, -2.15), R(186), 'female', 'bob01', 'female_casualsuit01', None), ((1.75, -2.05), R(172), 'male', 'short04', 'male_casualsuit03', None), ((3.1, -2.15), R(140), 'female', 'ponytail01', 'female_casualsuit02', None), ((-.5, 2.10), R(5), 'male', 'short04', 'male_casualsuit06', None), ((1.5, 2.15), R(-8), 'female', 'bob01', 'female_casualsuit01', None), ((-4.35, .6), R(-95), 'male', 'short02', 'male_casualsuit04', None)]
+        sp = [((-2.3, -2.05), R(178), 'male', 'short02', 'male_casualsuit05', None), ((-1.05, -2.15), R(186), 'female', 'bob01', 'female_casualsuit01', None), ((1.75, -2.05), R(172), 'male', 'short04', 'male_casualsuit03', None), ((3.1, -2.15), R(140), 'female', 'bob02', 'female_casualsuit02', None), ((-.5, 2.10), R(5), 'male', 'short04', 'male_casualsuit06', None), ((1.5, 2.15), R(-8), 'female', 'bob01', 'female_casualsuit01', None), ((-4.35, .6), R(-95), 'male', 'short02', 'male_casualsuit04', None)]
         if sn == 'out': sp = sp[:3] + sp[4:6]
         for i, ((px, py), rz, sx, hr, cl, tp) in enumerate(sp):
             CC = ((.50, .10, .07), (.70, .62, .48), (.10, .13, .22), (.18, .30, .22), (.62, .63, .64), (.55, .40, .12), (.12, .12, .13))[i]; q = Person('w%d' % i, sx, cloth=cl, hair=hr, top=pbr('tt%d' % i, 'rough_linen', (.35, .35), tint=CC, sat=0, val=2.1, coords='box', nor=.5), shoes='shoes0%d' % (1 + i % 4)); q.zero()
