@@ -40,7 +40,7 @@ jobs:
           key: film-assets-${{ hashFiles('film/lib/fetch.py', 'film/lib/prep.sh', 'film/lib/money.py', format('film/{0}/cards.py', github.event.inputs.id), format('film/{0}/assets.json', github.event.inputs.id)) }}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra libcairo2-dev pkg-config >/dev/null
-          pip install -q --break-system-packages pycairo
+          pip install -q --break-system-packages pycairo pillow
           [ -f fa/ok ] || bash film/lib/prep.sh fa film/${{ github.event.inputs.id }}
           du -sh fa
   render:
