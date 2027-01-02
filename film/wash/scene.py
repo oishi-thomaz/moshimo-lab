@@ -66,7 +66,7 @@ elif sn in ('press', 'door', 'face'):           # はさまれる → 顔
     elif sn == 'door': cam(lambda k: (lerp((-.75, -1.9, 1.05), (-.55, -1.6, 1.08), ease(k / N)), (.05, 0, 1.05)), 32, 4, .004, shake=lambda k: .008)
     else: cam(lambda k: (lerp((.12, -1.10, 1.56), (.05, -.92, 1.58), ease(k / N)), (0, -.05, 1.60)), 42, 4, .003, shake=lambda k: .006)
 elif sn == 'top':                               # 上のブラシが頭へ
-    y = standing(); wet(y); gr = foamon(y, 7000, rmax=.018); per.append(lambda k: gr(1)); g = gate(); g.location = (0, 1.3, 0); tp = lambda k: 2.75 - .58 * ease((k - 2) / (M_ * .9)); pair(lambda k: 1.25, lambda k: 0, tp); splash(700, z=(1.3, 1.9), v=.13); SH_.exposure = .25
+    y = standing(); wet(y); gr = foamon(y, 7000, rmax=.018); per.append(lambda k: gr(1)); g = gate(); g.location = (0, 1.3, 0); tp = lambda k: 2.75 - .74 * ease((k - 2) / (M_ * .9)); pair(lambda k: 1.25, lambda k: 0, tp); splash(700, z=(1.3, 1.9), v=.13); SH_.exposure = .25
     for k in range(-1, N + 2): u = ease((k - M_ * .7) / 10); stand_pose(y, 'side', .05 + .13 * u); y.rot('neck02', (1, 0, 0), 14 * u); y.rot('head', (0, 1, 0), 8 * u * math.sin(k * 1.4)); y.key(k); y.arm.location.z = .015 - .012 * u; y.arm.keyframe_insert('location', frame=k)
     cam(lambda k: (lerp((-.55, -2.5, 1.35), (-.2, -1.55, 1.50), ease(k / N)), (0, 0, lerp((1.85,), (1.72,), k / N)[0])), 30, 4, .004, shake=lambda k: .007 if k > M_ * .8 else 0)
 elif sn == 'time':                              # 引きの絵。門の中でもみくちゃ
