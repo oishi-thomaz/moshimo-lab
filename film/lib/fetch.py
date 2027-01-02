@@ -8,6 +8,9 @@ TEX = {'tatami_mat': '4k', 'oak_veneer_02': '2k', 'clay_plaster': '2k', 'rough_l
 MOD = {'wicker_basket_01': '2k', 'round_spectacles': '2k', 'modern_wooden_cabinet': '2k', 'television_02': '2k', 'ceramic_vase_01': '2k', 'wall_clock': '2k', 'stationery_supplies': '2k', 'vintage_wooden_drawer_01': '2k'}
 HDR = {'ninomaru_teien': '2k', 'courtyard_night': '2k'}
 
+if len(sys.argv) > 2 and os.path.exists(sys.argv[2] + '/assets.json'):      # その回だけの素材
+    q = json.load(open(sys.argv[2] + '/assets.json')); TEX, MOD, HDR = q['tex'], q['mod'], q['hdr']
+
 
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()

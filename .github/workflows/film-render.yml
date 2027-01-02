@@ -37,11 +37,11 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: fa
-          key: film-assets-${{ hashFiles('film/lib/fetch.py', 'film/lib/prep.sh', 'film/lib/money.py', format('film/{0}/cards.py', github.event.inputs.id)) }}
+          key: film-assets-${{ hashFiles('film/lib/fetch.py', 'film/lib/prep.sh', 'film/lib/money.py', format('film/{0}/cards.py', github.event.inputs.id), format('film/{0}/assets.json', github.event.inputs.id)) }}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra libcairo2-dev pkg-config >/dev/null
           pip install -q --break-system-packages pycairo
-          [ -f fa/assets/gen/y91.png ] || bash film/lib/prep.sh fa film/${{ github.event.inputs.id }}
+          [ -f fa/ok ] || bash film/lib/prep.sh fa film/${{ github.event.inputs.id }}
           du -sh fa
   render:
     needs: prep
@@ -58,7 +58,7 @@ jobs:
         with:
           path: fa
           fail-on-cache-miss: true
-          key: film-assets-${{ hashFiles('film/lib/fetch.py', 'film/lib/prep.sh', 'film/lib/money.py', format('film/{0}/cards.py', github.event.inputs.id)) }}
+          key: film-assets-${{ hashFiles('film/lib/fetch.py', 'film/lib/prep.sh', 'film/lib/money.py', format('film/{0}/cards.py', github.event.inputs.id), format('film/{0}/assets.json', github.event.inputs.id)) }}
       - uses: astral-sh/setup-uv@v6
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 >/dev/null

@@ -1,0 +1,29 @@
+{
+ "tex": {
+  "concrete_floor_worn_001": "2k",
+  "painted_metal_shutter": "2k",
+  "metal_plate": "2k",
+  "corrugated_iron_02": "2k",
+  "granite_tile": "2k",
+  "terrazzo_tiles": "2k",
+  "denim_fabric": "2k",
+  "fabric_leather_01": "2k",
+  "concrete_wall_008": "2k",
+  "rubber_tiles": "2k",
+  "rough_linen": "2k",
+  "knitted_fleece": "2k"
+ },
+ "mod": {
+  "vintage_suitcase": "2k",
+  "cardboard_box_01": "2k",
+  "korean_fire_extinguisher_01": "2k",
+  "security_camera_01": "2k",
+  "mounted_fluorescent_lights": "2k",
+  "modular_airduct_rectangular_01": "2k",
+  "modular_industrial_pipes_01": "2k",
+  "utility_box_01": "2k",
+  "power_box_01": "2k",
+  "WetFloorSign_01": "2k"
+ },
+ "hdr": {}
+}
