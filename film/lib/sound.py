@@ -43,6 +43,36 @@ def chime():
     o = np.zeros(int(1.6 * SR))
     for i, f in enumerate((659, 831, 988, 1319)): t = n(1.0); i0 = int(i * .17 * SR); o[i0:i0 + len(t)] += (np.sin(2 * np.pi * f * t) + .25 * np.sin(2 * np.pi * 2 * f * t)) * np.exp(-t * 4.5) * .30
     return o
+def gong(d=8.0):
+    t = n(d); o = np.zeros(len(t))                    # 梵鐘：低い基音とうなり、はじめだけ高い部分音
+    for f, a_, k in ((47, .55, .10), (94, .9, .16), (94.9, .55, .16), (166, .62, .34), (167.4, .35, .34), (242, .42, .6), (331, .30, .9), (437, .22, 1.5), (560, .16, 2.4), (742, .10, 3.6), (1010, .07, 6)): o += a_ * np.sin(2 * np.pi * f * t + f) * np.exp(-k * t)
+    return (o * .42 + thud(.5, 70)[:1].sum() * 0 + np.concatenate([lp(noise(n(.12)), 900) * np.exp(-n(.12) * 40) * 1.6, np.zeros(max(0, len(t) - len(n(.12))))])[:len(t)]) * np.clip((d - t) / min(1.2, d * .4), 0, 1)
+def hushg(d=4.0): t = n(d); return (np.sin(2 * np.pi * 94 * t) + .6 * np.sin(2 * np.pi * 94.9 * t)) * .22 * env(t, d, .4, 1.5)
+def tremble(d): t = n(d); return (np.sin(2 * np.pi * 47 * t) * .55 + np.sin(2 * np.pi * 94 * t) * .35 + lp(noise(t), 130) * .8) * (.7 + .3 * np.sin(2 * np.pi * 9 * t)) * env(t, d, .05, .3)
+def creak(d=1.0): t = n(d); f = 190 + 70 * np.sin(2 * np.pi * 1.1 * t); return bp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (rng.random(len(t)) > .3), 300, 1600) * np.exp(-((t - .45) / .25) ** 2) * .5
+def birds(d):
+    t = n(d); o = lp(noise(t), 700) * .10
+    for _ in range(int(d * 2.2)):
+        u = n(.11); f = rng.uniform(2600, 4200); x = np.sin(2 * np.pi * (f * u + rng.uniform(-9000, 9000) * u * u)) * np.sin(np.pi * u / .11) * rng.uniform(.05, .16); i = int(rng.uniform(0, d - .2) * SR); o[i:i + len(x)] += x
+    return o * env(t, d, .1, .3)
+def steps(d):
+    o = np.zeros(int((d + .3) * SR))
+    for i in range(int(d / .30)): x = thud(.14, 120) * .5 + np.pad(bp(noise(n(.05)), 900, 3800) * np.exp(-n(.05) * 70) * .5, (0, int(.14 * SR) - int(.05 * SR)))[:len(thud(.14, 120))]; k = int(i * .30 * SR); o[k:k + len(x)] += x
+    return o
+def splash(d=1.0): t = n(d); return bp(noise(t), 300, 7000) * np.clip(t / .02, 0, 1) * np.exp(-t * 3.2) * 1.0
+def water(d): t = n(d); return (bp(noise(t), 200, 6500) * .9 + lp(noise(t), 200) * 1.2) * env(t, d, .25, .3)
+def brush(d): t = n(d); return bp(noise(t), 500, 5200) * (.55 + .45 * np.abs(np.sin(2 * np.pi * 6.5 * t))) * env(t, d, .2, .2) + np.sin(2 * np.pi * 110 * t) * .05 * env(t, d)
+def dryer(d): t = n(d); return (bp(noise(t), 300, 3000) * 1.2 + np.sin(2 * np.pi * 340 * t) * .10 + np.sin(2 * np.pi * 683 * t) * .05) * env(t, d, .5, .2)
+def foam(d=1.2): t = n(d); return bp(noise(t), 2500, 9000) * np.exp(-((t - d * .4) / (d * .3)) ** 2) * .5
+def siren(d): t = n(d); f = 330 + 190 * np.sin(np.pi * np.clip(t / d, 0, 1)) ; return (np.sin(2 * np.pi * np.cumsum(f) / SR) * .35 + np.sin(4 * np.pi * np.cumsum(f) / SR) * .12) * env(t, d, .3, .6)
+def fuse(d): t = n(d); return bp(noise(t), 2800, 11000) * (.4 + .6 * rng.random(len(t))) * env(t, d, .05, .05) * .7
+def launch(): t = n(1.4); return thud(1.4, 48) * 1.6 + lp(noise(t), 700) * np.exp(-t * 7) * 2.2
+def whistle(d): t = n(d); f = 950 - 380 * (t / d); return np.sin(2 * np.pi * np.cumsum(f) / SR + 2 * np.sin(2 * np.pi * 8 * t)) * .20 * env(t, d, .2, .4) + bp(noise(t), 300, 3500) * .7 * env(t, d, .05, .5)
+def burst(): t = n(3.0); return thud(3.0, 40) * 2.0 + lp(noise(t), 480) * np.exp(-t * 3.2) * 2.4 + bp(noise(t), 2500, 9000) * (rng.random(len(t)) > .985) * np.clip((t - .5) * 2, 0, 1) * np.exp(-((t - 1.5) / .8) ** 2) * 2.2
+def claps(d):
+    o = np.zeros(int((d + .2) * SR))
+    for _ in range(int(d * 170)): u = n(.03); x = bp(noise(u), 800, 4200) * np.exp(-u * 130) * rng.uniform(.06, .22); i = int(rng.uniform(0, d) * SR); o[i:i + len(x)] += x
+    return o * np.pad(env(n(d), d, .3, .5), (0, len(o) - len(n(d))))
 def mix(cues, dur, path):
     o = np.zeros(int(dur * SR))
     for name, t, g, *a in cues:
