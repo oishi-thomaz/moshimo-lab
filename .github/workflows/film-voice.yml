@@ -7,6 +7,10 @@ on:
       id:
         description: 'film/ のフォルダ名'
         required: true
+      key:
+        description: 'どの鍵で録るか（moshimo / quiz / drama）。声は同じ。もしもラボの上限に当たった日は別の鍵で'
+        required: false
+        default: moshimo
 
 permissions:
   contents: read
@@ -28,7 +32,7 @@ jobs:
           restore-keys: |
             narr-film-
       - env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ (github.event.inputs.key == 'quiz' && secrets.GEMINI_API_KEY_QUIZ) || (github.event.inputs.key == 'drama' && secrets.GEMINI_API_KEY_DRAMA) || secrets.GEMINI_API_KEY }}
           TTS_NO_LITE: '1'
         run: mkdir -p out && node tools/narrate.mjs --meta "film/${{ github.event.inputs.id }}/narr.json" --out out/narr.wav
       - uses: actions/upload-artifact@v4

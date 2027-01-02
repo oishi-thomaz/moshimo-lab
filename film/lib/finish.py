@@ -48,6 +48,8 @@ if os.path.exists(H + '/overlay.py'): exec(open(H + '/overlay.py').read())
 # 映像
 fs = sorted(glob.glob(V + '/**/*.mp4', recursive=True), key=os.path.basename); open(W + '/l.txt', 'w').write(''.join(f"file '{os.path.abspath(f)}'\n" for f in fs))
 inp = ['-f', 'concat', '-safe', '0', '-i', W + '/l.txt']; fl = '[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.45:5:5:0,vignette=PI/9,noise=alls=5:allf=t,setsar=1,format=yuv420p[v0];'
+if C.get('glow'):                                # 光のにじみ（夜の灯り・花火）
+    fl = "[0:v]scale=1080:1920:flags=lanczos,format=gbrp,split=3[g0][g1][g2];[g1]scale=540:960,lutrgb=r='clip((val-150)*2.4,0,255)':g='clip((val-150)*2.4,0,255)':b='clip((val-150)*2.4,0,255)',split[h1][h2];[h1]gblur=sigma=3.5,scale=1080:1920,format=gbrp[b1];[h2]gblur=sigma=13,scale=1080:1920,format=gbrp[b2];[g2]nullsink;[g0][b1]blend=all_mode=screen:all_opacity=.40[s1];[s1][b2]blend=all_mode=screen:all_opacity=.34," + fl.split('flags=lanczos,')[1]
 for i, (nme, a, b, fd) in enumerate(ov):
     inp += ['-loop', '1', '-framerate', F, '-t', f'{b - a:.3f}', '-i', f'{W}/{nme}.png']; f_ = f'fade=t=in:st=0:d={fd}:alpha=1,' if fd else ''; fo = '' if nme in ('end', 'x1', 'x2') else f'fade=t=out:st={b - a - .15:.3f}:d=0.15:alpha=1,'
     fl += f'[{i + 1}:v]format=rgba,{f_}{fo}setpts=PTS+{a:.3f}/TB[o{i}];[v{i}][o{i}]overlay=eof_action=pass[v{i + 1}];'
