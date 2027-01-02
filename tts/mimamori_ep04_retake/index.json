@@ -1,0 +1,38 @@
+{
+ "k2_1": {
+  "dur": 2.83,
+  "voice": "Aoede",
+  "text": "警察…、ひゃくとおばん、しなきゃ…！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "k2_2": {
+  "dur": 2.001,
+  "voice": "Aoede",
+  "text": "警察…110番…！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10_1": {
+  "dur": 2.091,
+  "voice": "Aoede",
+  "text": "電源、抜いたのに…！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a10_2": {
+  "dur": 2.651,
+  "voice": "Aoede",
+  "text": "カメラの電源、抜いたのに…！",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a11_1": {
+  "dur": 3.87,
+  "voice": "Aoede",
+  "text": "カメラの中の、電池で、動いていた。",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "a11_2": {
+  "dur": 4.199,
+  "voice": "Aoede",
+  "text": "カメラは、中の、でんちで、動いていた。",
+  "model": "gemini-3.8-flash-tts"
+ }
+}
